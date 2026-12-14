@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.14.2"
+  version: "v2026.12.14.3"
 ---
 
 # Docusign solution builder
@@ -16,20 +16,20 @@ check them.
 **Per-asset skills** go deeper on one asset: docusign-workflow, docusign-webform, docusign-request-type,
 docusign-document-template, docusign-esignature-template, docusign-ai-agent and docusign-clm (CLM workflows, Doc
 Gen forms, eForms). A Gen for Salesforce template (a Word file with `<# … #>` tags) is not a bundle asset: build it
-with docusign-gen-salesforce (`references/planning.md` §1).
+with docusign-gen-salesforce.
 
 ## Tailor it (before you build)
 
 Do this before you plan or write a file. The questions, defaults and country facts: `references/tailoring.md`.
 
-1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, for example:
+1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, as here:
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
 2. **Else ask.** Ask the other questions in one message, numbered, each with its default.
-   Add: "Reply 'use my defaults' to take every default." Ask the use case only when you start from scratch.
+   Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
 3. **Warnings.** Say each warning that applies: Agent Studio, Iris, the legal check.
 4. **Concept check: stop and wait.** Outside the United States, make the concept table from the seed rows. Add
    "Check these legal references before you show them to a customer." Then stop. Build nothing until the user approves or edits the rows.
-5. **Blockers.** A concept with no local equivalent (for example, a US-only regulator) is a blocker. Explain it. Then offer the closest story that fits that country.
+5. **Blockers.** A concept with no local equivalent (a US-only regulator), or a story marked "not for" that country, is a blocker. Explain it. Then offer its "instead" story in references/stories.md, else the closest line there.
 6. **Summary.** Show the choices on one short screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow
@@ -87,11 +87,11 @@ is) goes in `esign-templates/specs/<id>.json` (`from` an inline document; `refer
 docusign-esignature-template skill goes deeper); `compile.mjs` prints its PDF into `esign-templates/documents/` with
 headless Chrome or Chromium. A document filled from answers stays a document template + `sign`.
 
-**Worked examples** (`references/examples/<prompt-id>/`, listed in `references/library.md`): twelve answers to real
-prompts, each showing an asset kind or pattern once. Read one only for a pattern it shows; never copy an answer for a
+**Worked examples** (`references/examples/<prompt-id>/`, listed in `references/library.md`): twelve real answers,
+each showing an asset kind or pattern once. Read one only for a pattern it shows; never copy an answer for a
 prompt it does not fit.
 
-**Demo papers** (the vendor MSA, NDA or order form a demo files on Agreement Desk for the triage to score): write each in
+**Demo papers** (papers a demo files on Agreement Desk for the triage to score): write each in
 full as a `.docx` in `<project>/papers/` and list it in the manifest's `papers` (`expect`: the verdict, `clauses`: the
 sections the triage scores, `parties`: the legal names). Story files carry the story's own papers in `papers/`: tailor
 those, keep their full structure (sections, parties with entity type and address, signature blocks). The compile warns

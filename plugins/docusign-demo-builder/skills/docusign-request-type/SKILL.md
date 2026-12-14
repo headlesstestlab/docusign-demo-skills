@@ -2,7 +2,7 @@
 name: docusign-request-type
 description: Builds Docusign Agreement Desk request types - the entries in Create Request's picker with the intake form a requester fills in - as an importable .zip, with fields stored to agreement fields or the account's custom fields and show/hide rules, with optional import in the user's signed-in browser. Use it when someone wants only the intake side of Agreement Desk - a request type, intake form, legal front door, request catalogue, or requests that arrive by email - for NDAs, contracts, legal questions, purchases or policy exceptions. Not when the request must also be handled automatically (generate, approve, send) - use docusign-solution; for CLM eForms use docusign-clm.
 metadata:
-  version: "v2026.12.14.2"
+  version: "v2026.12.14.3"
 ---
 
 # Docusign request type builder
@@ -35,14 +35,14 @@ So:
 
 Do this before you plan or write a file. The questions, defaults and country facts: `references/tailoring.md`.
 
-1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, for example:
+1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, as here:
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
 2. **Else ask.** Ask the other questions in one message, numbered, each with its default.
-   Add: "Reply 'use my defaults' to take every default." Ask the use case only when you start from scratch.
+   Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
 3. **Warnings.** Say each warning that applies: Agent Studio, Iris, the legal check.
 4. **Concept check: stop and wait.** Outside the United States, make the concept table from the seed rows. Add
    "Check these legal references before you show them to a customer." Then stop. Build nothing until the user approves or edits the rows.
-5. **Blockers.** A concept with no local equivalent (for example, a US-only regulator) is a blocker. Explain it. Then offer the closest story that fits that country.
+5. **Blockers.** A concept with no local equivalent (a US-only regulator), or a story marked "not for" that country, is a blocker. Explain it. Then offer its "instead" story in references/stories.md, else the closest line there.
 6. **Summary.** Show the choices on one short screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow

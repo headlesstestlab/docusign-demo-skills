@@ -121,4 +121,4 @@ End it with: "Check these legal references before you show them to a customer." 
 
 ## Blockers
 
-A concept with no local equivalent (for example, a US-only regulator) is a blocker. Explain it. Then offer the closest story that fits that country.
+A concept with no local equivalent (a US-only regulator), or a story marked "not for" that country, is a blocker. Explain it. Then offer its "instead" story in references/stories.md, else the closest line there.

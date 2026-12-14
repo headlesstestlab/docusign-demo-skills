@@ -2,7 +2,7 @@
 name: docusign-ai-agent
 description: Designs a Docusign AI agent (Agent Studio, Automations ▸ Agents) and produces a validated build sheet for Agent Studio's editor - capabilities, instructions, chat starter prompts, workflow outputs and knowledge files - with optional entry in the user's signed-in browser. Use it when someone wants just the agent - a chat assistant that answers from signed agreements, or the agent of an Execute AI Agent step (triage, NDA check, obligation extraction, summaries, risk scoring) - even if they only describe what it should do. Not when the agent is one step of a process that also needs a workflow, request type or documents built - use docusign-solution.
 metadata:
-  version: "v2026.12.14.2"
+  version: "v2026.12.14.3"
 ---
 
 # Docusign AI agent builder
@@ -19,14 +19,14 @@ capability table.
 
 Do this before you plan or write a file. The questions, defaults and country facts: `references/tailoring.md`.
 
-1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, for example:
+1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, as here:
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
 2. **Else ask.** Ask the other questions in one message, numbered, each with its default.
-   Add: "Reply 'use my defaults' to take every default." Ask the use case only when you start from scratch.
+   Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
 3. **Warnings.** Say each warning that applies: Agent Studio, Iris, the legal check.
 4. **Concept check: stop and wait.** Outside the United States, make the concept table from the seed rows. Add
    "Check these legal references before you show them to a customer." Then stop. Build nothing until the user approves or edits the rows.
-5. **Blockers.** A concept with no local equivalent (for example, a US-only regulator) is a blocker. Explain it. Then offer the closest story that fits that country.
+5. **Blockers.** A concept with no local equivalent (a US-only regulator), or a story marked "not for" that country, is a blocker. Explain it. Then offer its "instead" story in references/stories.md, else the closest line there.
 6. **Summary.** Show the choices on one short screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow
