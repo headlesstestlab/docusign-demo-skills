@@ -60,19 +60,19 @@ Reply with one line, then go on with the questions the block does not answer:
 
 ## Countries
 
-| Country | Pack | Entities | Currency | Amount | Dates | Documents translated to | Iris reads it | Customers’ data center |
-|---|---|---|---|---|---|---|---|---|
-| United Kingdom | `uk-ie` | Ltd, plc, LLP | GBP | £1,234.56 | DD/MM/YYYY | English (UK) | yes | EU |
-| Ireland | `uk-ie` | Limited, DAC, plc | EUR | €1,234.56 | DD/MM/YYYY | English (Ireland) | yes | EU |
-| Germany | `dach` | GmbH, AG, SE | EUR | 1.234,56 € | DD.MM.YYYY | German | yes | EU |
-| Austria | `dach` | GmbH, AG | EUR | € 1.234,56 | DD.MM.YYYY | German (Austria) | yes | EU |
-| Switzerland | `dach` | AG, GmbH | CHF | CHF 1’234.56 | DD.MM.YYYY | German (Switzerland) | yes | EU |
-| France | `fr` | SAS, SA, SARL | EUR | 1 234,56 € | DD/MM/YYYY | French | yes | EU |
-| Spain | `es` | S.L., S.A. | EUR | 1.234,56 € | DD/MM/YYYY | Spanish (Spain) | yes | EU |
-| Italy | `it` | S.r.l., S.p.A. | EUR | 1.234,56 € | DD/MM/YYYY | Italian | no | EU |
-| Brazil | `br` | Ltda., S.A. | BRL | R$ 1.234,56 | DD/MM/YYYY | Portuguese (Brazil) | yes | NA |
-| Mexico | `mx` | S.A. de C.V., S. de R.L. de C.V. | MXN | $1,234.56 MXN | DD/MM/YYYY | Spanish (Mexico) | yes | NA |
-| United States | `us` | Inc., LLC, Corp. | USD | $1,234.56 | MM/DD/YYYY | English (US) | yes | NA |
+| Country | Pack | Entities | Currency | Amount | Dates in text | Date fields and web forms | Documents translated to | Iris reads it | Customers’ data center |
+|---|---|---|---|---|---|---|---|---|---|
+| United Kingdom | `uk-ie` | Ltd, plc, LLP | GBP | £1,234.56 | DD/MM/YYYY | dd/MM/yyyy | English (UK) | yes | EU |
+| Ireland | `uk-ie` | Limited, DAC, plc | EUR | €1,234.56 | DD/MM/YYYY | dd/MM/yyyy | English (Ireland) | yes | EU |
+| Germany | `dach` | GmbH, AG, SE | EUR | 1.234,56 € | DD.MM.YYYY | dd/MM/yyyy | German | yes | EU |
+| Austria | `dach` | GmbH, AG | EUR | € 1.234,56 | DD.MM.YYYY | dd/MM/yyyy | German (Austria) | yes | EU |
+| Switzerland | `dach` | AG, GmbH | CHF | CHF 1’234.56 | DD.MM.YYYY | dd/MM/yyyy | German (Switzerland) | yes | EU |
+| France | `fr` | SAS, SA, SARL | EUR | 1 234,56 € | DD/MM/YYYY | dd/MM/yyyy | French | yes | EU |
+| Spain | `es` | S.L., S.A. | EUR | 1.234,56 € | DD/MM/YYYY | dd/MM/yyyy | Spanish (Spain) | yes | EU |
+| Italy | `it` | S.r.l., S.p.A. | EUR | 1.234,56 € | DD/MM/YYYY | dd/MM/yyyy | Italian | no | EU |
+| Brazil | `br` | Ltda., S.A. | BRL | R$ 1.234,56 | DD/MM/YYYY | dd/MM/yyyy | Portuguese (Brazil) | yes | NA |
+| Mexico | `mx` | S.A. de C.V., S. de R.L. de C.V. | MXN | $1,234.56 MXN | DD/MM/YYYY | dd/MM/yyyy | Spanish (Mexico) | yes | NA |
+| United States | `us` | Inc., LLC, Corp. | USD | $1,234.56 | MM/DD/YYYY | MM/dd/yyyy | English (US) | yes | NA |
 
 Each country's location pack (`references/location-packs/<pack>.md`) has its law, regulators, signature tier, eID, concept map
 and watch-outs. Read only the pack of the user's country. The packs and their status:
@@ -87,6 +87,9 @@ and watch-outs. Read only the pack of the user's country. The packs and their st
 - `us` United States: seed
 
 Write the currency, dates and numbers into the files as each skill's references say (docusign-solution: the manifest's `region`).
+Dates take two forms. Document text uses "Dates in text" (14.12.2026 in Germany). Docusign date fields and web-form dates
+use "Date fields and web forms" (the manifest's `region.dateFormat`). Docusign has no dd.MM.yyyy format: a German date
+field is dd/MM/yyyy.
 Use the amount style everywhere a number shows: documents, web forms and screens.
 
 ## Warnings

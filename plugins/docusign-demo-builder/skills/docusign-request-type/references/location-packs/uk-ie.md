@@ -6,10 +6,12 @@ Sub-region: UK & Ireland. Status: Seed: written from the variation framework and
 
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates | Entities | Customers’ data center | Law | Regulators |
-|---|---|---|---|---|---|---|---|---|---|
-| United Kingdom | en-GB | English (UK) | GBP | £1,234.56 | DD/MM/YYYY | Ltd, plc, LLP | EU | UK GDPR and the Data Protection Act 2018, Employment Rights Act 1996, Public Interest Disclosure Act 1998 | ICO; FCA and PRA (financial services) |
-| Ireland | en-IE | English (Ireland) | EUR | €1,234.56 | DD/MM/YYYY | Limited, DAC, plc | EU | GDPR and the Data Protection Act 2018 (Ireland), Protected Disclosures Act 2014, DORA, NIS2 | Data Protection Commission; Central Bank of Ireland (financial services) |
+| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+|---|---|---|---|---|---|---|---|---|---|---|
+| United Kingdom | en-GB | English (UK) | GBP | £1,234.56 | DD/MM/YYYY | dd/MM/yyyy | Ltd, plc, LLP | EU | UK GDPR and the Data Protection Act 2018, Employment Rights Act 1996, Public Interest Disclosure Act 1998 | ICO; FCA and PRA (financial services) |
+| Ireland | en-IE | English (Ireland) | EUR | €1,234.56 | DD/MM/YYYY | dd/MM/yyyy | Limited, DAC, plc | EU | GDPR and the Data Protection Act 2018 (Ireland), Protected Disclosures Act 2014, DORA, NIS2 | Data Protection Commission; Central Bank of Ireland (financial services) |
+
+Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Signature and identity
 

@@ -4,11 +4,16 @@
 
 Sub-region: Mexico. Status: Seed: written from the variation framework and the EMEA reviewer’s examples. No regional owner has reviewed it. Regional owner: not named yet. Last reviewed: never.
 
+Confirmed on 2026-12-14: The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian.
+Confirmed on 2026-12-14: Customers here are demoed from NA demo accounts (data center NA).
+
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates | Entities | Customers’ data center | Law | Regulators |
-|---|---|---|---|---|---|---|---|---|---|
-| Mexico | es-MX | Spanish (Mexico) | MXN | $1,234.56 MXN | DD/MM/YYYY | S.A. de C.V., S. de R.L. de C.V. | NA | Código de Comercio (electronic signature), NOM-151-SCFI-2016 (conservation), LFPDPPP, Ley Federal del Trabajo | SAT; the federal data protection authority; CNBV and Banxico (financial services) |
+| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Mexico | es-MX | Spanish (Mexico) | MXN | $1,234.56 MXN | DD/MM/YYYY | dd/MM/yyyy | S.A. de C.V., S. de R.L. de C.V. | NA | Código de Comercio (electronic signature), NOM-151-SCFI-2016 (conservation), LFPDPPP, Ley Federal del Trabajo | SAT; the federal data protection authority; CNBV and Banxico (financial services) |
+
+Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Signature and identity
 

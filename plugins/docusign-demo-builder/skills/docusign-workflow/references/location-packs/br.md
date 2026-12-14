@@ -4,11 +4,16 @@
 
 Sub-region: Brazil. Status: Seed: written from the variation framework and the EMEA reviewer’s examples. No regional owner has reviewed it. Regional owner: not named yet. Last reviewed: never.
 
+Confirmed on 2026-12-14: The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian.
+Confirmed on 2026-12-14: Customers here are demoed from NA demo accounts (data center NA).
+
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates | Entities | Customers’ data center | Law | Regulators |
-|---|---|---|---|---|---|---|---|---|---|
-| Brazil | pt-BR | Portuguese (Brazil) | BRL | R$ 1.234,56 | DD/MM/YYYY | Ltda., S.A. | NA | LGPD, Law 14.063/2020 (electronic signature tiers), MP 2.200-2/2001 (ICP-Brasil), CLT | ANPD; Banco Central do Brasil and CVM (financial services) |
+| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Brazil | pt-BR | Portuguese (Brazil) | BRL | R$ 1.234,56 | DD/MM/YYYY | dd/MM/yyyy | Ltda., S.A. | NA | LGPD, Law 14.063/2020 (electronic signature tiers), MP 2.200-2/2001 (ICP-Brasil), CLT | ANPD; Banco Central do Brasil and CVM (financial services) |
+
+Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Signature and identity
 

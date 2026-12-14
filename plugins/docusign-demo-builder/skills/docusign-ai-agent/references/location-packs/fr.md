@@ -4,11 +4,15 @@
 
 Sub-region: France. Status: Seed: written from the variation framework and the EMEA reviewer’s examples. No regional owner has reviewed it. Regional owner: not named yet. Last reviewed: never.
 
+Confirmed on 2026-12-14: The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian.
+
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates | Entities | Customers’ data center | Law | Regulators |
-|---|---|---|---|---|---|---|---|---|---|
-| France | fr-FR | French | EUR | 1 234,56 € | DD/MM/YYYY | SAS, SA, SARL | EU | RGPD, annexe de sous-traitance (DPA), Code du travail (délit de marchandage), DORA, NIS2 | CNIL; ACPR and AMF (financial services) |
+| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+|---|---|---|---|---|---|---|---|---|---|---|
+| France | fr-FR | French | EUR | 1 234,56 € | DD/MM/YYYY | dd/MM/yyyy | SAS, SA, SARL | EU | RGPD, annexe de sous-traitance (DPA), Code du travail (délit de marchandage), DORA, NIS2 | CNIL; ACPR and AMF (financial services) |
+
+Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Signature and identity
 

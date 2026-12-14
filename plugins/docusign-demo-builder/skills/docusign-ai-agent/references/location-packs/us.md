@@ -6,9 +6,11 @@ Sub-region: United States. Status: Seed: written from the variation framework an
 
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates | Entities | Customers’ data center | Law | Regulators |
-|---|---|---|---|---|---|---|---|---|---|
-| United States | en-US | English (US) | USD | $1,234.56 | MM/DD/YYYY | Inc., LLC, Corp. | NA | The stories' own (they start in the US) | The stories' own |
+| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+|---|---|---|---|---|---|---|---|---|---|---|
+| United States | en-US | English (US) | USD | $1,234.56 | MM/DD/YYYY | MM/dd/yyyy | Inc., LLC, Corp. | NA | The stories' own (they start in the US) | The stories' own |
+
+Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Signature and identity
 

@@ -4,11 +4,15 @@
 
 Sub-region: Italy. Status: Available, not yet reviewed. No regional owner has reviewed it. Regional owner: not named yet. Last reviewed: never.
 
+Confirmed on 2026-12-14: The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian.
+
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates | Entities | Customers’ data center | Law | Regulators |
-|---|---|---|---|---|---|---|---|---|---|
-| Italy | it-IT | Italian | EUR | 1.234,56 € | DD/MM/YYYY | S.r.l., S.p.A. | EU | GDPR and the Codice Privacy, Nomina a Responsabile del Trattamento, Amministratore di Sistema, DORA, NIS2 | Garante Privacy; Banca d’Italia, IVASS and CONSOB (financial services) |
+| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Italy | it-IT | Italian | EUR | 1.234,56 € | DD/MM/YYYY | dd/MM/yyyy | S.r.l., S.p.A. | EU | GDPR and the Codice Privacy, Nomina a Responsabile del Trattamento, Amministratore di Sistema, DORA, NIS2 | Garante Privacy; Banca d’Italia, IVASS and CONSOB (financial services) |
+
+Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Signature and identity
 

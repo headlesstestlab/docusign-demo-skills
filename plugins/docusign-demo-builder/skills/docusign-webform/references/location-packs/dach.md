@@ -4,13 +4,17 @@
 
 Sub-region: DACH. Status: Seed: written from the variation framework and the EMEA reviewer’s examples. No regional owner has reviewed it. Regional owner: not named yet. Last reviewed: never.
 
+Confirmed on 2026-12-14: The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian.
+
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates | Entities | Customers’ data center | Law | Regulators |
-|---|---|---|---|---|---|---|---|---|---|
-| Germany | de-DE | German | EUR | 1.234,56 € | DD.MM.YYYY | GmbH, AG, SE | EU | GDPR and BDSG, AVV (Auftragsverarbeitungsvertrag), AÜG, BetrVG, DORA, NIS2 | BfDI and the state data protection authorities; BaFin (financial services) |
-| Austria | de-AT | German (Austria) | EUR | € 1.234,56 | DD.MM.YYYY | GmbH, AG | EU | GDPR and the DSG, ArbVG (works council), DORA, NIS2 | Datenschutzbehörde; FMA (financial services) |
-| Switzerland | de-CH | German (Switzerland) | CHF | CHF 1’234.56 | DD.MM.YYYY | AG, GmbH | EU | revFADP (nDSG), ZertES, Code of Obligations; GDPR only where EU data is in scope | FDPIC (EDÖB); FINMA (financial services) |
+| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Germany | de-DE | German | EUR | 1.234,56 € | DD.MM.YYYY | dd/MM/yyyy | GmbH, AG, SE | EU | GDPR and BDSG, AVV (Auftragsverarbeitungsvertrag), AÜG, BetrVG, DORA, NIS2 | BfDI and the state data protection authorities; BaFin (financial services) |
+| Austria | de-AT | German (Austria) | EUR | € 1.234,56 | DD.MM.YYYY | dd/MM/yyyy | GmbH, AG | EU | GDPR and the DSG, ArbVG (works council), DORA, NIS2 | Datenschutzbehörde; FMA (financial services) |
+| Switzerland | de-CH | German (Switzerland) | CHF | CHF 1’234.56 | DD.MM.YYYY | dd/MM/yyyy | AG, GmbH | EU | revFADP (nDSG), ZertES, Code of Obligations; GDPR only where EU data is in scope | FDPIC (EDÖB); FINMA (financial services) |
+
+Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Signature and identity
 

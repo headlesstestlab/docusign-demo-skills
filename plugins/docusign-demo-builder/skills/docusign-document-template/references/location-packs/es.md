@@ -4,11 +4,15 @@
 
 Sub-region: Spain. Status: Available, not yet reviewed. No regional owner has reviewed it. Regional owner: not named yet. Last reviewed: never.
 
+Confirmed on 2026-12-14: The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian.
+
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates | Entities | Customers’ data center | Law | Regulators |
-|---|---|---|---|---|---|---|---|---|---|
-| Spain | es-ES | Spanish (Spain) | EUR | 1.234,56 € | DD/MM/YYYY | S.L., S.A. | EU | GDPR and LOPDGDD (Art. 5 deber de confidencialidad), Contrato de Encargado del Tratamiento, cesión ilegal de trabajadores, DORA, NIS2 | AEPD; Banco de España and CNMV (financial services) |
+| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Spain | es-ES | Spanish (Spain) | EUR | 1.234,56 € | DD/MM/YYYY | dd/MM/yyyy | S.L., S.A. | EU | GDPR and LOPDGDD (Art. 5 deber de confidencialidad), Contrato de Encargado del Tratamiento, cesión ilegal de trabajadores, DORA, NIS2 | AEPD; Banco de España and CNMV (financial services) |
+
+Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Signature and identity
 

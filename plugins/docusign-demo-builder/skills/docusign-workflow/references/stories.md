@@ -20,8 +20,8 @@ Name a story by its title and id. The user opens it in Demo Hydrator.
 - `the-certificate-that-lapsed` The certificate that lapsed · Vendors & procurement · Agreement Manager, Iris, Workflow, Workspaces · multi-industry services company
 - `the-contract-and-the-system-disagree` The contract and the system disagree · Finance & billing · Agreement Manager, Iris · multi-industry services company
 - `the-data-vendors-without-a-dpa` The data vendors without a DPA · Privacy & security · Agreement Manager, Iris, Agreement Desk, Workflow, Worksheets · multi-industry services company
-- `the-deal-that-lands-once` The deal that lands once · Intake & deal desk · Agreement Manager, CLM, eSignature · multi-industry services company
-- `the-discount-that-triggered-an-mfn` The discount that triggered an MFN · Sales & account management · Agreement Manager, Iris, Agreement Desk, Workflow · multi-industry services company
+- `the-deal-that-lands-once` The deal that lands once · Intake & deal desk · Agreement Manager, CLM, eSignature · multi-industry services company · not for EMEA: Its premise and anchor are US SEC revenue-reporting rules, with no EMEA equivalent checked · instead EMEA: `only-legal-risk-goes-to-legal`
+- `the-discount-that-triggered-an-mfn` The discount that triggered an MFN · Sales & account management · Agreement Manager, Iris, Agreement Desk, Workflow · multi-industry services company · not for EMEA: A US software-vendor pricing question, not relevant to EMEA financial services · instead EMEA: `the-price-increase-letter`
 - `the-exit-nobody-planned` The exit nobody planned · Vendors & procurement · Agreement Manager, Iris, Worksheets · multi-industry services company
 - `the-file-at-the-exit` The file at the exit · People & HR · Agreement Manager, Iris · software company
 - `the-leave-across-the-cycle` The leave across the cycle · People & HR · Agreement Manager, Iris · software company
@@ -31,7 +31,7 @@ Name a story by its title and id. The user opens it in Demo Hydrator.
 - `the-notice-of-inspection` The notice of inspection · People & HR · Agreement Manager, Iris · software company
 - `the-notice-that-went-to-the-wrong-place` The notice that went to the wrong place · Legal & disputes · Agreement Manager, Iris, Worksheets · multi-industry services company
 - `the-pen-test-nobody-authorized-in-writing` The pen test nobody authorized in writing · Privacy & security · Agreement Manager, Iris, Agreement Desk, Workflow, eSignature · multi-industry services company
-- `the-pilot-that-never-ended` The pilot that never ended · Sales & account management · Agreement Manager, Iris, Agreement Desk · multi-industry services company
+- `the-pilot-that-never-ended` The pilot that never ended · Sales & account management · Agreement Manager, Iris, Agreement Desk · multi-industry services company · not for EMEA: A software-licensing pilot story, not suitable for EMEA financial services · instead EMEA: `the-renewal-you-would-have-missed`
 - `the-price-increase-letter` The price-increase letter · Vendors & procurement · Agreement Manager, Iris, Worksheets · multi-industry services company
 - `the-renewal-you-would-have-missed` The renewal you would have missed · Vendors & procurement · Agreement Manager, Iris, Workflow, Worksheets · multi-industry services company
 - `the-security-review-that-held-up-the-deal` The security review that held up the deal · Privacy & security · Agreement Manager, Iris, Agreement Desk · multi-industry services company
@@ -50,4 +50,4 @@ Name a story by its title and id. The user opens it in Demo Hydrator.
 - `which-terms-actually-govern` Which terms actually govern · Legal & disputes · Agreement Manager, Iris, Worksheets · multi-industry services company
 - `who-can-train-on-our-data` Who can train on our data · Privacy & security · Agreement Manager, Iris, Worksheets · multi-industry services company
 - `who-can-we-name` Who can we name · Sales & account management · Agreement Manager, Worksheets · multi-industry services company
-- `the-deal-that-lands-once-without-clm` The deal that lands once without CLM · Intake & deal desk · Agreement Manager, Agreement Desk, Workflow, eSignature · multi-industry services company
+- `the-deal-that-lands-once-without-clm` The deal that lands once without CLM · Intake & deal desk · Agreement Manager, Agreement Desk, Workflow, eSignature · multi-industry services company · not for EMEA: Its premise and anchor are US SEC revenue-reporting rules, with no EMEA equivalent checked · instead EMEA: `only-legal-risk-goes-to-legal`
