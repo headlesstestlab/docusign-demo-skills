@@ -2,7 +2,7 @@
 name: docusign-workflow
 description: Builds one Docusign Workflow Builder (formerly Maestro) workflow as an Import Workflow .zip - steps, approvals, parallel reviews, branches, identity checks and the start (link, Salesforce Flow, API call, envelope event or schedule), with optional upload in the user's signed-in browser. Use it when the request is only the automation and every document already exists or is uploaded at send time - notify people when an envelope completes or is declined, route a contract through a chain of approvers (any number, in order or in parallel), send a PDF a system already produced, have someone upload a file for another to acknowledge, a scheduled reminder or report. Not when a document, agreement, form, request type or AI agent must be built as well (a policy to acknowledge, an agreement with deal data, an intake form) - use docusign-solution.
 metadata:
-  version: "v2026.12.14.5"
+  version: "v2026.12.14.6"
 ---
 
 # Docusign workflow builder
@@ -152,8 +152,9 @@ Do this every time you finish, without being asked: the user must never have to 
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<process>-workflow.zip` (lowercase words and hyphens, for example `acme-contract-approval-workflow.zip`). Never a bare name such as `bundle.zip`.
-2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-workflow.zip <files>` with the workflow .zip the compile wrote. In Cowork,
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-workflow.zip --customer '{"name":"Acme"}' <files>` with the workflow .zip the compile wrote. In Cowork,
    add `--to <folder>` for the folder the user selected.
+   `--customer` is the customer answer as JSON: `{ "name", "legalName"?, "shortNames"?: [], "domain"? }`. Only name is required.
 3. **Share only this .zip**, never the files in it one by one:
    - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
      file only in your workspace (`/home/claude/…`) cannot be downloaded;
@@ -162,7 +163,7 @@ Write each line the user reads (this block, a question, an error) to `references
 4. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
    **Your workflow:** `<customer>-<process>-workflow.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
-   **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there (or in Docusign: Automations ▸ Workflows ▸ Create Workflow ▸ Import Workflow).
+   **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there (or in Docusign: Automations ▸ Workflows ▸ Create Workflow ▸ Import Workflow, select the 01-….zip in it).
 
 ## Files
 - `scripts/compile.mjs`: spec (with its project folder) to an Import Workflow `.zip`, with checks.

@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.14.5"
+  version: "v2026.12.14.6"
 ---
 
 # Docusign solution builder
@@ -46,9 +46,9 @@ question you ask with the answer (`{ "question", "answer" }`, verbatim) and each
 Pin down: how it starts, who fills in what, which documents, who approves and in what order, who signs, where AI
 is wanted, who is told at the end, the platform (IAM or CLM).
 
-**A country or a language** (the tailoring answers): write the manifest's `region` and, for a language other than
-English, its `language`, as `references/planning.md` §8 *Region* and *Language* says (Docusign has no dd.MM.yyyy). The
-compile refuses a field, text or setting that disagrees, naming it.
+**The tailoring answers**: write the manifest's `customer` (`references/solution-spec.md`), `region` and, for a
+language other than English, `language` (`references/planning.md` §8; Docusign has no dd.MM.yyyy). The compile
+refuses a field, text or setting that disagrees, naming it.
 
 ### 2. Plan the asset set
 Follow `references/planning.md` table by table: platform → start → data source → documents → approvals → AI →

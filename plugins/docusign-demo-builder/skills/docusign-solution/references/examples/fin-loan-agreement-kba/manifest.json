@@ -1,6 +1,10 @@
 {
   "id": "fin-loan-agreement-kba",
   "name": "Small business loan agreements from the loan system",
+  "customer": {
+    "name": "Fontara",
+    "legalName": "Fontara, Inc."
+  },
   "description": "The loan system starts the workflow by API with the borrower, amount, APR and term, and a co-borrower when there is one. The workflow prepares the loan agreement's eSignature template with those values; each borrower passes knowledge-based authentication (US KBA) before signing, then the officer countersigns. Without a co-borrower, the template has no co-borrower role.",
   "workflows": [
     "business-loan-agreement"

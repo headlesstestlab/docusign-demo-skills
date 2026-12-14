@@ -1,6 +1,10 @@
 {
   "id": "fin-credit-application",
   "name": "B2B credit applications with guarantor and credit approval",
+  "customer": {
+    "name": "Fontara",
+    "legalName": "Fontara, Inc."
+  },
   "description": "A new B2B customer applies for credit terms on the website. The application is generated and signed by the applicant; over $50,000 a guarantor signs the personal guarantee too. Once signed, an Agreement Desk request is opened and the Credit Team approves or declines it; the outcome is the request's status.",
   "workflows": [
     "credit-application-intake",

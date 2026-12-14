@@ -2,7 +2,7 @@
 name: docusign-clm
 description: Builds Docusign CLM (Contract Lifecycle Management, formerly SpringCM) assets as files - Advanced Workflows as the designer's Import JSON (approvals, decisions, external review, signature, doc generation, child workflows, XPath on Params, attribute updates, folder moves), Doc Gen forms with their Word template, and classic eForms as HTML with attributes, show-if rules and the workflow each submit starts. Use it for anything that runs inside CLM - a CLM workflow, CLM intake or eForm, Doc Launcher or doc-gen form, a contract request, filing or metadata update in CLM - even if they only describe the process. Not for Workflow Builder (IAM) or Agreement Desk - use docusign-solution, docusign-workflow or docusign-request-type.
 metadata:
-  version: "v2026.12.14.6"
+  version: "v2026.12.14.7"
 ---
 
 # Docusign CLM builder
@@ -218,8 +218,9 @@ Do this every time you finish, without being asked: the user must never have to 
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<process>-clm.zip` (lowercase words and hyphens, for example `acme-contract-intake-clm.zip`). Never a bare name such as `bundle.zip`.
-2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-clm.zip <files>` with the folder the compile wrote (--out-dir). In Cowork,
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-clm.zip --customer '{"name":"Acme"}' <files>` with the folder the compile wrote (--out-dir). In Cowork,
    add `--to <folder>` for the folder the user selected.
+   `--customer` is the customer answer as JSON: `{ "name", "legalName"?, "shortNames"?: [], "domain"? }`. Only name is required.
 3. **Share only this .zip**, never the files in it one by one:
    - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
      file only in your workspace (`/home/claude/…`) cannot be downloaded;

@@ -2,7 +2,7 @@
 name: docusign-webform
 description: Builds a Docusign Web Form as an importable configuration .json (Start ▸ Web Forms ▸ Upload Configuration) - intake, registration, survey, application, onboarding or claims forms with pages, fields, uploads, validation and show/hide rules, with optional upload and activation in the user's signed-in browser. Use it when someone wants only a data-collection form - create, convert or fix a web form, a web form JSON or form config, or clean an exported form for re-upload. Not when anyone signs on or after the form, or the submission must generate a document, send an email or route approvals - that needs a template or workflow as well, so use docusign-solution.
 metadata:
-  version: "v2026.12.14.5"
+  version: "v2026.12.14.6"
 ---
 
 # Docusign Web Form builder
@@ -154,8 +154,9 @@ Do this every time you finish, without being asked: the user must never have to 
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<form>-webform.zip` (lowercase words and hyphens, for example `acme-vendor-intake-webform.zip`). Never a bare name such as `bundle.zip`.
-2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<form>-webform.zip <files>` with the .webform.json and its spec. In Cowork,
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<form>-webform.zip --customer '{"name":"Acme"}' <files>` with the .webform.json and its spec. In Cowork,
    add `--to <folder>` for the folder the user selected.
+   `--customer` is the customer answer as JSON: `{ "name", "legalName"?, "shortNames"?: [], "domain"? }`. Only name is required.
 3. **Share only this .zip**, never the files in it one by one:
    - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
      file only in your workspace (`/home/claude/…`) cannot be downloaded;

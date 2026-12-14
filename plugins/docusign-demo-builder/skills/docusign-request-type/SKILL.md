@@ -2,7 +2,7 @@
 name: docusign-request-type
 description: Builds Docusign Agreement Desk request types - the entries in Create Request's picker with the intake form a requester fills in - as an importable .zip, with fields stored to agreement fields or the account's custom fields and show/hide rules, with optional import in the user's signed-in browser. Use it when someone wants only the intake side of Agreement Desk - a request type, intake form, legal front door, request catalogue, or requests that arrive by email - for NDAs, contracts, legal questions, purchases or policy exceptions. Not when the request must also be handled automatically (generate, approve, send) - use docusign-solution; for CLM eForms use docusign-clm.
 metadata:
-  version: "v2026.12.14.5"
+  version: "v2026.12.14.6"
 ---
 
 # Docusign request type builder
@@ -120,8 +120,9 @@ Do this every time you finish, without being asked: the user must never have to 
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<intake>-request-type.zip` (lowercase words and hyphens, for example `acme-nda-request-request-type.zip`). Never a bare name such as `bundle.zip`.
-2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<intake>-request-type.zip <files>` with each request type .zip the compile wrote. In Cowork,
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<intake>-request-type.zip --customer '{"name":"Acme"}' <files>` with each request type .zip the compile wrote. In Cowork,
    add `--to <folder>` for the folder the user selected.
+   `--customer` is the customer answer as JSON: `{ "name", "legalName"?, "shortNames"?: [], "domain"? }`. Only name is required.
 3. **Share only this .zip**, never the files in it one by one:
    - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
      file only in your workspace (`/home/claude/…`) cannot be downloaded;
@@ -130,7 +131,7 @@ Write each line the user reads (this block, a question, an error) to `references
 4. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
    **Your request type:** `<customer>-<intake>-request-type.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
-   **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there (or in Docusign: Requests ▸ Settings ▸ Request types ▸ Import).
+   **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there (or in Docusign: Requests ▸ Settings ▸ Request types ▸ Import, select the numbered .zip in it).
 
 ## Files
 - `scripts/compile.mjs`: specs to import `.zip`(s), with checks.

@@ -34,6 +34,7 @@ import { makeZip, readZip } from './zip.mjs';
 import { deskSettingsSheet, validateDeskSettings } from './desk-settings.mjs';
 import { SPEC_DIRS, capabilitiesUsedBy } from './capabilities.mjs';
 import { findLanguage, languageProblems, LANGUAGES } from './languages.mjs';
+import { customerProblems } from './customer.mjs';
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 /** Every request type of the library (the skill ships them all in scripts/assets/ for this). */
 export function libraryRequestTypes() {
@@ -103,7 +104,7 @@ export const nonUsRegion = (r) => !!r && (r.currency !== 'USD' || r.dateFormat !
 export const BUNDLE_AT = new Date('2026-10-21T00:00:00Z');
 const OWNER = { userId: '00000000-0000-0000-0000-000000000000', userName: 'Docusign screen gallery' };
 const APPS = { [SF_CONNECTOR]: 'Salesforce' };
-const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'integration', 'notBuildable', 'basedOnStory', 'region', 'language', 'papers'];
+const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'integration', 'notBuildable', 'basedOnStory', 'customer', 'region', 'language', 'papers'];
 export const HOW = {
     agent: 'Agent Studio ▸ Create agent: fill it in from the build sheet (.md), then press Publish. A hand-made agent gets a new key. So after the workflow import, select it again in each Execute AI Agent step.',
     workflow: 'Agreements ▸ Workflows ▸ Create Workflow ▸ Import Workflow, then select the .zip. For each connected app it asks about, select the account\'s connection, then press Next. It lands as a draft: review every step, then press Review & Publish.',
@@ -546,6 +547,11 @@ export function compileSolution(s, v = {}, o = {}) {
         throw new Error(`solution id "${s.id}": kebab-case`);
     if (s.region) {
         const p = regionProblems(s.region);
+        if (p.length)
+            throw new Error(`${s.id}: ${p.join('; ')}`);
+    }
+    if (s.customer !== undefined) {
+        const p = customerProblems(s.customer);
         if (p.length)
             throw new Error(`${s.id}: ${p.join('; ')}`);
     }
@@ -1017,7 +1023,7 @@ function resolved(s, steps, wfs, specs, files, accountBound, { agreementSearch, 
         ...(s.prerequisites ?? []).filter((text) => !(placeholders.length && /@example\.(com|org|net)\b/i.test(text) && /\breplace\b/i.test(text)) && !(folders && /\bfolders?\b/i.test(text) && folders.names.some((x) => text.includes(x)))).map((text, i) => ({ id: `manifest-${i + 1}`, text, how: '', capabilities: [], check: 'manifest', for: [] })),
     ];
     return {
-        id: s.id, name: s.name, ...(s.description ? { description: s.description } : {}), ...(s.basedOnStory ? { basedOnStory: s.basedOnStory } : {}), ...(s.region ? { region: s.region } : {}), ...(s.language ? { language: s.language } : {}), builtAt: BUNDLE_AT.toISOString(), accountBound,
+        id: s.id, name: s.name, ...(s.description ? { description: s.description } : {}), ...(s.basedOnStory ? { basedOnStory: s.basedOnStory } : {}), ...(s.customer ? { customer: s.customer } : {}), ...(s.region ? { region: s.region } : {}), ...(s.language ? { language: s.language } : {}), builtAt: BUNDLE_AT.toISOString(), accountBound,
         order: steps.map((x) => ({ step: x.n, kind: x.kind, name: x.name, files: x.files.map((f) => ({ path: f, sha256: sha(files.find((y) => y.path === f).data) })) })),
         workflows: wfs,
         salesforce, customFields: [...new Set(wfs.flatMap((w) => w.customFields))].sort(), connectedApps: apps,
@@ -1130,6 +1136,8 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
         L.push(s.description, '');
     if (s.basedOnStory)
         L.push(`basedOnStory: ${s.basedOnStory} (the Docusign demo story it adapts)`, '');
+    if (s.customer)
+        L.push(`Customer: ${s.customer.name}${s.customer.legalName ? ` (${s.customer.legalName})` : ''}.`, '');
     if (s.region)
         L.push(`Region: ${s.region.country}. Amounts in ${s.region.currency}, dates ${s.region.dateFormat}, numbers ${s.region.numberFormat ?? '1,234.56'}.`, '');
     if (s.language)

@@ -72,6 +72,7 @@ bundle and never written twice:
 | `integration` | strings | what a caller must send that the compile cannot see (a CSV header, a Flow's inputs). Each API-started workflow's trigger call and an example `trigger_inputs` payload are derived and printed anyway (README "Integration notes") |
 | `notBuildable` | string | why nothing is built as asked; required when the bundle has no assets |
 | `basedOnStory` | string | the demo story the bundle adapts: the `id` in the story files' `story.json`. Written to solution.json and the README; Load what Claude made records it as the story the load is based on. Every item the bundle creates is named for the customer ("Cascadia Third Party Paper Triage"): the check refuses a library item's name, which on an account where the story is set up would arrive as "<name> (2)". It reuses the story's custom fields with their library labels (the check refuses another label) and adds none of its own unless asked (a warning names each one: it stays on the account for good) |
+| `customer` | `{ name, legalName?, shortNames?, domain? }` | the customer the bundle is built for, from the tailoring answers. Written to solution.json and the README. Required by the skill's compile. See *Customer* below |
 | `papers` | `[{ file, kind?, expect?, clauses?, parties? }]` | the demo papers the story files (the vendor's MSA, an NDA): each a full `.docx` in `<project>/papers/`, checked, not carried in the bundle. `kind` (`msa`, `services`, `agreement`, `nda`, `dpa`, `sow`, `order`, `change`, `amendment`) when the name does not say it; `expect` the triage's verdict (red, yellow, green); `clauses` the sections the triage scores; `parties` the legal names as the answer key gives them. Every paper in `papers/` is checked, listed or not (a playbook or a redline is no paper). The compile (src/paper-check.ts) warns on a paper under its kind's word floor (MSA 1,200, services agreement 900, data processing 650, NDA 500, statement of work 400, other agreement 400, order form 350, change order 250, amendment 180: about 75% of the shortest story paper of each kind), without its kind's sections (English papers), a `clauses` section, both parties' entity types and addresses, or a Name/Title/Date signature block per party; with "demo", "sample …" or "fictitious" in its body; or naming a party the manifest's text (name, description, prerequisites, gaps, `parties`) does not. Each warning names the paper, what is missing and how to fix it, then one line says "N of M papers look thin"; the bundle is still written. `--strict-papers` (compile.mjs; the gallery's tests on story papers) refuses instead |
 | `region` | `{ country, currency, dateFormat, numberFormat? }` | the customer's region, when the prompt names one: `currency` an upper-case code the web-form builder offers (`EUR`), `dateFormat` `MM/dd/yyyy` / `dd/MM/yyyy` / `yyyy/MM/dd` (Docusign has no dd.MM.yyyy), `numberFormat` `1,234.56` / `1.234,56`. See *Region* below |
 | `language` | a name or a list | the language the bundle is written in: `German`, `Spanish`, `Portuguese (Brazil)`, `French`, `French (Canada)`, `Italian`, `Dutch`, `Japanese` (English: leave out). See *Language* below |
@@ -159,10 +160,24 @@ settings must agree: a web form's `locale`, each eSignature recipient's `message
 `signBlockLabels` of every document with signature blocks. A library asset the bundle reuses as it is gets a warning.
 `test/languages.test.ts` is the regression case.
 
+**Customer.** Every bundle and hand-off a skill builds records its customer (2026-12-14), so Demo Hydrator's
+name check looks for that customer's names only. The shape (`src/customer.ts`):
+
+```json
+"customer": { "name": "Rheinwerk", "legalName": "Rheinwerk Maschinenbau GmbH", "shortNames": ["RWM"], "domain": "rheinwerk.de" }
+```
+
+`name` is required: the name the items are named for, as the tailoring answer gives it. `legalName` is the legal entity
+when the user gave one, `shortNames` other names the customer goes by, `domain` a lowercase host (no scheme or path). Unknown
+keys and empty strings are refused. A bundle carries it as solution.json's top-level `customer`. A single-asset hand-off
+(`scripts/handoff.mjs --customer '<json>'`, `src/skill-handoff-zip.ts`) carries it as `customer.json` at the zip's top:
+`{ "customer": { … } }`; an import package handed over alone goes in as `01-<name>.zip` beside it. The skills' compile
+(`checkSolution` with `requireCustomer`) and `handoff.mjs` refuse a build without it; a bundle from before 2026-12-14 has none.
+
 **Approvers.** An approval's approver at `@example.com` is refused: Load what Claude made cannot match it to anyone, and the
 approval waited on nobody. Use a real address, `{ "user": "presenter" }` (whoever loads the bundle) or a `{ "group" }`.
 
-`solution.json` is the resolved manifest: the upload order with each file's sha256, each workflow's carried
+`solution.json` is the resolved manifest: the customer, the upload order with each file's sha256, each workflow's carried
 and named components, statuses, Salesforce fields, connected apps, custom fields, the prerequisites and the gaps.
 
 ## Account values (`--account`)

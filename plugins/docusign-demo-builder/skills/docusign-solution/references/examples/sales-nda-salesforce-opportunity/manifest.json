@@ -1,6 +1,10 @@
 {
   "id": "sales-nda-salesforce-opportunity",
   "name": "Mutual NDA from a Salesforce Opportunity",
+  "customer": {
+    "name": "Fontara",
+    "legalName": "Fontara, Inc."
+  },
   "description": "Started from the Opportunity (Start with Docusign): the NDA is filled from the Opportunity's Account, the customer's signer signs, then the rep; when it completes, the Opportunity's NDA Status field is set to Signed. The signed NDA is filed on the Opportunity as one PDF with the Certificate of Completion.",
   "workflows": [
     "opportunity-mutual-nda"

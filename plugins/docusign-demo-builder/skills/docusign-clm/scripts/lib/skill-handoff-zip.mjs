@@ -5,9 +5,12 @@
  * Load what Claude made refused both, and he had to ask Claude for a zip. scripts/build-docusign-skills.ts ships this
  * module in every skill, with scripts/handoff.mjs calling main():
  *
- *   node <skill-dir>/scripts/handoff.mjs --name <customer>-<what>.zip [--to <folder>] <file or folder> …
+ *   node <skill-dir>/scripts/handoff.mjs --name <customer>-<what>.zip --customer '<json>' [--to <folder>] <file or folder> …
  *
- * - One .zip in: that file under the name (a bundle, or an import package that Docusign and Demo Hydrator take as it is).
+ * - --customer (2026-12-14): the customer from the tailoring answers (src/customer.ts), written as customer.json
+ *   `{ "customer": { name, legalName?, shortNames?, domain? } }` at the zip's top, so Demo Hydrator's name check looks for
+ *   that customer only. Required, except for a docusign-solution bundle: its solution.json carries `customer`.
+ * - A docusign-solution bundle in: that file under the name.
  * - Otherwise the files are zipped with a README.md that lists them; a folder adds every file in it, under the folder's
  *   name. A file Demo Hydrator loads (`.webform.json`, `.esign-template.json`, an import package `.zip`, an agent's
  *   `.revision.json` and its build sheet) goes at the top as `NN-<name>`: the numbered step the webapp's lib/bundles.ts
@@ -18,7 +21,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { makeZip } from './zip.mjs';
+import { makeZip, readZip } from './zip.mjs';
+import { customerProblems } from './customer.mjs';
 /** claude.ai and the Claude app: the folder whose files the chat can show as file cards. */
 export const OUTPUTS = '/mnt/user-data/outputs';
 /** The name rule of every hand-off: lowercase words and hyphens, at least two, ending .zip. */
@@ -27,9 +31,20 @@ export function nameProblem(name) {
         return `--name ${name || '(none)'}: name it for the customer and what it is, in lowercase words and hyphens, ending .zip (for example acme-nda-checker-agent.zip)`;
     return null;
 }
+/** A docusign-solution bundle: one .zip whose solution.json (at the top or in its one folder) carries the customer. */
+export function isSolutionBundle(files) {
+    if (files.length !== 1 || !/\.zip$/i.test(files[0].path))
+        return false;
+    try {
+        return readZip(files[0].data).some((e) => /^(?:[^/]+\/)?solution\.json$/.test(e.path));
+    }
+    catch {
+        return false;
+    }
+}
 /** The .zip's bytes from the files given (paths as they go in the zip). */
 export function handoffZip(files, o = {}) {
-    if (files.length === 1 && /\.zip$/i.test(files[0].path))
+    if (isSolutionBundle(files))
         return files[0].data;
     const entries = [];
     let n = 0;
@@ -60,6 +75,8 @@ export function handoffZip(files, o = {}) {
         else
             entries.push(f);
     }
+    if (o.customer)
+        entries.push({ path: 'customer.json', data: `${JSON.stringify({ customer: o.customer }, null, 2)}\n` });
     if (!entries.some((e) => e.path === 'README.md'))
         entries.unshift({ path: 'README.md', data: `# ${o.name ?? 'Hand-off'}\n\nThe files Claude made:\n\n${entries.map((e) => `- \`${e.path}\``).join('\n')}\n` });
     const seen = new Set();
@@ -87,24 +104,40 @@ function readInputs(paths) {
             .map((f) => ({ path: path.relative(root, f).split(path.sep).join('/'), data: fs.readFileSync(f) }));
     });
 }
+/** What is wrong with --customer: required unless the input is a docusign-solution bundle (its solution.json has it). */
+function customerArgProblems(arg, bundle) {
+    if (arg === undefined)
+        return bundle ? [] : ['--customer: give the customer from the tailoring answers, as JSON: \'{"name":"Rheinwerk","legalName":"Rheinwerk Maschinenbau GmbH","shortNames":[],"domain":"rheinwerk.de"}\' (only name is required)'];
+    let c;
+    try {
+        c = JSON.parse(arg);
+    }
+    catch (e) {
+        return [`--customer: not JSON (${e.message})`];
+    }
+    return customerProblems(c).map((p) => `--${p}`);
+}
 /** The command: writes the .zip and says where; the exit code. */
 export function main(argv, o = {}) {
     const args = [...argv];
     const flag = (f) => { const i = args.indexOf(f); return i < 0 ? undefined : args.splice(i, 2)[1]; };
     const name = flag('--name') ?? '';
     const to = flag('--to');
+    const customerArg = flag('--customer');
     const problem = nameProblem(name) ?? (args.length ? null : 'give the files or folders to hand over');
     const missing = args.filter((p) => !fs.existsSync(p));
-    if (problem || missing.length) {
-        for (const p of [problem, ...missing.map((m) => `${m}: no such file or folder`)].filter(Boolean))
+    const files = problem || missing.length ? [] : readInputs(args);
+    const problems = [problem, ...missing.map((m) => `${m}: no such file or folder`), ...(problem || missing.length ? [] : customerArgProblems(customerArg, isSolutionBundle(files)))].filter(Boolean);
+    if (problems.length) {
+        for (const p of problems)
             console.error(`ERROR   ${p}`);
-        console.error('usage: node handoff.mjs --name <customer>-<what>.zip [--to <folder>] <file or folder> …');
+        console.error('usage: node handoff.mjs --name <customer>-<what>.zip --customer \'{"name":"Acme"}\' [--to <folder>] <file or folder> …');
         return 1;
     }
     const dir = outputsDir(to);
     fs.mkdirSync(dir, { recursive: true });
     const out = path.join(dir, name);
-    const zip = handoffZip(readInputs(args), { ...o, name });
+    const zip = handoffZip(files, { ...o, name, ...(customerArg ? { customer: JSON.parse(customerArg) } : {}) });
     fs.writeFileSync(out, zip);
     const share = dir === OUTPUTS ? ' Share it now with your present-files tool, so the chat shows its file card.' : '';
     console.log(`HAND-OFF ${out} (${Math.max(1, Math.round(zip.length / 1024))} KB).${share} Then end your reply with the Hand-off block, naming this file and this folder.`);

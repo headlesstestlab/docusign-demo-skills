@@ -1,6 +1,10 @@
 {
   "id": "sales-mutual-nda-web-form",
   "name": "Mutual NDA requested from the website",
+  "customer": {
+    "name": "Fontara",
+    "legalName": "Fontara, Inc."
+  },
   "description": "A link on the website starts the workflow: the prospect fills a web form, Fontara's mutual NDA is generated from the answers, the prospect's signer signs, then the general counsel countersigns.",
   "namePrefix": "",
   "workflows": [

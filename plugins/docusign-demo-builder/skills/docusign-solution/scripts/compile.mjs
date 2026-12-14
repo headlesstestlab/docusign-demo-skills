@@ -74,6 +74,8 @@ const r = checkSolution(manifest, {
   ...(values ? { values } : {}),
   strictPapers,
   run,
+  // The customer from the tailoring answers: Demo Hydrator's name check reads solution.json `customer` (docs: references/solution-spec.md).
+  requireCustomer: true,
   builtBy: 'the docusign-solution skill (`node scripts/compile.mjs`)',
 });
 if (r.errors.length) fail(r.errors);

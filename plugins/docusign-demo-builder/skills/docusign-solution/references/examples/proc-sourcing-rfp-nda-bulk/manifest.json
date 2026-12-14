@@ -1,6 +1,10 @@
 {
   "id": "proc-sourcing-rfp-nda-bulk",
   "name": "RFP bid NDA, then the RFP pack",
+  "customer": {
+    "name": "Fontara",
+    "legalName": "Fontara, Inc."
+  },
   "description": "25 suppliers each sign the one-signer bid NDA, sent by Bulk Send from the bundle's RFP Bid NDA template. When an NDA is completed, a workflow From an Event (Envelope Completed, template = the RFP Bid NDA) emails that supplier the RFP pack link.",
   "esignTemplates": [
     "rfp-bid-nda"

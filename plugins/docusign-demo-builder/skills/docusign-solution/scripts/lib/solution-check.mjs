@@ -58,6 +58,9 @@ export function paperChecks(s, project, strict = false) {
 }
 export function checkSolution(s, o) {
     const r = { errors: [], warnings: [] };
+    // The skills build for one customer (2026-12-14): Demo Hydrator's name check reads solution.json `customer`.
+    if (o.requireCustomer && s.customer === undefined)
+        r.errors.push('customer: no `customer` in the manifest. Write it from the tailoring answers: { "name": "Rheinwerk", "legalName": "Rheinwerk Maschinenbau GmbH", "shortNames": [], "domain": "rheinwerk.de" } (only name is required)');
     const caps = new Map((o.capabilities ?? []).map((c) => [c.id, c]));
     if (o.roots?.[0]) {
         const p = paperChecks(s, o.roots[0], o.strictPapers);

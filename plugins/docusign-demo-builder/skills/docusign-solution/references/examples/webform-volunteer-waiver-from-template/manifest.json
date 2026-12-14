@@ -1,6 +1,10 @@
 {
   "id": "webform-volunteer-waiver-from-template",
   "name": "Volunteer waiver signed from the sign-up page",
+  "customer": {
+    "name": "Fontara",
+    "legalName": "Fontara, Inc."
+  },
   "description": "A template-linked web form, linked from the volunteer sign-up page: the volunteer enters the event code, their phone and an emergency contact, then signs the waiver on the form's Signature page in the same session (no email round trip). Every form field is connected to a text tab of the waiver template.",
   "webformTemplates": [
     "volunteer-waiver-signup"
