@@ -20,11 +20,12 @@ SKILL.md "Tailor it" says the order. Ask only what the prompt does not answer. A
 |---|---|---|---|
 | 1 | Who is the customer? Give the company (real or invented) and its industry. For financial services, say bank, insurer, asset manager or payments. (Demo Hydrator can pre-fill it) | An invented company in the country’s style, in the story’s industry | Financial services, Insurance, Healthcare, Life sciences, Manufacturing, Technology, Retail, Public sector, Higher education, Energy and utilities, Real estate, Professional services, Transportation and logistics |
 | 2 | What process do you want to show? I suggest the closest Demo Hydrator story as a base. (from scratch only) | The process in your prompt |  |
-| 3 | Which country? Your choice sets the legal entities, the currency, the date and number formats, the law and the regulators. (Demo Hydrator can pre-fill it) | United Kingdom | United Kingdom, Ireland, Germany, France, Spain, Italy, United States |
+| 3 | Which country? Your choice sets the legal entities, the currency, the date and number formats, the law and the regulators. (Demo Hydrator can pre-fill it) | United Kingdom | United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Brazil, Mexico, United States |
 | 4 | Which language? (Demo Hydrator can pre-fill it) | English with local formats and concepts | English with local formats and concepts, Fully translated, Mixed |
-| 5 | Approve or edit the rows of the concept check. | No default: the user approves the table |  |
-| 6 | Which parts do I adapt (agreements, web forms, templates, workflows, agents)? Do I use local names for the people? | All parts. Local names, with email addresses at your own domain |  |
-| 7 | This is what I build. I start now. | Build |  |
+| 5 | Which data center is your demo account in, and which plan modules does it have? I check the story against them. (Demo Hydrator can pre-fill it) | Not given: I check the customer’s country and language only | NA, CA, EU, AU, JP |
+| 6 | Approve or edit the rows of the concept check. | No default: the user approves the table |  |
+| 7 | Which parts do I adapt (agreements, web forms, templates, workflows, agents)? Do I use local names for the people? | All parts. Local names, with email addresses at your own domain |  |
+| 8 | This is what I build. I start now. | Build |  |
 
 Financial services: Bank, Insurer, Asset manager, Payments.
 
@@ -32,7 +33,7 @@ Financial services: Bank, Insurer, Asset manager, Payments.
 
 ## Answers in the prompt
 
-Demo Hydrator writes this block into the prompt:
+Demo Hydrator writes this block into the prompt. The account lines feed the feasibility check (`references/feasibility.md`):
 
 ```
 Tailoring (from Demo Hydrator):
@@ -40,6 +41,9 @@ Tailoring (from Demo Hydrator):
 - Industry: Financial services ▸ Bank
 - Country: Germany
 - Language: English with local formats and concepts
+- Account data center: NA
+- Account plan: IAM Enterprise
+- Account modules: Agreement Desk, Agreement Manager
 ```
 
 Reply with one line, then go on with the questions the block does not answer:
@@ -56,15 +60,31 @@ Reply with one line, then go on with the questions the block does not answer:
 
 ## Countries
 
-| Country | Entities | Currency | Amount | Dates | Documents translated to | Iris reads it | Law | Regulators |
+| Country | Pack | Entities | Currency | Amount | Dates | Documents translated to | Iris reads it | Customers’ data center |
 |---|---|---|---|---|---|---|---|---|
-| United Kingdom | Ltd, plc, LLP | GBP | £1,234.56 | DD/MM/YYYY | English (UK) | yes | UK GDPR and the Data Protection Act 2018, Employment Rights Act 1996, Public Interest Disclosure Act 1998 | ICO; FCA and PRA (financial services) |
-| Ireland | Limited, DAC, plc | EUR | €1,234.56 | DD/MM/YYYY | English (Ireland) | yes | GDPR and the Data Protection Act 2018 (Ireland), DORA, NIS2 | Data Protection Commission; Central Bank of Ireland (financial services) |
-| Germany | GmbH, AG, SE | EUR | 1.234,56 € | DD.MM.YYYY | German | yes | GDPR and BDSG, AVV (Auftragsverarbeitungsvertrag), AÜG, DORA, NIS2 | BfDI and the state data protection authorities; BaFin (financial services) |
-| France | SAS, SA, SARL | EUR | 1 234,56 € | DD/MM/YYYY | French | yes | RGPD, annexe de sous-traitance (DPA), délit de marchandage, DORA, NIS2 | CNIL; ACPR and AMF (financial services) |
-| Spain | S.L., S.A. | EUR | 1.234,56 € | DD/MM/YYYY | Spanish | yes | GDPR and LOPDGDD (Art. 5 deber de confidencialidad), Contrato de Encargado del Tratamiento, cesión ilegal de trabajadores, DORA, NIS2 | AEPD; Banco de España and CNMV (financial services) |
-| Italy | S.r.l., S.p.A. | EUR | 1.234,56 € | DD/MM/YYYY | Italian | no | GDPR and the Codice Privacy, Nomina a Responsabile del Trattamento, Amministratore di Sistema, DORA, NIS2 | Garante Privacy; Banca d’Italia, IVASS and CONSOB (financial services) |
-| United States | Inc., LLC, Corp. | USD | $1,234.56 | MM/DD/YYYY | English (US) | yes | The stories’ own (they start in the US) | The stories’ own |
+| United Kingdom | `uk-ie` | Ltd, plc, LLP | GBP | £1,234.56 | DD/MM/YYYY | English (UK) | yes | EU |
+| Ireland | `uk-ie` | Limited, DAC, plc | EUR | €1,234.56 | DD/MM/YYYY | English (Ireland) | yes | EU |
+| Germany | `dach` | GmbH, AG, SE | EUR | 1.234,56 € | DD.MM.YYYY | German | yes | EU |
+| Austria | `dach` | GmbH, AG | EUR | € 1.234,56 | DD.MM.YYYY | German (Austria) | yes | EU |
+| Switzerland | `dach` | AG, GmbH | CHF | CHF 1’234.56 | DD.MM.YYYY | German (Switzerland) | yes | EU |
+| France | `fr` | SAS, SA, SARL | EUR | 1 234,56 € | DD/MM/YYYY | French | yes | EU |
+| Spain | `es` | S.L., S.A. | EUR | 1.234,56 € | DD/MM/YYYY | Spanish (Spain) | yes | EU |
+| Italy | `it` | S.r.l., S.p.A. | EUR | 1.234,56 € | DD/MM/YYYY | Italian | no | EU |
+| Brazil | `br` | Ltda., S.A. | BRL | R$ 1.234,56 | DD/MM/YYYY | Portuguese (Brazil) | yes | NA |
+| Mexico | `mx` | S.A. de C.V., S. de R.L. de C.V. | MXN | $1,234.56 MXN | DD/MM/YYYY | Spanish (Mexico) | yes | NA |
+| United States | `us` | Inc., LLC, Corp. | USD | $1,234.56 | MM/DD/YYYY | English (US) | yes | NA |
+
+Each country's location pack (`references/location-packs/<pack>.md`) has its law, regulators, signature tier, eID, concept map
+and watch-outs. Read only the pack of the user's country. The packs and their status:
+
+- `uk-ie` UK and Ireland: seed
+- `dach` DACH: seed
+- `fr` France: seed
+- `es` Spain: available, not yet reviewed
+- `it` Italy: available, not yet reviewed
+- `br` Brazil: seed
+- `mx` Mexico: seed
+- `us` United States: seed
 
 Write the currency, dates and numbers into the files as each skill's references say (docusign-solution: the manifest's `region`).
 Use the amount style everywhere a number shows: documents, web forms and screens.
@@ -87,38 +107,9 @@ and regulators. Make one table, with these columns:
 |---|---|---|---|
 | The concept as the story has it | What the country uses | The act, article or authority | high, medium, low |
 
+Start from the concept map in the country's location pack. Keep its rows that the story needs, and add the story's own.
 End it with: "Check these legal references before you show them to a customer." Then stop and wait for the user to approve or edit the rows.
-
-### Seed: UK departing employee (Will Kendal’s model)
-
-| US concept | Local replacement | Law or regulator | Confidence |
-|---|---|---|---|
-| Delaware or US legal entity | UK entity (Ltd), registered in England and Wales | Companies Act 2006 | high |
-| At-will employment, two weeks’ notice | A three-month notice period | Employment Rights Act 1996 | medium |
-| DTSA whistleblower immunity notice | Whistleblowing carve-out | Public Interest Disclosure Act 1998 | high |
-| Commission in USD | Commission in GBP | None | high |
-| Form I-9 and Form W-4 | P45 at departure | HMRC | medium |
-
-### Seed: EU support contractors with system access (Will Kendal’s localisation example)
-
-| US concept | Local replacement | Law or regulator | Confidence |
-|---|---|---|---|
-| Background-check requirement | Security and data-protection training, and an individual confidentiality commitment | GDPR; national labour law | medium |
-| Contract says no personal data | A data processing agreement with the vendor | GDPR Art. 28 | high |
-| No incident-notification clause | 24-hour early warning and 72-hour notice | NIS2 Art. 23 | medium |
-| Vendor of IT services to a bank or insurer | ICT third-party contract terms and the register of information | DORA Art. 28 and 30 | medium |
-| Documents sent direct to agency workers | Only IT access and data secrecy terms go to the workers. Commercial terms stay in the B2B amendment | AÜG (DE); délit de marchandage (FR); cesión ilegal de trabajadores (ES) | medium |
-| Illinois or Delaware companies, USD | GmbH, SAS, S.r.l. or S.L., and EUR | None | high |
-
-### Country hooks
-
-| Country | What to name |
-|---|---|
-| Germany | AVV (Auftragsverarbeitungsvertrag); Verpflichtung auf die Vertraulichkeit for each person; BDSG |
-| France | CNIL; annexe de sous-traitance; habilitation and clause de confidentialité nominative, never casier judiciaire |
-| Italy | Garante Privacy; Nomina a Responsabile del Trattamento; Autorizzazione al trattamento (Art. 29 GDPR) or Nomina ad Amministratore di Sistema |
-| Spain | AEPD; LOPDGDD Art. 5; Contrato de Encargado del Tratamiento; acuse de recibo de confidencialidad y uso aceptable |
 
 ## Blockers
 
-A concept with no local equivalent (a US-only regulator), or a story marked "not for" that country, is a blocker. Explain it. Then offer its "instead" story in references/stories.md, else the closest line there.
+A concept with no local equivalent, or a story "not for" that country, is a blocker. Explain it, then offer its "instead" story in references/stories.md, else the closest line there.

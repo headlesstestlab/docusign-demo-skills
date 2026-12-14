@@ -4,7 +4,7 @@
 
 Read this file only to name a story: the closest one, or the one to offer for a blocker.
 Each line: id, title, section, products, industry. "not for" says where a story does not fit and why.
-"instead" names the story to offer there. United Kingdom, Ireland, Germany, France, Spain, Italy are EMEA.
+"instead" names the story to offer there. Regions: EMEA: United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy; LATAM: Brazil, Mexico; NA: United States.
 Name a story by its title and id. The user opens it in Demo Hydrator.
 
 - `everything-we-have-with-one-account` Everything we have with one account · Relationship & portfolio · Agreement Manager, Iris, Worksheets · multi-industry services company

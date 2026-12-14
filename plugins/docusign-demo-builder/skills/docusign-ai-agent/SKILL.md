@@ -2,7 +2,7 @@
 name: docusign-ai-agent
 description: Designs a Docusign AI agent (Agent Studio, Automations ▸ Agents) and produces a validated build sheet for Agent Studio's editor - capabilities, instructions, chat starter prompts, workflow outputs and knowledge files - with optional entry in the user's signed-in browser. Use it when someone wants just the agent - a chat assistant that answers from signed agreements, or the agent of an Execute AI Agent step (triage, NDA check, obligation extraction, summaries, risk scoring) - even if they only describe what it should do. Not when the agent is one step of a process that also needs a workflow, request type or documents built - use docusign-solution.
 metadata:
-  version: "v2026.12.14.3"
+  version: "v2026.12.14.4"
 ---
 
 # Docusign AI agent builder
@@ -17,17 +17,19 @@ capability table.
 
 ## Tailor it (before you build)
 
-Do this before you plan or write a file. The questions, defaults and country facts: `references/tailoring.md`.
+Do this before you plan or write a file. Questions and countries: `references/tailoring.md`.
 
-1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, as here:
+1. **Answers in the prompt.** Confirm a "Tailoring (from Demo Hydrator):" block in one line and go on:
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
-2. **Else ask.** Ask the other questions in one message, numbered, each with its default.
+2. **Else ask.** Ask the rest in one numbered message, each with its default.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
-3. **Warnings.** Say each warning that applies: Agent Studio, Iris, the legal check.
-4. **Concept check: stop and wait.** Outside the United States, make the concept table from the seed rows. Add
-   "Check these legal references before you show them to a customer." Then stop. Build nothing until the user approves or edits the rows.
-5. **Blockers.** A concept with no local equivalent (a US-only regulator), or a story marked "not for" that country, is a blocker. Explain it. Then offer its "instead" story in references/stories.md, else the closest line there.
-6. **Summary.** Show the choices on one short screen. Then build, and hand over the one named .zip (Hand-off).
+3. **Warnings.** Say each warning that applies.
+4. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
+5. **Concept check: stop and wait.** Outside the United States, start from the concept map in
+   `references/location-packs/<pack>.md`. Add "Check these legal references before you show them to a customer."
+   Then stop. Build nothing until the user approves or edits the rows.
+6. **Blockers.** A concept with no local equivalent, or a story "not for" that country, is a blocker. Explain it, then offer its "instead" story in references/stories.md, else the closest line there.
+7. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow
 
