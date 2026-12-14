@@ -2,7 +2,7 @@
 name: docusign-clm
 description: Builds Docusign CLM (Contract Lifecycle Management, formerly SpringCM) assets as files - Advanced Workflows as the designer's Import JSON (approvals, decisions, external review, signature, doc generation, child workflows, XPath on Params, attribute updates, folder moves), Doc Gen forms with their Word template, and classic eForms as HTML with attributes, show-if rules and the workflow each submit starts. Use it for anything that runs inside CLM - a CLM workflow, CLM intake or eForm, Doc Launcher or doc-gen form, a contract request, filing or metadata update in CLM - even if they only describe the process. Not for Workflow Builder (IAM) or Agreement Desk - use docusign-solution, docusign-workflow or docusign-request-type.
 metadata:
-  version: "v2026.12.14"
+  version: "v2026.12.14.2"
 ---
 
 # Docusign CLM builder
@@ -17,6 +17,18 @@ This skill turns a CLM process into files:
 
 Every rule in the compilers was measured against a live CLM account, so **never write these files by
 hand.** Write a **spec**, and let `scripts/compile.mjs` build and check it.
+
+## Before you build (always the first step)
+
+Before you plan, read references or write a file, send the user this message, word for word:
+
+> "Demo Hydrator can't load CLM workflows. What I make here you'd import and set up by hand in CLM (Advanced Workflow import, re-pick assignees, publish). Continue, or switch to the IAM version (docusign-solution) that Demo Hydrator loads?"
+
+Then stop and wait for the answer. Do not ask other questions in the same message.
+
+- **Continue:** do the steps below.
+- **Switch:** build nothing here. Use the docusign-solution skill. Give it the same customer details: the company, the
+  process, the people and the documents the user named. The user must not have to type them again.
 
 ## Workflow
 
