@@ -331,7 +331,8 @@ The Start cell holds every variable (`definedVariables`). The guide's types [hel
   Mark 4 (12-09): the site packages' four workflows, with *Import agreement dates batch* new
   ([`import-agreement-dates-batch`](../assets/clm-workflows/specs/import-agreement-dates-batch.json): one API start sets
   CLM Agreement Details on up to ~150 documents, rows in Params `//Rows/Row`, failed rows in its `Failures` variable as
-  `<row>:<step>;`). The story builds' workflows stay at 3. Mark 6 (12-11, docgen-templates-real): the four take 6 with the CLM site starter v6, whose Doc Gen templates are the house-style papers (assets/clm-docgen-forms/paper); their designs are otherwise unchanged.
+  `<row>:<step>;`). The story builds' workflows stay at 3. Mark 6 (12-11, docgen-templates-real): the four take 6 with the CLM site starter v6, whose Doc Gen templates are the house-style papers (assets/clm-docgen-forms/paper); their designs are otherwise unchanged. Mark 7 (12-12, starter-v7-build): the four take 7 with the CLM site starter v7
+  (External paper v7; Generated draft review runs Use AI Data Insights on the uploaded paper); only Generated draft review's design changed.
 
 ## 4. Starting a workflow
 

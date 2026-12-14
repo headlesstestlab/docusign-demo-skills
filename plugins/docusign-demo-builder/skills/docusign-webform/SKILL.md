@@ -2,7 +2,7 @@
 name: docusign-webform
 description: Builds a Docusign Web Form as an importable configuration .json (Start ▸ Web Forms ▸ Upload Configuration) - intake, registration, survey, application, onboarding or claims forms with pages, fields, uploads, validation and show/hide rules, with optional upload and activation in the user's signed-in browser. Use it when someone wants only a data-collection form - create, convert or fix a web form, a web form JSON or form config, or clean an exported form for re-upload. Not when anyone signs on or after the form, or the submission must generate a document, send an email or route approvals - that needs a template or workflow as well, so use docusign-solution.
 metadata:
-  version: "v2026.12.10"
+  version: "v2026.12.14"
 ---
 
 # Docusign Web Form builder
@@ -110,7 +110,7 @@ The scripts need only Node 18+. If `node` is unavailable, say so. Do not fall ba
 the config.
 
 ### 4. Deliver
-Give the user the `.webform.json`, and the spec for later edits. Summarise the form in a few lines:
+Put the `.webform.json` and its spec in the hand-off .zip (below). Summarise the form in a few lines:
 the pages, the field count, what each rule does, and anything you approximated. Then give these
 upload steps:
 
@@ -137,18 +137,18 @@ without a second explicit OK.
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
-1. **Name it** `<customer>-<form>.webform.json` (lowercase words and hyphens, for example `acme-vendor-intake.webform.json`): pass it to `--out`. Never a bare name such as `bundle.zip`.
-2. **Share it as a file**, in each way your surface has:
-   - a folder the user selected or named (Cowork): write it there;
-   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there. Share it with your file-sharing
-     (present files) tool, so the chat shows a file card with a download arrow. A file only in your workspace
-     (`/home/claude/…`) cannot be downloaded;
-   - otherwise (Claude Code, on the user's computer): it is on their disk already; print its absolute path.
+1. **Name it** `<customer>-<form>-webform.zip` (lowercase words and hyphens, for example `acme-vendor-intake-webform.zip`). Never a bare name such as `bundle.zip`.
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<form>-webform.zip <files>` with the .webform.json and its spec. In Cowork,
+   add `--to <folder>` for the folder the user selected.
+3. **Share only this .zip**, never the files in it one by one:
+   - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
+     file only in your workspace (`/home/claude/…`) cannot be downloaded;
+   - Cowork: it is in the folder the user selected. Claude Code: print its absolute path.
    Never say a file is shared or saved where you did not put it.
-3. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
+4. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
-   **Your web form:** `<customer>-<form>.webform.json` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
-   **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .json there (or in Docusign: Start ▸ Web Forms ▸ Upload Configuration).
+   **Your web form:** `<customer>-<form>-webform.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
+   **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there (or in Docusign: Start ▸ Web Forms ▸ Upload Configuration, select the .webform.json in it).
 
 ## Files
 - `scripts/compile.mjs`: spec to config, with validation. `--validate` checks an existing config.

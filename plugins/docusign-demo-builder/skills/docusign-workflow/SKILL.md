@@ -2,7 +2,7 @@
 name: docusign-workflow
 description: Builds one Docusign Workflow Builder (formerly Maestro) workflow as an Import Workflow .zip - steps, approvals, parallel reviews, branches, identity checks and the start (link, Salesforce Flow, API call, envelope event or schedule), with optional upload in the user's signed-in browser. Use it when the request is only the automation and every document already exists or is uploaded at send time - notify people when an envelope completes or is declined, route a contract through a chain of approvers (any number, in order or in parallel), send a PDF a system already produced, have someone upload a file for another to acknowledge, a scheduled reminder or report. Not when a document, agreement, form, request type or AI agent must be built as well (a policy to acknowledge, an agreement with deal data, an intake form) - use docusign-solution.
 metadata:
-  version: "v2026.12.11"
+  version: "v2026.12.14"
 ---
 
 # Docusign workflow builder
@@ -106,7 +106,7 @@ This writes `<id>.workflow.zip` beside the spec and prints what the package will
   account-wide custom fields.
 
 ### 5. Deliver
-Give the user the `.zip` and the project folder, and summarise the workflow in a few lines:
+Hand over the `.zip` as the hand-off (below) says, and summarise the workflow in a few lines:
 - how it starts;
 - who takes part;
 - each step and branch;
@@ -135,15 +135,15 @@ inspect only. **Never publish or run the workflow**; those stay the user's.
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
-1. **Name it** `<customer>-<process>-workflow.zip` (lowercase words and hyphens, for example `acme-contract-approval-workflow.zip`): pass it to `--out`. Never a bare name such as `bundle.zip`.
-2. **Share it as a file**, in each way your surface has:
-   - a folder the user selected or named (Cowork): write it there;
-   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there. Share it with your file-sharing
-     (present files) tool, so the chat shows a file card with a download arrow. A file only in your workspace
-     (`/home/claude/…`) cannot be downloaded;
-   - otherwise (Claude Code, on the user's computer): it is on their disk already; print its absolute path.
+1. **Name it** `<customer>-<process>-workflow.zip` (lowercase words and hyphens, for example `acme-contract-approval-workflow.zip`). Never a bare name such as `bundle.zip`.
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-workflow.zip <files>` with the workflow .zip the compile wrote. In Cowork,
+   add `--to <folder>` for the folder the user selected.
+3. **Share only this .zip**, never the files in it one by one:
+   - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
+     file only in your workspace (`/home/claude/…`) cannot be downloaded;
+   - Cowork: it is in the folder the user selected. Claude Code: print its absolute path.
    Never say a file is shared or saved where you did not put it.
-3. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
+4. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
    **Your workflow:** `<customer>-<process>-workflow.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
    **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there (or in Docusign: Automations ▸ Workflows ▸ Create Workflow ▸ Import Workflow).

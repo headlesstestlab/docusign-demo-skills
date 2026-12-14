@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.11.7"
+  version: "v2026.12.14"
 ---
 
 # Docusign solution builder
@@ -203,16 +203,16 @@ Do this every time you finish, without being asked: the user must never have to 
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Say the story.** If the user gave you a demo story's files (a `<id>-story-files` folder or .zip from Demo Hydrator), set `"basedOnStory": "<id>"` in the manifest before you compile. The id is the `id` in its `story.json`. solution.json and the README then carry it, and Load what Claude made shows the story. Give every item a name for the customer, for example "Cascadia Third Party Paper Triage" (not "Third Party Paper Triage"). An account with the story set up already has the story's names, and a second item of one arrives as "<name> (2)". The customer must not read the story's company (Fontara) anywhere. A question whose options name it is a shared account field with a fixed list: leave it out.
-2. **Name it** `<customer>-<process>-bundle.zip` (lowercase words and hyphens, for example `john-deere-vendor-onboarding-bundle.zip`): pass it to `--out`. Never a bare name such as `bundle.zip`.
-3. **Share it as a file**, in each way your surface has:
-   - a folder the user selected or named (Cowork): write it there;
-   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there. Share it with your file-sharing
-     (present files) tool, so the chat shows a file card with a download arrow. A file only in your workspace
-     (`/home/claude/…`) cannot be downloaded;
-   - otherwise (Claude Code, on the user's computer): it is on their disk already; print its absolute path.
+2. **Name it** `<customer>-<process>-bundle.zip` (lowercase words and hyphens, for example `john-deere-vendor-onboarding-bundle.zip`). Never a bare name such as `bundle.zip`.
+3. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-bundle.zip <files>` with the bundle .zip the compile wrote. In Cowork,
+   add `--to <folder>` for the folder the user selected.
+4. **Share only this .zip**, never the files in it one by one:
+   - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
+     file only in your workspace (`/home/claude/…`) cannot be downloaded;
+   - Cowork: it is in the folder the user selected. Claude Code: print its absolute path.
    Never say a file is shared or saved where you did not put it.
-4. **Say the run record.** Tell the user that the bundle includes its run record: their prompt and what you did. Tell them that Demo Hydrator's owner can see it.
-5. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
+5. **Say the run record.** Tell the user that the bundle includes its run record: their prompt and what you did. Tell them that Demo Hydrator's owner can see it.
+6. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
    **Your bundle:** `<customer>-<process>-bundle.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
    **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there.

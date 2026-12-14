@@ -2,7 +2,7 @@
 name: docusign-request-type
 description: Builds Docusign Agreement Desk request types - the entries in Create Request's picker with the intake form a requester fills in - as an importable .zip, with fields stored to agreement fields or the account's custom fields and show/hide rules, with optional import in the user's signed-in browser. Use it when someone wants only the intake side of Agreement Desk - a request type, intake form, legal front door, request catalogue, or requests that arrive by email - for NDAs, contracts, legal questions, purchases or policy exceptions. Not when the request must also be handled automatically (generate, approve, send) - use docusign-solution; for CLM eForms use docusign-clm.
 metadata:
-  version: "v2026.12.10"
+  version: "v2026.12.14"
 ---
 
 # Docusign request type builder
@@ -81,7 +81,7 @@ node <skill-dir>/scripts/compile.mjs a.spec.json b.spec.json c.spec.json --name 
 - Pass the **WARNING** about custom fields on to the user, with the list.
 
 ### 4. Deliver
-Give the user the `.zip` files and the specs. Summarise each type: its fields, what each is stored
+Hand over the `.zip` files as the hand-off (below) says. Summarise each type: its fields, what each is stored
 as, its rules, and the custom fields the package creates. Then give these upload steps:
 1. In Docusign: **Requests ▸ Settings ▸ Request types ▸ Import**, then choose the `.zip`. Import one
    part at a time, waiting for each to finish.
@@ -103,15 +103,15 @@ browser, never their credentials, and never submits a request.
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
-1. **Name it** `<customer>-<intake>-request-type.zip` (lowercase words and hyphens, for example `acme-nda-request-request-type.zip`): pass it to `--out`. Never a bare name such as `bundle.zip`.
-2. **Share it as a file**, in each way your surface has:
-   - a folder the user selected or named (Cowork): write it there;
-   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there. Share it with your file-sharing
-     (present files) tool, so the chat shows a file card with a download arrow. A file only in your workspace
-     (`/home/claude/…`) cannot be downloaded;
-   - otherwise (Claude Code, on the user's computer): it is on their disk already; print its absolute path.
+1. **Name it** `<customer>-<intake>-request-type.zip` (lowercase words and hyphens, for example `acme-nda-request-request-type.zip`). Never a bare name such as `bundle.zip`.
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<intake>-request-type.zip <files>` with each request type .zip the compile wrote. In Cowork,
+   add `--to <folder>` for the folder the user selected.
+3. **Share only this .zip**, never the files in it one by one:
+   - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
+     file only in your workspace (`/home/claude/…`) cannot be downloaded;
+   - Cowork: it is in the folder the user selected. Claude Code: print its absolute path.
    Never say a file is shared or saved where you did not put it.
-3. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
+4. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
    **Your request type:** `<customer>-<intake>-request-type.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
    **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there (or in Docusign: Requests ▸ Settings ▸ Request types ▸ Import).

@@ -2,7 +2,7 @@
 name: docusign-esignature-template
 description: Builds a classic Docusign eSignature (envelope) template as the JSON that Templates ▸ Upload Template takes, with the PDF and every tab placed - signer roles and signing order, parallel signers, access codes and IDV, witnesses, notary, in-person signers, CCs, conditional and calculated fields, payment tab, PowerForm, signing groups, SMS delivery, several documents, and the account settings each needs. Use it when the request is one fixed document and who signs it, how and in what order, including bulk send to a list from a CSV, signing inside your own portal, and a classic Send with Docusign button in Salesforce. Not when each send fills the document with deal data from a person or system (names, amounts, terms), when sending starts automatically from a system, schedule or form, when there are approvals, or when something must happen around the signing (verify identity first, notify a team after) - that is a generated document plus a workflow, use docusign-solution.
 metadata:
-  version: "v2026.12.11"
+  version: "v2026.12.14"
 ---
 
 # Docusign eSignature template builder
@@ -110,7 +110,7 @@ node <skill-dir>/scripts/compile.mjs <project>/esign-templates/specs/<id>.json
 - **ERROR** means nothing was written; fix the spec. Pass every **WARNING** to the user.
 
 ### 6. Deliver
-Give the user the `.esign-template.json`, the project folder and a short summary: the roles in order,
+Put the `.esign-template.json` and its spec in the hand-off .zip (below), and give a short summary: the roles in order,
 who fills what, the settings, and anything not built. Then give these upload steps
 (`references/upload.md` has the screens and the common errors):
 1. In eSignature: **Templates ▸ Start ▸ Envelope Templates ▸ Upload Template**, and choose the `.json`.
@@ -133,18 +133,18 @@ only. **Never send an envelope.**
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
-1. **Name it** `<customer>-<document>.esign-template.json` (lowercase words and hyphens, for example `acme-lease.esign-template.json`): pass it to `--out`. Never a bare name such as `bundle.zip`.
-2. **Share it as a file**, in each way your surface has:
-   - a folder the user selected or named (Cowork): write it there;
-   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there. Share it with your file-sharing
-     (present files) tool, so the chat shows a file card with a download arrow. A file only in your workspace
-     (`/home/claude/…`) cannot be downloaded;
-   - otherwise (Claude Code, on the user's computer): it is on their disk already; print its absolute path.
+1. **Name it** `<customer>-<document>-esign-template.zip` (lowercase words and hyphens, for example `acme-lease-esign-template.zip`). Never a bare name such as `bundle.zip`.
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<document>-esign-template.zip <files>` with the .esign-template.json and its spec. In Cowork,
+   add `--to <folder>` for the folder the user selected.
+3. **Share only this .zip**, never the files in it one by one:
+   - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
+     file only in your workspace (`/home/claude/…`) cannot be downloaded;
+   - Cowork: it is in the folder the user selected. Claude Code: print its absolute path.
    Never say a file is shared or saved where you did not put it.
-3. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
+4. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
-   **Your template:** `<customer>-<document>.esign-template.json` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
-   **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .json there (or in eSignature: Templates ▸ Start ▸ Envelope Templates ▸ Upload Template).
+   **Your template:** `<customer>-<document>-esign-template.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
+   **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there (or in eSignature: Templates ▸ Start ▸ Envelope Templates ▸ Upload Template, select the .esign-template.json in it).
 
 ## Files
 - `scripts/compile.mjs`: spec → PDF(s) → upload `.json`, with checks.

@@ -113,7 +113,7 @@
       ]
     },
     {
-      "prompt": "As of 15 November 2026, are our vendors' insurance certificates current, and at the limits their contracts require?",
+      "prompt": "As of {{today}}, are our vendors' insurance certificates current, and at the limits their contracts require?",
       "expect": [
         "Hidden Continent",
         "Pathway Placers",
