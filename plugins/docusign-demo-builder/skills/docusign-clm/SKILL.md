@@ -2,7 +2,7 @@
 name: docusign-clm
 description: Builds Docusign CLM (Contract Lifecycle Management, formerly SpringCM) assets as files - Advanced Workflows as the designer's Import JSON (approvals, decisions, external review, signature, doc generation, child workflows, XPath on Params, attribute updates, folder moves), Doc Gen forms with their Word template, and classic eForms as HTML with attributes, show-if rules and the workflow each submit starts. Use it for anything that runs inside CLM - a CLM workflow, CLM intake or eForm, Doc Launcher or doc-gen form, a contract request, filing or metadata update in CLM - even if they only describe the process. Not for Workflow Builder (IAM) or Agreement Desk - use docusign-solution, docusign-workflow or docusign-request-type.
 metadata:
-  version: "v2026.12.14.2"
+  version: "v2026.12.14.3"
 ---
 
 # Docusign CLM builder
@@ -29,6 +29,20 @@ Then stop and wait for the answer. Do not ask other questions in the same messag
 - **Continue:** do the steps below.
 - **Switch:** build nothing here. Use the docusign-solution skill. Give it the same customer details: the company, the
   process, the people and the documents the user named. The user must not have to type them again.
+
+## Tailor it (before you build)
+
+Do this before you plan or write a file. The questions, defaults and country facts: `references/tailoring.md`.
+
+1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, for example:
+   "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
+2. **Else ask.** Ask the other questions in one message, numbered, each with its default.
+   Add: "Reply 'use my defaults' to take every default." Ask the use case only when you start from scratch.
+3. **Warnings.** Say each warning that applies: Agent Studio, Iris, the legal check.
+4. **Concept check: stop and wait.** Outside the United States, make the concept table from the seed rows. Add
+   "Check these legal references before you show them to a customer." Then stop. Build nothing until the user approves or edits the rows.
+5. **Blockers.** A concept with no local equivalent (for example, a US-only regulator) is a blocker. Explain it. Then offer the closest story that fits that country.
+6. **Summary.** Show the choices on one short screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow
 

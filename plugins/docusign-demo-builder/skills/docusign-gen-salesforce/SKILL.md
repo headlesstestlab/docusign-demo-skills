@@ -2,7 +2,7 @@
 name: docusign-gen-salesforce
 description: Builds Docusign Gen for Salesforce templates (Docusign Apps Launcher, namespace dfsle) as files - the Word document with every Gen merge tag (Content, TableRow, Repeat, Conditional, Signature anchors), the Object Mappings JSON (fields, lookups, related lists with SOQL filters) and the dfsle__GenTemplate__c record - and lints a Gen Word file against its mapping. Use it when someone wants to create, fix or check a Gen template, or a quote, order form, SOW or contract generated from a Salesforce record with Gen. Not for IAM document templates fed by Salesforce (docusign-document-template), CLM Doc Gen (docusign-clm), or a Salesforce process with a workflow (docusign-solution).
 metadata:
-  version: "v2026.12.14"
+  version: "v2026.12.14.2"
 ---
 
 # Docusign Gen for Salesforce builder
@@ -26,6 +26,20 @@ same JSON byte for byte.
 A Gen template that is one part of a larger process (a workflow that sends it, an approval before it, an eSignature for
 Salesforce envelope template) belongs to a solution: plan the rest with docusign-solution, and hand this skill's
 files over beside its bundle.
+
+## Tailor it (before you build)
+
+Do this before you plan or write a file. The questions, defaults and country facts: `references/tailoring.md`.
+
+1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, for example:
+   "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
+2. **Else ask.** Ask the other questions in one message, numbered, each with its default.
+   Add: "Reply 'use my defaults' to take every default." Ask the use case only when you start from scratch.
+3. **Warnings.** Say each warning that applies: Agent Studio, Iris, the legal check.
+4. **Concept check: stop and wait.** Outside the United States, make the concept table from the seed rows. Add
+   "Check these legal references before you show them to a customer." Then stop. Build nothing until the user approves or edits the rows.
+5. **Blockers.** A concept with no local equivalent (for example, a US-only regulator) is a blocker. Explain it. Then offer the closest story that fits that country.
+6. **Summary.** Show the choices on one short screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow
 

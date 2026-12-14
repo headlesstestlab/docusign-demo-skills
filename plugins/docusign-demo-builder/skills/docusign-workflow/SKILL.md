@@ -2,7 +2,7 @@
 name: docusign-workflow
 description: Builds one Docusign Workflow Builder (formerly Maestro) workflow as an Import Workflow .zip - steps, approvals, parallel reviews, branches, identity checks and the start (link, Salesforce Flow, API call, envelope event or schedule), with optional upload in the user's signed-in browser. Use it when the request is only the automation and every document already exists or is uploaded at send time - notify people when an envelope completes or is declined, route a contract through a chain of approvers (any number, in order or in parallel), send a PDF a system already produced, have someone upload a file for another to acknowledge, a scheduled reminder or report. Not when a document, agreement, form, request type or AI agent must be built as well (a policy to acknowledge, an agreement with deal data, an intake form) - use docusign-solution.
 metadata:
-  version: "v2026.12.14"
+  version: "v2026.12.14.2"
 ---
 
 # Docusign workflow builder
@@ -42,6 +42,20 @@ against the live product, so **never write the definition or the package by hand
   account. Leave them out, and suggest adding the agent in the builder after import.
 
 Tell the user about these limits when the request needs them; `compile.mjs` refuses both anyway.
+
+## Tailor it (before you build)
+
+Do this before you plan or write a file. The questions, defaults and country facts: `references/tailoring.md`.
+
+1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, for example:
+   "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
+2. **Else ask.** Ask the other questions in one message, numbered, each with its default.
+   Add: "Reply 'use my defaults' to take every default." Ask the use case only when you start from scratch.
+3. **Warnings.** Say each warning that applies: Agent Studio, Iris, the legal check.
+4. **Concept check: stop and wait.** Outside the United States, make the concept table from the seed rows. Add
+   "Check these legal references before you show them to a customer." Then stop. Build nothing until the user approves or edits the rows.
+5. **Blockers.** A concept with no local equivalent (for example, a US-only regulator) is a blocker. Explain it. Then offer the closest story that fits that country.
+6. **Summary.** Show the choices on one short screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow
 

@@ -2,7 +2,7 @@
 name: docusign-webform
 description: Builds a Docusign Web Form as an importable configuration .json (Start ▸ Web Forms ▸ Upload Configuration) - intake, registration, survey, application, onboarding or claims forms with pages, fields, uploads, validation and show/hide rules, with optional upload and activation in the user's signed-in browser. Use it when someone wants only a data-collection form - create, convert or fix a web form, a web form JSON or form config, or clean an exported form for re-upload. Not when anyone signs on or after the form, or the submission must generate a document, send an email or route approvals - that needs a template or workflow as well, so use docusign-solution.
 metadata:
-  version: "v2026.12.14"
+  version: "v2026.12.14.2"
 ---
 
 # Docusign Web Form builder
@@ -40,6 +40,20 @@ Field types that do not exist, and what to use instead:
 | Cross-field checks (end after start, two values match) | not possible; say so in help text |
 | Yes/No toggle | `radio` with Yes / No |
 | Rating / NPS / Likert | `radio` with the scale as options |
+
+## Tailor it (before you build)
+
+Do this before you plan or write a file. The questions, defaults and country facts: `references/tailoring.md`.
+
+1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, for example:
+   "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
+2. **Else ask.** Ask the other questions in one message, numbered, each with its default.
+   Add: "Reply 'use my defaults' to take every default." Ask the use case only when you start from scratch.
+3. **Warnings.** Say each warning that applies: Agent Studio, Iris, the legal check.
+4. **Concept check: stop and wait.** Outside the United States, make the concept table from the seed rows. Add
+   "Check these legal references before you show them to a customer." Then stop. Build nothing until the user approves or edits the rows.
+5. **Blockers.** A concept with no local equivalent (for example, a US-only regulator) is a blocker. Explain it. Then offer the closest story that fits that country.
+6. **Summary.** Show the choices on one short screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow
 

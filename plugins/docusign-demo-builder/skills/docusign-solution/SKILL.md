@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.14"
+  version: "v2026.12.14.2"
 ---
 
 # Docusign solution builder
@@ -18,6 +18,20 @@ docusign-document-template, docusign-esignature-template, docusign-ai-agent and 
 Gen forms, eForms). A Gen for Salesforce template (a Word file with `<# … #>` tags) is not a bundle asset: build it
 with docusign-gen-salesforce (`references/planning.md` §1).
 
+## Tailor it (before you build)
+
+Do this before you plan or write a file. The questions, defaults and country facts: `references/tailoring.md`.
+
+1. **Answers in the prompt.** A "Tailoring (from Demo Hydrator):" block answers its questions. Confirm them in one line and go on, for example:
+   "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
+2. **Else ask.** Ask the other questions in one message, numbered, each with its default.
+   Add: "Reply 'use my defaults' to take every default." Ask the use case only when you start from scratch.
+3. **Warnings.** Say each warning that applies: Agent Studio, Iris, the legal check.
+4. **Concept check: stop and wait.** Outside the United States, make the concept table from the seed rows. Add
+   "Check these legal references before you show them to a customer." Then stop. Build nothing until the user approves or edits the rows.
+5. **Blockers.** A concept with no local equivalent (for example, a US-only regulator) is a blocker. Explain it. Then offer the closest story that fits that country.
+6. **Summary.** Show the choices on one short screen. Then build, and hand over the one named .zip (Hand-off).
+
 ## Workflow
 
 **Run record.** At the start, write `<project>/run.json`: `{ "schema": "run/v1", "surface": "desktop|web|code|cowork|unknown",
@@ -28,16 +42,11 @@ question you ask with the answer (`{ "question", "answer" }`, verbatim) and each
 
 ### 1. Read the prompt
 Pin down: how it starts, who fills in what, which documents, who approves and in what order, who signs, where AI
-is wanted, who is told at the end, the platform (IAM or CLM), languages and currencies.
+is wanted, who is told at the end, the platform (IAM or CLM).
 
-**A region or a language** ("Region: Germany — currency EUR, dates DD.MM.YYYY, documents in German", "make this demo
-in German"): write the manifest's `region` (`{ "country": "Germany", "currency": "EUR", "dateFormat": "dd/MM/yyyy",
-"numberFormat": "1.234,56" }`; Docusign has no dd.MM.yyyy) and, for a language other than English, its `language`
-(`"German"`, `"French"`, `"Japanese"` …, list in planning §8). Then follow `references/planning.md` §8 *Region* and *Language*: every
-currency, date and number field takes the region's formats (a document template's amount in a 1.234,56 region is a number
-with `"numberFormat": "1.234,56"`, not `money`); every text a customer reads is in the language, and each web form's
-`locale`, each eSignature recipient's language and each document's `signBlockLabels` follow it. The compile refuses a field,
-text or setting that disagrees, naming it.
+**A country or a language** (the tailoring answers): write the manifest's `region` and, for a language other than
+English, its `language`, as `references/planning.md` §8 *Region* and *Language* says (Docusign has no dd.MM.yyyy). The
+compile refuses a field, text or setting that disagrees, naming it.
 
 ### 2. Plan the asset set
 Follow `references/planning.md` table by table: platform → start → data source → documents → approvals → AI →
@@ -49,13 +58,12 @@ notifications. Each row names the spec shape that builds it. Look every need up 
   customer's words, the capability id, and `instead`: the nearest supported pattern, or "none").
 
 ### 3. Ask first, then apply defaults
-**Before you build, ask** when the prompt leaves out the people (who approves, who countersigns: names and emails),
-the account (CLM users, folders, attributes) or the wording of a document the customer owns. Ask in one message,
-with the default you would use for each, and **wait for the answer**. Build with placeholders only when the user
-says so, or says they do not know yet. Then use the defaults in `references/planning.md` §8 for the rest.
-A new request field is a permanent account field: reuse a library one (`references/library.md`) or list it here.
-Ask a question only if its answer changes a file. `references/questions.md` lists the questions real prompts
-needed, by asset set. Never ask for things the defaults settle.
+**Ask with the tailoring questions** (same message) when the prompt leaves out the people (who approves, who
+countersigns: names and emails), the account (CLM users, folders, attributes) or the wording of a document the
+customer owns. Give each a default and **wait for the answer**. Build with placeholders only when the user says so, or
+does not know yet. A new request field is a permanent account field: reuse a library one (`references/library.md`) or
+list it here. Ask only what changes a file (`references/questions.md`); the defaults in `references/planning.md` §8
+settle the rest.
 
 ### 4. Write the specs and the manifest
 Make a project folder:
@@ -79,11 +87,9 @@ is) goes in `esign-templates/specs/<id>.json` (`from` an inline document; `refer
 docusign-esignature-template skill goes deeper); `compile.mjs` prints its PDF into `esign-templates/documents/` with
 headless Chrome or Chromium. A document filled from answers stays a document template + `sign`.
 
-**Worked examples** (`references/examples/<prompt-id>/`, listed with what each shows in `references/library.md`):
-twelve complete answers to real prompts (`prompt.json` is the prompt), chosen to show each asset kind and pattern
-once. Most prompts have no matching example: plan them from the rules, and read an example only for a pattern it
-shows (a shared request type, a Salesforce start, a new eSignature template, a CLM eForm, …). Never copy an
-example's answer for a prompt it does not fit.
+**Worked examples** (`references/examples/<prompt-id>/`, listed in `references/library.md`): twelve answers to real
+prompts, each showing an asset kind or pattern once. Read one only for a pattern it shows; never copy an answer for a
+prompt it does not fit.
 
 **Demo papers** (the vendor MSA, NDA or order form a demo files on Agreement Desk for the triage to score): write each in
 full as a `.docx` in `<project>/papers/` and list it in the manifest's `papers` (`expect`: the verdict, `clauses`: the
@@ -91,12 +97,12 @@ sections the triage scores, `parties`: the legal names). Story files carry the s
 those, keep their full structure (sections, parties with entity type and address, signature blocks). The compile warns
 (`WARNING papers: …`: the paper, what is missing, how to fix it) on a paper that is short for its kind (MSA 1,200 words,
 NDA 500), misses its kind's sections, has no addresses or signature block, says "demo", "sample" or "fictitious" in its
-body, or names a party the manifest does not; it still writes the bundle. Read those warnings and fix every paper, then
-compile again, before you hand over: a thin paper makes the triage prove little.
+body, or names a party the manifest does not; it still writes the bundle. Fix every paper it names and compile again
+before you hand over.
 
-Other manifest keys worth knowing: `webformTemplates` (a web form built from a library eSignature template, signed on
-its last page), `clmDocgenForms` (CLM doc-gen forms), `clmEforms` (CLM classic eForms: HTML to paste; planning.md §3b says when, and which answers are attributes), `integration` (API payloads, CSV headers: printed in the README),
-`notBuildable` (required when nothing can be built as asked; say why). `references/planning.md` has the rules.
+Other manifest keys: `webformTemplates` (a web form from a library eSignature template, signed on its last page),
+`clmDocgenForms`, `clmEforms` (HTML to paste; planning.md §3b says when, and which answers are attributes),
+`integration` (API payloads, CSV headers: in the README), `notBuildable` (required when nothing can be built; say why).
 
 The rules that break solutions most often (the compiler refuses most of them):
 - An agent never travels in a package: list it in `agents`, and every agent a workflow runs must be there.
@@ -146,12 +152,11 @@ capabilities too). Also pass on:
 - the **ACCOUNT SETTING** lines: each eSignature setting a template needs and who can turn it on (an account admin,
   or only Docusign: an Account Plan Editor item or an add-on). One marked BLOCKS breaks that template while off.
 
-Refused by the compiler, so plan around them: a markdown table in agent instructions; more than 5 SMS / WhatsApp
-recipients, or text delivery to an in-person signer or witness; a template-linked web form on a template with an
-in-person, witness or notary role; CLM folder / document names with `/ \ : * ? " < > |` or over the length limits,
-attribute values over 400 characters, a CLM loop past 10,000 activities, and a CLM workflow name the account already
-has. Not built by these skills: Agreement Manager worksheets (an AI worksheet is made in the product), notary tabs,
-conditional routing, a template password and signer markup (`allowMarkup`).
+Refused by the compiler, so plan around them: a markdown table in agent instructions; over 5 SMS / WhatsApp
+recipients, or text to an in-person signer or witness; a template-linked web form on a template with an in-person,
+witness or notary role; CLM names with `/ \ : * ? " < > |` or over the limits, attribute values over 400 characters,
+a CLM loop past 10,000 activities, a CLM workflow name the account already has. Not built by these skills: Agreement
+Manager worksheets (made in the product), notary tabs, conditional routing, a template password and signer markup.
 
 **Never delete or edit a gap, a prerequisite or a warning to change what the README says.** A gap you built
 anyway (a compiled-unproven setting) keeps its entry with `instead` starting "built: …": the README lists it as
