@@ -31,7 +31,7 @@ Product Matrix as of 2026-12-14. Advisory: nothing here stops the build.
 
 ### Iris
 
-- Customer in United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Mexico: fallback. Custom Agents in Agent Studio: not live in the customer's country yet. Show the agent as it runs in North America. It answers in English, and the documents keep the local currency and formats.
+- Customer in United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Mexico, Australia: fallback. Custom Agents in Agent Studio: not live in the customer's country yet. Show the agent as it runs in North America. It answers in English, and the documents keep the local currency and formats.
 - Customer in Brazil: fallback. Custom Agents in Agent Studio: only partly live in the customer's country.
 - Account data center CA, EU, AU, JP: skip. Custom Agents in Agent Studio: not live in your account's data center yet.
 
@@ -83,7 +83,7 @@ Product Matrix as of 2026-12-14. Advisory: nothing here stops the build.
 
 ### Notary
 
-- Customer in United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy: skip. Notary: not available in the customer's country.
+- Customer in United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Australia: skip. Notary: not available in the customer's country.
 - Customer in Brazil, Mexico: skip. Notary: only available for customers in the US.
 - Account data center CA, EU, AU, JP: skip. Notary: not available in your account's data center.
 - Fully translated into German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Portuguese (Brazil), Spanish (Mexico): fallback. Notary: the screens are not localized yet: English screens with a localized talk track.

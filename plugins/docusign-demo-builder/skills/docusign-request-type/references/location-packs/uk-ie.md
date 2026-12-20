@@ -2,7 +2,9 @@
 
 # Location pack: UK and Ireland
 
-Sub-region: UK & Ireland. Status: Seed: written from the variation framework and the EMEA reviewer’s examples. No regional owner has reviewed it. Regional owner: not named yet. Last reviewed: never.
+Sub-region: UK & Ireland. Status: Available, not yet reviewed. No regional owner has reviewed it. Regional owner: not named yet. Last reviewed: never.
+
+Confirmed on 2026-12-19: en-GB ships as the first locale pack in Demo Hydrator, available, not yet reviewed.
 
 ## Countries
 

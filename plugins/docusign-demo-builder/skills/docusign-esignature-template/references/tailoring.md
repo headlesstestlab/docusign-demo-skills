@@ -20,7 +20,7 @@ SKILL.md "Tailor it" says the order. Ask only what the prompt does not answer. A
 |---|---|---|---|
 | 1 | Who is the customer? Give the company (real or invented) and its industry. For financial services, say bank, insurer, asset manager or payments. (Demo Hydrator can pre-fill it) | An invented company in the country’s style, in the story’s industry | Financial services, Insurance, Healthcare, Life sciences, Manufacturing, Technology, Retail, Public sector, Higher education, Energy and utilities, Real estate, Professional services, Transportation and logistics |
 | 2 | What process do you want to show? I suggest the closest Demo Hydrator story as a base. (from scratch only) | The process in your prompt |  |
-| 3 | Which country? Your choice sets the legal entities, the currency, the date and number formats, the law and the regulators. (Demo Hydrator can pre-fill it) | United Kingdom | United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Brazil, Mexico, United States |
+| 3 | Which country? Your choice sets the legal entities, the currency, the date and number formats, the law and the regulators. (Demo Hydrator can pre-fill it) | United Kingdom | United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Brazil, Mexico, Australia, United States |
 | 4 | Which language? (Demo Hydrator can pre-fill it) | English with local formats and concepts | English with local formats and concepts, Fully translated, Mixed |
 | 5 | Which data center is your demo account in, and which plan modules does it have? I check the story against them. (Demo Hydrator can pre-fill it) | Not given: I check the customer’s country and language only | NA, CA, EU, AU, JP |
 | 6 | Approve or edit the rows of the concept check. | No default: the user approves the table |  |
@@ -72,18 +72,20 @@ Reply with one line, then go on with the questions the block does not answer:
 | Italy | `it` | S.r.l., S.p.A. | EUR | 1.234,56 € | DD/MM/YYYY | dd/MM/yyyy | Italian | no | EU |
 | Brazil | `br` | Ltda., S.A. | BRL | R$ 1.234,56 | DD/MM/YYYY | dd/MM/yyyy | Portuguese (Brazil) | yes | NA |
 | Mexico | `mx` | S.A. de C.V., S. de R.L. de C.V. | MXN | $1,234.56 MXN | DD/MM/YYYY | dd/MM/yyyy | Spanish (Mexico) | yes | NA |
+| Australia | `anz` | Pty Ltd, Ltd | AUD | A$1,234.56 | DD/MM/YYYY | dd/MM/yyyy | English (Australia) | yes | AU |
 | United States | `us` | Inc., LLC, Corp. | USD | $1,234.56 | MM/DD/YYYY | MM/dd/yyyy | English (US) | yes | NA |
 
 Each country's location pack (`references/location-packs/<pack>.md`) has its law, regulators, signature tier, eID, concept map
 and watch-outs. Read only the pack of the user's country. The packs and their status:
 
-- `uk-ie` UK and Ireland: seed
+- `uk-ie` UK and Ireland: available, not yet reviewed
 - `dach` DACH: seed
 - `fr` France: seed
 - `es` Spain: available, not yet reviewed
 - `it` Italy: available, not yet reviewed
 - `br` Brazil: seed
 - `mx` Mexico: seed
+- `anz` Australia: available, not yet reviewed
 - `us` United States: seed
 
 Write the currency, dates and numbers into the files as each skill's references say (docusign-solution: the manifest's `region`).
