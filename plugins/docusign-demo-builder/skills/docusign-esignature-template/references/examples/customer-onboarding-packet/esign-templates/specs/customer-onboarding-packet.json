@@ -8,6 +8,16 @@
   "variantLabel": "Fontara, Inc.",
   "name": "Customer Onboarding Packet (Fontara, Inc.)",
   "summary": "Two documents in one envelope — the service level agreement and the Acceptable Use Policy. The customer fills both and signs both, the company signs the SLA, Legal gets a copy. Reminders after 2 days then every 3; expires in 30 days with a warning 5 days before; the account brand, locked.",
+  "lockedText": [
+    {
+      "text": "99.9%",
+      "label": "uptime"
+    },
+    {
+      "text": "95.0%",
+      "label": "uptime floor"
+    }
+  ],
   "owners": {
     "default": "Customer",
     "fields": {

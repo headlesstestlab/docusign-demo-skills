@@ -1,0 +1,113 @@
+{
+  "$schema": "./schema.json",
+  "code": "br",
+  "market": "Brazil",
+  "subRegion": "Brazil",
+  "salesRegion": "LATAM",
+  "reviewStatus": "seed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-14",
+  "countries": [
+    {
+      "id": "BR",
+      "name": "Brazil",
+      "locale": "pt-BR",
+      "language": "Portuguese (Brazil)",
+      "aiLanguage": "PT",
+      "aiTier": "Tier 1",
+      "currency": "BRL",
+      "amount": "R$ 1.234,56",
+      "dates": "DD/MM/YYYY",
+      "fieldDates": "dd/MM/yyyy",
+      "entities": [
+        "Ltda.",
+        "S.A."
+      ],
+      "dataCenter": "NA",
+      "law": "LGPD, Law 14.063/2020 (electronic signature tiers), MP 2.200-2/2001 (ICP-Brasil), CLT",
+      "regulators": "ANPD; Banco Central do Brasil and CVM (financial services)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "pt_br",
+        "signDateFormat": "d/M/yyyy",
+        "fieldCulture": "pt-BR",
+        "fieldCurrency": "brl",
+        "fieldPositive": "csym_space_1_period_234_period_567_comma_89",
+        "fieldNegative": "minus_csym_space_1_period_234_period_567_comma_89",
+        "fieldDatePattern": "dd/MM/yyyy"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "Law 14.063 tiers: simple, advanced, qualified (ICP-Brasil); ICP-Brasil is auto-provisioned for Brazilian accounts",
+    "eid": "e-CPF and e-CNPJ certificates; gov.br",
+    "source": "Demo story variation framework (2026-12-14), market table"
+  },
+  "concepts": [
+    {
+      "us": "Delaware or other US legal entity, USD",
+      "local": "A Ltda. or S.A., and BRL",
+      "law": "None",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Electronic signature without a certificate",
+      "local": "State the signature tier: simple, advanced, or qualified with an ICP-Brasil certificate (e-CPF, e-CNPJ)",
+      "law": "Law 14.063/2020; MP 2.200-2/2001",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Vendor contract says no personal data",
+      "local": "Processor (operador) terms with the vendor",
+      "law": "LGPD Art. 39; ANPD",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Notarized deed (real estate and similar)",
+      "local": "An escritura pública stays with the notary (cartório)",
+      "law": "Civil Code",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "At-will employment, two weeks' notice",
+      "local": "CLT employment: aviso prévio of 30 days plus 3 days a year of service",
+      "law": "CLT; Law 12.506/2011",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Form I-9 and Form W-4",
+      "local": "Registration in eSocial and the digital work card (carteira de trabalho digital)",
+      "law": "CLT; eSocial",
+      "source": "inferred",
+      "confidence": "low",
+      "verify": true
+    }
+  ],
+  "watchOuts": [
+    "Never Spanish: Portuguese (Brazil) only.",
+    "Always raise the certificate tier."
+  ],
+  "confirmed": [
+    {
+      "what": "The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian",
+      "by": "the owner",
+      "on": "2026-12-14"
+    },
+    {
+      "what": "Customers here are demoed from NA demo accounts (data center NA)",
+      "by": "the owner",
+      "on": "2026-12-14"
+    }
+  ]
+}

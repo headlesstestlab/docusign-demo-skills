@@ -15,6 +15,18 @@ Confirmed on 2026-12-19: en-GB ships as the first locale pack in Demo Hydrator, 
 
 Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
+## Docusign settings
+
+Docusign stored these values in a lab test on 2026-12-21. "not tested" means nobody has tried a value.
+
+| Country | User language | Date Signed format | Upload job language | Number field locale | Number field currency | Positive format | Negative format | Date field pattern |
+|---|---|---|---|---|---|---|---|---|
+| United Kingdom | en_gb | d/M/yyyy | not tested | en-GB | gbp | csym_1_comma_234_comma_567_period_89 | minus_csym_1_comma_234_comma_567_period_89 | dd/MM/yyyy |
+| Ireland | not tested | d/M/yyyy | not tested | en-IE | eur | csym_1_comma_234_comma_567_period_89 | minus_csym_1_comma_234_comma_567_period_89 | dd/MM/yyyy |
+
+- Set both formats on an eSignature number field. Docusign refuses a positive format without its negative format.
+- Write a number field's value in the field's own format. A German field reads `186500.00` as 18.650.000,00: send `186500,00`.
+
 ## Signature and identity
 
 - Signature tier: UK eIDAS (UK) and EU eIDAS (Ireland): SES for most business agreements; AES or QES where the customer asks.

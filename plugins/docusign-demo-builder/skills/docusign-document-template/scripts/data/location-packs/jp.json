@@ -1,0 +1,94 @@
+{
+  "$schema": "./schema.json",
+  "code": "jp",
+  "market": "Japan",
+  "subRegion": "Japan",
+  "salesRegion": "APJ",
+  "reviewStatus": "seed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-21",
+  "countries": [
+    {
+      "id": "JP",
+      "name": "Japan",
+      "locale": "ja-JP",
+      "language": "Japanese",
+      "aiLanguage": "JA",
+      "aiTier": "Tier 1",
+      "currency": "JPY",
+      "amount": "¥1,234",
+      "dates": "YYYY/MM/DD",
+      "fieldDates": "yyyy/MM/dd",
+      "entities": [
+        "K.K.",
+        "G.K."
+      ],
+      "dataCenter": "JP",
+      "law": "Act on the Protection of Personal Information (APPI), Labor Standards Act, Labor Contract Act, Act on Electronic Signatures and Certification Business",
+      "regulators": "Personal Information Protection Commission (PPC); Financial Services Agency (FSA)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "ja",
+        "signDateFormat": "yyyy/MM/dd",
+        "fieldCulture": "ja-JP",
+        "fieldCurrency": "jpy",
+        "fieldPositive": "csym_1_comma_234_comma_567",
+        "fieldNegative": "minus_csym_1_comma_234_comma_567",
+        "fieldDatePattern": "yyyy/MM/dd"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "Act on Electronic Signatures and Certification Business: an electronic signature by the signer is presumed authentic. Many companies still expect a company seal (hanko) image",
+    "eid": "My Number Card (JPKI)",
+    "source": "Seed written 2026-12-21 from general knowledge; no regional owner has checked it"
+  },
+  "concepts": [
+    {
+      "us": "Illinois or Delaware companies, USD",
+      "local": "A kabushiki kaisha (K.K.) or godo kaisha (G.K.), and JPY with no decimals",
+      "law": "None",
+      "source": "inferred",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "At-will employment, two weeks' notice",
+      "local": "At least 30 days' notice or pay in place of it, and a dismissal must have objectively reasonable grounds",
+      "law": "Labor Standards Act Art. 20; Labor Contract Act Art. 16",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Form I-9",
+      "local": "A check of the residence card (zairyu card) and its work permission for a foreign national",
+      "law": "Immigration Control and Refugee Recognition Act",
+      "source": "inferred",
+      "confidence": "low",
+      "verify": true
+    },
+    {
+      "us": "Vendor contract says no personal data",
+      "local": "An entrustment agreement and supervision of the vendor",
+      "law": "APPI Art. 25",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    }
+  ],
+  "watchOuts": [
+    "Yen has no decimals: an amount is ¥1,234, never ¥1,234.56.",
+    "A company seal (hanko) field is often expected on the document.",
+    "The usual fiscal year ends on 31 March.",
+    "Docusign's AI reads fewer fields in Japanese than in English (lab test, 21 December 2026): a story lists the fields it shows."
+  ],
+  "confirmed": [
+    {
+      "what": "The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian",
+      "by": "the owner",
+      "on": "2026-12-14"
+    }
+  ]
+}

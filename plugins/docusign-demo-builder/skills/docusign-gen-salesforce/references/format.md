@@ -59,7 +59,7 @@ Three facts shape the compiler:
   "partyName": "Account.Name",
   "documents": [{
     "file": "Fontara_Order_Form.docx",
-    "output": { "name": "Fontara Order Form", "suffix": "name_date", "format": "PDF" },
+    "output": { "name": "Fontara Order Form", "suffix": "name_date" },
     "rule": { "match": "all", "conditions": [{ "field": "StageName", "notEquals": "Closed Lost" }] },
     "header": "Fontara Order Form · {{Name}}",
     "footer": "Confidential · Page {page} of {pages}",
@@ -75,7 +75,8 @@ Three facts shape the compiler:
 | `lists` | Per related list: SOQL `orderBy`, `max` (LIMIT 1–2000) and `filter` (WHERE), `fields` (a format per row field), and `lists`: the related lists of each row, with the same keys (two levels at most, as Gen allows: `"SBQQ__Quotes2__r": { "filter": "SBQQ__Primary__c = true", "lists": { "SBQQ__LineItems__r": { "orderBy": "SBQQ__NetTotal__c DESC" } } }`). A filter naming a field the org lacks fails the whole run. |
 | `partyName` | The party name for Agreement Manager (`AgreementMetadata__c`). |
 | `button` | `{ "label" }`: a custom button (WebLink) on the source object that opens the Gen generator with this template (`sf-gen-deploy --buttons`; with `--on` the deploy presses it on that record). A person adds it to the page layout. |
-| `documents[]` | Up to 10 Word files. `output.name` is the generated file's prefix (without one Gen prints `null_…`); `suffix` adds the record name, the date or both; `format` is `Word` or `PDF`. |
+| `tagStyle` | `hidden`: each tag's XML is Word Hidden text, so the Word file reads `Expires: <#ExpirationDate#>` (field tags keep a short visible label; Repeat, TableRow, Conditional, Group and Signature tags are fully hidden), color-coded by tag type for when hidden text is shown. The output is the same as `plain` (the default). Rule (measured on dfsle 8.8, 2026-12-21): Gen gives a merged value the run formatting of the tag's first character, the `<` of `<#`; that character stays visible with an explicit "not hidden", everything after it may be hidden or colored. |
+| `documents[]` | Up to 10 Word files. `output.name` is the generated file's prefix (without one Gen prints `null_…`); `suffix` adds the record name, the date or both; `format` is `Word` (the default) or `PDF`. Word output is faster: the Iterable order form on a CPQ quote generated in 9–15 s as Word and 16–20 s as PDF (3 runs each, the lab account dev org, 2026-12-21), and Send for Signature takes the Word file as it is (AutoPlace tabs placed). The Upload Documents step of the Gen wizard offers the same choice per file; there is no org-wide default. |
 | `documents[].rule` | Generate this file only when the rule holds: `equals` / `notEquals` on the source object's own fields (picklist, text, number, date, checkbox, currency, email, phone, URL). No commas or quotes in values. |
 
 **Body blocks.** Text takes `{{Path}}` (`Amount`, `Account.Name`, `Account.Owner.Name`; in a table row or a `repeat`, a

@@ -24,7 +24,7 @@
         "p": "Order {{order}}: replacement filter cartridges at USD 25.00 each."
       },
       {
-        "p": "Your PO number: [[text:Customer:PO number:width=160;pattern=^PO-\\d{6}$;message=Use PO-123456;tooltip=Your purchase order number]]  Quantity: [[number:Customer:Quantity]]  Total (USD): [[calc:Customer:Total]]"
+        "p": "Your PO number: [[text:Customer:PO number:width=160;pattern=^PO-\\d{6}$;message=Use PO-123456;tooltip=Your purchase order number]]  Quantity: [[number:Customer:Quantity]]  Total: [[calc:Customer:Total]]"
       },
       {
         "p": "Both parties may sign in any order. The order ships to [[prefill:Ship-to warehouse]] when both have signed."
@@ -61,6 +61,13 @@
   },
   "lockedFields": [
     "order"
+  ],
+  "lockedText": [
+    {
+      "text": "USD 25.00",
+      "label": "unit price",
+      "value": "$25.00"
+    }
   ],
   "emailSubject": "Supply order acknowledgment",
   "emailBlurb": "Please enter the quantity and sign."

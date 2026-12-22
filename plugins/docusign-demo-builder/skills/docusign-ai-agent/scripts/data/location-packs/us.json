@@ -1,0 +1,54 @@
+{
+  "$schema": "./schema.json",
+  "code": "us",
+  "market": "United States",
+  "subRegion": "United States",
+  "salesRegion": "NA",
+  "reviewStatus": "seed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-14",
+  "countries": [
+    {
+      "id": "US",
+      "name": "United States",
+      "locale": "en-US",
+      "language": "English (US)",
+      "aiLanguage": "EN",
+      "aiTier": "English",
+      "currency": "USD",
+      "amount": "$1,234.56",
+      "dates": "MM/DD/YYYY",
+      "fieldDates": "MM/dd/yyyy",
+      "entities": [
+        "Inc.",
+        "LLC",
+        "Corp."
+      ],
+      "dataCenter": "NA",
+      "law": "The stories' own (they start in the US)",
+      "regulators": "The stories' own",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "en_us",
+        "signDateFormat": "M/d/yyyy",
+        "uploadLanguage": "en-US",
+        "fieldCulture": "en-US",
+        "fieldCurrency": "usd",
+        "fieldPositive": "csym_1_comma_234_comma_567_period_89",
+        "fieldNegative": "opar_csym_1_comma_234_comma_567_period_89_cpar",
+        "fieldDatePattern": "MM/dd/yyyy"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "SES (ESIGN Act, UETA); IAL2 identity proofing and KBA for regulated flows",
+    "eid": "No national eID: ID Verification (document + selfie) or KBA",
+    "source": "Demo story variation framework (2026-12-14), market table"
+  },
+  "concepts": [],
+  "watchOuts": [
+    "The stories are written for the US: no concept changes, only the customer and industry.",
+    "Lead with consolidation and integration, not legality."
+  ]
+}

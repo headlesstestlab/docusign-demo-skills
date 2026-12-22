@@ -2,7 +2,7 @@
 name: docusign-request-type
 description: Builds Docusign Agreement Desk request types - the entries in Create Request's picker with the intake form a requester fills in - as an importable .zip, with fields stored to agreement fields or the account's custom fields and show/hide rules, with optional import in the user's signed-in browser. Use it when someone wants only the intake side of Agreement Desk - a request type, intake form, legal front door, request catalogue, or requests that arrive by email - for NDAs, contracts, legal questions, purchases or policy exceptions. Not when the request must also be handled automatically (generate, approve, send) - use docusign-solution; for CLM eForms use docusign-clm.
 metadata:
-  version: "v2026.12.19"
+  version: "v2026.12.21"
 ---
 
 # Docusign request type builder
@@ -33,19 +33,21 @@ So:
 
 ## Tailor it (before you build)
 
-Do this before you plan or write a file. Questions and countries: `references/tailoring.md`.
+Do this before you plan or write a file. Details: `references/tailoring.md`.
 
-1. **Answers in the prompt.** Confirm a "Tailoring (from Demo Hydrator):" block in one line and go on:
+1. **Story files with `tailoring.json`.** Run `node scripts/tailoring.mjs <their folder>`. Use what it prints:
+   ask no customer or country question, guess no format.
+2. **Answers in the prompt.** Confirm a "Tailoring (from Demo Hydrator):" block in one line and go on:
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
-2. **Else ask.** Ask the rest in one numbered message, each with its default.
+3. **Else ask.** Ask the rest in one numbered message, each with its default.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
-3. **Warnings.** Say each warning that applies.
-4. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
-5. **Concept check: stop and wait.** Outside the United States, start from the concept map in
-   `references/location-packs/<pack>.md`. Add "Check these legal references before you show them to a customer."
+4. **Warnings.** Say each warning that applies.
+5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
+6. **Concept check: stop and wait.** Outside the United States, start from the concept map in
+   `references/location-packs/<pack>.md`. Add the legal warning.
    Then stop. Build nothing until the user approves or edits the rows.
-6. **Blockers.** A concept with no local equivalent, or a story "not for" that country, is a blocker. Explain it, then offer its "instead" story in references/stories.md, else the closest line there.
-7. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
+7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
+8. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow
 

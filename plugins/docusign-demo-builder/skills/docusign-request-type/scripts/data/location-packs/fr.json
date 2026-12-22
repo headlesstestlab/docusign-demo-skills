@@ -1,0 +1,135 @@
+{
+  "$schema": "./schema.json",
+  "code": "fr",
+  "market": "France",
+  "subRegion": "France",
+  "salesRegion": "EMEA",
+  "reviewStatus": "seed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-14",
+  "countries": [
+    {
+      "id": "FR",
+      "name": "France",
+      "locale": "fr-FR",
+      "language": "French",
+      "aiLanguage": "FR",
+      "aiTier": "Tier 1",
+      "currency": "EUR",
+      "amount": "1 234,56 €",
+      "dates": "DD/MM/YYYY",
+      "fieldDates": "dd/MM/yyyy",
+      "entities": [
+        "SAS",
+        "SA",
+        "SARL"
+      ],
+      "dataCenter": "EU",
+      "law": "RGPD, annexe de sous-traitance (DPA), Code du travail (délit de marchandage), DORA, NIS2",
+      "regulators": "CNIL; ACPR and AMF (financial services)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "fr",
+        "signDateFormat": "d/M/yyyy",
+        "uploadLanguage": "fr-FR",
+        "fieldCulture": "fr-FR",
+        "fieldCurrency": "eur",
+        "fieldPositive": "leading_1_space_234_space_567_comma_89_space_csym",
+        "fieldNegative": "minus_1_space_234_space_567_comma_89_space_csym",
+        "fieldDatePattern": "dd/MM/yyyy"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "eIDAS tiers: SES, AES, QES; Docusign France is a qualified trust service provider (QTSP)",
+    "eid": "FranceConnect",
+    "source": "Demo story variation framework (2026-12-14), market table"
+  },
+  "concepts": [
+    {
+      "us": "Background-check requirement",
+      "local": "Habilitation (access authorization) and a clause de confidentialité nominative; never casier judiciaire for standard roles",
+      "law": "RGPD; Code du travail; CNIL",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Vendor contract says no personal data",
+      "local": "An annexe de sous-traitance (DPA) with the vendor",
+      "law": "GDPR Art. 28",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Staffing agency",
+      "local": "An ESN (entreprise de services du numérique) or prestataire",
+      "law": "Délit de marchandage (Code du travail)",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Documents sent direct to agency workers",
+      "local": "Only IT access and data-secrecy terms go to the workers. Commercial terms stay in the B2B amendment",
+      "law": "Délit de marchandage; prêt illicite de main-d’œuvre",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "No incident-notification clause",
+      "local": "24-hour early warning and 72-hour notice",
+      "law": "NIS2 Art. 23",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "IT services vendor to a bank or insurer",
+      "local": "ICT third-party contract terms and the register of information",
+      "law": "DORA Art. 28 and 30; ACPR",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Form I-9",
+      "local": "A work-authorization check with the prefecture and the pre-hire declaration (DPAE)",
+      "law": "Code du travail",
+      "source": "Locale pack draft: The notice of inspection (notes vault, 2026-12-14)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "At-will employment, two weeks' notice",
+      "local": "A préavis set by the contract and the convention collective",
+      "law": "Code du travail",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Illinois or Delaware companies, USD",
+      "local": "SAS, SA or SARL, and EUR",
+      "law": "None",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "high",
+      "verify": true
+    }
+  ],
+  "watchOuts": [
+    "Sovereignty sentiment: raise data residency early.",
+    "Local rival: Yousign.",
+    "No criminal-record checks for standard roles."
+  ],
+  "confirmed": [
+    {
+      "what": "The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian",
+      "by": "the owner",
+      "on": "2026-12-14"
+    }
+  ]
+}

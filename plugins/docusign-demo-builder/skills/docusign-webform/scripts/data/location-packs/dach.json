@@ -1,0 +1,220 @@
+{
+  "$schema": "./schema.json",
+  "code": "dach",
+  "market": "DACH",
+  "subRegion": "DACH",
+  "salesRegion": "EMEA",
+  "reviewStatus": "seed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-14",
+  "countries": [
+    {
+      "id": "DE",
+      "name": "Germany",
+      "locale": "de-DE",
+      "language": "German",
+      "aiLanguage": "DE",
+      "aiTier": "Tier 1",
+      "currency": "EUR",
+      "amount": "1.234,56 €",
+      "dates": "DD.MM.YYYY",
+      "fieldDates": "dd/MM/yyyy",
+      "entities": [
+        "GmbH",
+        "AG",
+        "SE"
+      ],
+      "dataCenter": "EU",
+      "law": "GDPR and BDSG, AVV (Auftragsverarbeitungsvertrag), AÜG, BetrVG, DORA, NIS2",
+      "regulators": "BfDI and the state data protection authorities; BaFin (financial services)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "de",
+        "signDateFormat": "dd.MM.yyyy",
+        "uploadLanguage": "de-DE",
+        "fieldCulture": "de-DE",
+        "fieldCurrency": "eur",
+        "fieldPositive": "leading_1_period_234_period_567_comma_89_space_csym",
+        "fieldNegative": "minus_1_period_234_period_567_comma_89_space_csym",
+        "fieldDatePattern": "dd.MM.yyyy"
+      }
+    },
+    {
+      "id": "AT",
+      "name": "Austria",
+      "locale": "de-AT",
+      "language": "German (Austria)",
+      "aiLanguage": "DE",
+      "aiTier": "Tier 1",
+      "currency": "EUR",
+      "amount": "€ 1.234,56",
+      "dates": "DD.MM.YYYY",
+      "fieldDates": "dd/MM/yyyy",
+      "entities": [
+        "GmbH",
+        "AG"
+      ],
+      "dataCenter": "EU",
+      "law": "GDPR and the DSG, ArbVG (works council), DORA, NIS2",
+      "regulators": "Datenschutzbehörde; FMA (financial services)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "de",
+        "signDateFormat": "dd.MM.yyyy",
+        "fieldCulture": "de-AT",
+        "fieldCurrency": "eur",
+        "fieldPositive": "csym_space_1_period_234_period_567_comma_89",
+        "fieldNegative": "minus_csym_space_1_period_234_period_567_comma_89",
+        "fieldDatePattern": "dd.MM.yyyy"
+      }
+    },
+    {
+      "id": "CH",
+      "name": "Switzerland",
+      "locale": "de-CH",
+      "language": "German (Switzerland)",
+      "aiLanguage": "DE",
+      "aiTier": "Tier 1",
+      "currency": "CHF",
+      "amount": "CHF 1’234.56",
+      "dates": "DD.MM.YYYY",
+      "fieldDates": "dd/MM/yyyy",
+      "entities": [
+        "AG",
+        "GmbH",
+        "SA"
+      ],
+      "dataCenter": "EU",
+      "law": "revFADP (nDSG), ZertES, Code of Obligations; GDPR only where EU data is in scope",
+      "regulators": "FDPIC (EDÖB); FINMA (financial services)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "de",
+        "signDateFormat": "dd.MM.yyyy",
+        "fieldCulture": "de-CH",
+        "fieldCurrency": "chf",
+        "fieldPositive": "csym_space_1_quote_234_quote_567_period_89",
+        "fieldNegative": "minus_csym_space_1_quote_234_quote_567_period_89",
+        "fieldDatePattern": "dd.MM.yyyy"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "QES for the statutory written form (BGB §126a); AES or SES for most business agreements. Switzerland: QES under ZertES",
+    "eid": "German eID card (Online-Ausweis); ID Austria; Swiss QES via ZertES providers",
+    "source": "Demo story variation framework (2026-12-14), market table"
+  },
+  "concepts": [
+    {
+      "us": "Background-check requirement",
+      "local": "Security and data-protection training, and an individual confidentiality commitment (Verpflichtung auf die Vertraulichkeit)",
+      "law": "GDPR; BDSG; national labour law",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Vendor contract says no personal data",
+      "local": "An AVV (Auftragsverarbeitungsvertrag) with the vendor",
+      "law": "GDPR Art. 28",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "No incident-notification clause",
+      "local": "24-hour early warning and 72-hour notice",
+      "law": "NIS2 Art. 23",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "IT services vendor to a bank or insurer",
+      "local": "ICT third-party contract terms and the register of information",
+      "law": "DORA Art. 28 and 30; BaFin",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Documents sent direct to agency workers",
+      "local": "Only IT access and data-secrecy terms go to the workers. Commercial terms stay in the B2B amendment",
+      "law": "AÜG; Scheinselbstständigkeit",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Remote-work and monitoring policies",
+      "local": "IT security and AI-use policies, agreed with the works council",
+      "law": "BetrVG §87(1) no. 6",
+      "source": "Locale pack draft: The file at the exit (notes vault, 2026-12-14)",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "At-will employment, two weeks' notice",
+      "local": "A notice period (Kündigungsfrist) by contract and statute; no at-will wording",
+      "law": "BGB §622; KSchG",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Legal hold, litigation hold",
+      "local": "Evidence preservation (Beweissicherung): the company keeps its own proof",
+      "law": "ZPO §286 and §444",
+      "source": "Locale pack draft: The legal hold (notes vault, 2026-12-14)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Spoliation",
+      "local": "Frustration of evidence (Beweisvereitelung): the court can hold the fact against the party",
+      "law": "ZPO §444",
+      "source": "Locale pack draft: The legal hold (notes vault, 2026-12-14)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "AAA arbitration seated in Chicago",
+      "local": "DIS arbitration seated in Frankfurt am Main, German law (Swiss Rules and Zurich for a Swiss customer)",
+      "law": "DIS Arbitration Rules",
+      "source": "Locale pack draft: The legal hold (notes vault, 2026-12-14)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Wet-ink signature for a written-form document",
+      "local": "A qualified electronic signature (QES)",
+      "law": "BGB §126a; eIDAS; ZertES (CH)",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Illinois or Delaware companies, USD",
+      "local": "GmbH or AG, and EUR (CHF in Switzerland)",
+      "law": "None",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "high",
+      "verify": true
+    }
+  ],
+  "watchOuts": [
+    "Longest evaluations: the QES question always comes up.",
+    "Works council (Betriebsrat) topics: monitoring, HR data, AI use.",
+    "No broad background checks.",
+    "Switzerland is not in the EU: revFADP, not GDPR, and CHF.",
+    "Long notice periods; automatic renewal between businesses is normal (the consumer rules in BGB §309 no. 9 do not apply)."
+  ],
+  "confirmed": [
+    {
+      "what": "The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian",
+      "by": "the owner",
+      "on": "2026-12-14"
+    }
+  ]
+}

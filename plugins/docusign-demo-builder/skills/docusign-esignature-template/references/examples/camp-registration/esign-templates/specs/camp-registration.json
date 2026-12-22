@@ -46,6 +46,13 @@
   "owners": {
     "default": "Parent or Guardian"
   },
+  "lockedText": [
+    {
+      "text": "USD 250",
+      "label": "deposit",
+      "value": "$250"
+    }
+  ],
   "payment": {
     "role": "Parent or Guardian",
     "item": "Camp deposit",

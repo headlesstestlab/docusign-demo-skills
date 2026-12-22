@@ -1,0 +1,86 @@
+{
+  "$schema": "./schema.json",
+  "code": "se",
+  "market": "Sweden",
+  "subRegion": "Nordics",
+  "salesRegion": "EMEA",
+  "reviewStatus": "seed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-21",
+  "countries": [
+    {
+      "id": "SE",
+      "name": "Sweden",
+      "locale": "sv-SE",
+      "language": "Swedish",
+      "aiLanguage": "SV",
+      "aiTier": "None",
+      "currency": "SEK",
+      "amount": "1 234,56 kr",
+      "dates": "YYYY-MM-DD",
+      "fieldDates": "yyyy/MM/dd",
+      "entities": [
+        "AB",
+        "AB (publ)"
+      ],
+      "dataCenter": "EU",
+      "law": "GDPR and Dataskyddslagen (2018:218), Lagen om anställningsskydd (LAS, 1982:80), DORA, NIS2",
+      "regulators": "Integritetsskyddsmyndigheten (IMY); Finansinspektionen (financial services)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "sv",
+        "signDateFormat": "yyyy-MM-dd",
+        "fieldCulture": "sv-SE",
+        "fieldCurrency": "sek",
+        "fieldPositive": "leading_1_space_234_space_567_comma_89_space_csym",
+        "fieldNegative": "minus_1_space_234_space_567_comma_89_space_csym",
+        "fieldDatePattern": "yyyy-MM-dd"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "eIDAS tiers: SES, AES, QES",
+    "eid": "BankID; Freja eID",
+    "source": "Seed written 2026-12-21 from general knowledge; no regional owner has checked it"
+  },
+  "concepts": [
+    {
+      "us": "Illinois or Delaware companies, USD",
+      "local": "An aktiebolag (AB) registered with Bolagsverket, and SEK",
+      "law": "None",
+      "source": "inferred",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "At-will employment, two weeks' notice",
+      "local": "A notice period of one to six months by length of service, and objective reasons for a dismissal",
+      "law": "Lagen om anställningsskydd (LAS)",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Form I-9",
+      "local": "The employer checks the right to work, keeps a copy of the permit and tells Skatteverket about the hire",
+      "law": "Utlänningsförordningen (2006:97)",
+      "source": "inferred",
+      "confidence": "low",
+      "verify": true
+    },
+    {
+      "us": "Vendor contract says no personal data",
+      "local": "A personuppgiftsbiträdesavtal (DPA) with the vendor",
+      "law": "GDPR Art. 28",
+      "source": "inferred",
+      "confidence": "high",
+      "verify": true
+    }
+  ],
+  "watchOuts": [
+    "Docusign's AI does not read Swedish agreements: AI stories use English agreements.",
+    "Signers expect BankID.",
+    "A collective agreement (kollektivavtal) often sets employment terms; do not show US at-will wording."
+  ]
+}

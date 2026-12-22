@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.19"
+  version: "v2026.12.21"
 ---
 
 # Docusign solution builder
@@ -20,19 +20,21 @@ with docusign-gen-salesforce.
 
 ## Tailor it (before you build)
 
-Do this before you plan or write a file. Questions and countries: `references/tailoring.md`.
+Do this before you plan or write a file. Details: `references/tailoring.md`.
 
-1. **Answers in the prompt.** Confirm a "Tailoring (from Demo Hydrator):" block in one line and go on:
+1. **Story files with `tailoring.json`.** Run `node scripts/tailoring.mjs <their folder>`. Use what it prints:
+   ask no customer or country question, guess no format.
+2. **Answers in the prompt.** Confirm a "Tailoring (from Demo Hydrator):" block in one line and go on:
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
-2. **Else ask.** Ask the rest in one numbered message, each with its default.
+3. **Else ask.** Ask the rest in one numbered message, each with its default.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
-3. **Warnings.** Say each warning that applies.
-4. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
-5. **Concept check: stop and wait.** Outside the United States, start from the concept map in
-   `references/location-packs/<pack>.md`. Add "Check these legal references before you show them to a customer."
+4. **Warnings.** Say each warning that applies.
+5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
+6. **Concept check: stop and wait.** Outside the United States, start from the concept map in
+   `references/location-packs/<pack>.md`. Add the legal warning.
    Then stop. Build nothing until the user approves or edits the rows.
-6. **Blockers.** A concept with no local equivalent, or a story "not for" that country, is a blocker. Explain it, then offer its "instead" story in references/stories.md, else the closest line there.
-7. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
+7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
+8. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow
 
@@ -46,9 +48,8 @@ question you ask with the answer (`{ "question", "answer" }`, verbatim) and each
 Pin down: how it starts, who fills in what, which documents, who approves and in what order, who signs, where AI
 is wanted, who is told at the end, the platform (IAM or CLM).
 
-**The tailoring answers**: write the manifest's `customer` (`references/solution-spec.md`), `region` and, for a
-language other than English, `language` (`references/planning.md` §8; Docusign has no dd.MM.yyyy). The compile
-refuses a field, text or setting that disagrees, naming it.
+**The tailoring answers**: write the manifest's `customer` (`references/solution-spec.md`), `region`, `tailoring` and, for a
+language other than English, `language` (`references/planning.md` §8). The compile refuses what disagrees, naming it.
 
 ### 2. Plan the asset set
 Follow `references/planning.md` table by table: platform → start → data source → documents → approvals → AI →

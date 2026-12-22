@@ -6,6 +6,7 @@
 
 - The questions
 - Answers in the prompt
+- Story files with tailoring.json
 - Language
 - Countries
 - Warnings
@@ -20,7 +21,7 @@ SKILL.md "Tailor it" says the order. Ask only what the prompt does not answer. A
 |---|---|---|---|
 | 1 | Who is the customer? Give the company (real or invented) and its industry. For financial services, say bank, insurer, asset manager or payments. (Demo Hydrator can pre-fill it) | An invented company in the country’s style, in the story’s industry | Financial services, Insurance, Healthcare, Life sciences, Manufacturing, Technology, Retail, Public sector, Higher education, Energy and utilities, Real estate, Professional services, Transportation and logistics |
 | 2 | What process do you want to show? I suggest the closest Demo Hydrator story as a base. (from scratch only) | The process in your prompt |  |
-| 3 | Which country? Your choice sets the legal entities, the currency, the date and number formats, the law and the regulators. (Demo Hydrator can pre-fill it) | United Kingdom | United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Brazil, Mexico, Australia, United States |
+| 3 | Which country? Your choice sets the legal entities, the currency, the date and number formats, the law and the regulators. (Demo Hydrator can pre-fill it) | United Kingdom | United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Netherlands, Sweden, Brazil, Mexico, Canada, Australia, Japan, United States |
 | 4 | Which language? (Demo Hydrator can pre-fill it) | English with local formats and concepts | English with local formats and concepts, Fully translated, Mixed |
 | 5 | Which data center is your demo account in, and which plan modules does it have? I check the story against them. (Demo Hydrator can pre-fill it) | Not given: I check the customer’s country and language only | NA, CA, EU, AU, JP |
 | 6 | Approve or edit the rows of the concept check. | No default: the user approves the table |  |
@@ -50,6 +51,98 @@ Reply with one line, then go on with the questions the block does not answer:
 
 > Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on.
 
+## Story files with tailoring.json
+
+Demo Hydrator's story files may hold `tailoring.json` beside `story.json` (schema `demo-hydrator/tailoring@1`). It carries the
+company of the user's demo account and the country of its location pack, as data. Read it first:
+
+```
+node scripts/tailoring.mjs <story files folder>
+```
+
+| In the file | What you do with it |
+|---|---|
+| `company` (name, legalName) | The customer. Do not ask the customer question. `null`: the file has no company, so ask it |
+| `company` (currencySymbol, symbolAfter, numberStyle, dateFormat) | Amounts and dates in document text |
+| `country` (id, name, locale, currency, fieldDates, amount) | The country. Do not ask the country question. The manifest’s `region` and `tailoring` come from it. `null`: no location pack has the company’s region, so ask the country question |
+| `country.entities` | The legal forms of the country’s companies, the usual one first |
+| `country.words` | US word to local word. Replace whole words in every text, only when `pack.storyPublishes` is true. Else keep the story’s spelling, as Demo Hydrator does |
+| `country.docusign` | The values of Docusign’s own fields and settings: number field locale and formats, date field pattern |
+| `pack` (code, reviewStatus, libraryVersion) | The location pack and the library release it came from. Read `references/location-packs/<code>.md` for the concept map |
+| `edits` | Replace each `from` with its `to` wherever a story text has it |
+| `language` | The language answer: `english-local`, `translated` or `mixed`. Do not ask the language question |
+| `story.id` | The manifest’s `basedOnStory` |
+
+The command prints the values and the manifest keys. For this file:
+
+```json
+{"schema":"demo-hydrator/tailoring@1","story":{"id":"third-party-paper-triage","packs":["en-GB","en-AU"]},"company":{"name":"Cascadia Rail","legalName":"Cascadia Rail Ltd","region":"UK","currency":"GBP","currencySymbol":"£","symbolAfter":false,"numberStyle":"1,234.56","dateFormat":"DD/MM/YYYY"},"country":{"id":"UK","…":"the country object of the location pack"},"pack":{"code":"uk-ie","reviewStatus":"available, not yet reviewed","libraryVersion":"v2026.12.22","storyPublishes":true},"edits":[{"from":"Fontara","to":"Cascadia Rail"}],"language":"english-local"}
+```
+
+it prints:
+
+```
+Tailoring from Demo Hydrator (tailoring.json, story third-party-paper-triage)
+
+Customer: Cascadia Rail (legal name Cascadia Rail Ltd).
+Country: United Kingdom (UK), locale en-GB, location pack uk-ie (available, not yet reviewed), library v2026.12.22.
+Do not ask the customer or the country question again. Do not guess a format: use the values below.
+
+Document text
+- Amounts: £1,234.56 (symbol £ before the number, numbers 1,234.56, currency GBP)
+- Dates: DD/MM/YYYY
+- Legal forms, the usual one first: Ltd, plc, LLP
+- Law: UK GDPR and the Data Protection Act 2018, Employment Rights Act 1996, Public Interest Disclosure Act 1998
+- Regulators: ICO; FCA and PRA (financial services)
+- Words (27), whole words, in every text: acknowledgment → acknowledgement; acknowledgments → acknowledgements; authorization → authorisation; authorizations → authorisations; authorize → authorise; authorized → authorised; authorizes → authorises; authorizing → authorising; capitalized → capitalised; defense → defence; favor → favour; favorable → favourable; favored → favoured; generalize → generalise; honor → honour; labor → labour; license → licence; licenses → licences; organization → organisation; organizational → organisational; organizations → organisations; program → programme; programs → programmes; reorganization → reorganisation; skeptic → sceptic; unamortized → unamortised; unauthorized → unauthorised
+
+Docusign fields and settings
+- Date fields and web-form dates: dd/MM/yyyy
+- eSignature number field: locale en-GB, currency gbp, positive format csym_1_comma_234_comma_567_period_89, negative format minus_csym_1_comma_234_comma_567_period_89
+- eSignature date field pattern: dd/MM/yyyy
+- Account Date Signed format: d/M/yyyy
+- User language (Regional Settings): en_gb
+
+Edits (1): replace each text on the left with the text on the right, wherever a story text has it.
+- "Fontara" → "Cascadia Rail"
+
+Language: English with local formats and concepts. The documents stay in English.
+
+Manifest (docusign-solution): merge these keys into manifest.json as they are.
+{
+  "basedOnStory": "third-party-paper-triage",
+  "customer": {
+    "name": "Cascadia Rail",
+    "legalName": "Cascadia Rail Ltd"
+  },
+  "region": {
+    "country": "United Kingdom",
+    "currency": "GBP",
+    "dateFormat": "dd/MM/yyyy"
+  },
+  "tailoring": {
+    "country": "UK",
+    "locale": "en-GB",
+    "pack": "uk-ie",
+    "libraryVersion": "v2026.12.22",
+    "source": "demo-hydrator"
+  }
+}
+
+Copy tailoring.json into the project folder, beside manifest.json: the compile checks the manifest against it.
+```
+
+docusign-solution: merge the manifest keys into `manifest.json` as they are. `tailoring.source` is `demo-hydrator`. The
+compile refuses a `region` that disagrees with the location pack, and names the field and both values. The other skills
+have no manifest: use the printed values in the spec.
+
+The questions the file does not answer stay: the account, the concept check, the scope and the summary. A
+"Tailoring (from Demo Hydrator):" block in the prompt answers the account lines.
+
+No `tailoring.json`: ask the questions below. For the country in the answer, run
+`node scripts/tailoring.mjs --country "<country>"`. It prints the same values from this skill's own location pack, and
+manifest keys with `tailoring.source` `skill`.
+
 ## Language
 
 | Option | What it means |
@@ -66,13 +159,17 @@ Reply with one line, then go on with the questions the block does not answer:
 | Ireland | `uk-ie` | Limited, DAC, plc | EUR | €1,234.56 | DD/MM/YYYY | dd/MM/yyyy | English (Ireland) | yes | EU |
 | Germany | `dach` | GmbH, AG, SE | EUR | 1.234,56 € | DD.MM.YYYY | dd/MM/yyyy | German | yes | EU |
 | Austria | `dach` | GmbH, AG | EUR | € 1.234,56 | DD.MM.YYYY | dd/MM/yyyy | German (Austria) | yes | EU |
-| Switzerland | `dach` | AG, GmbH | CHF | CHF 1’234.56 | DD.MM.YYYY | dd/MM/yyyy | German (Switzerland) | yes | EU |
+| Switzerland | `dach` | AG, GmbH, SA | CHF | CHF 1’234.56 | DD.MM.YYYY | dd/MM/yyyy | German (Switzerland) | yes | EU |
 | France | `fr` | SAS, SA, SARL | EUR | 1 234,56 € | DD/MM/YYYY | dd/MM/yyyy | French | yes | EU |
 | Spain | `es` | S.L., S.A. | EUR | 1.234,56 € | DD/MM/YYYY | dd/MM/yyyy | Spanish (Spain) | yes | EU |
 | Italy | `it` | S.r.l., S.p.A. | EUR | 1.234,56 € | DD/MM/YYYY | dd/MM/yyyy | Italian | no | EU |
+| Netherlands | `nl` | B.V., N.V. | EUR | € 1.234,56 | DD-MM-YYYY | dd/MM/yyyy | Dutch | no | EU |
+| Sweden | `se` | AB, AB (publ) | SEK | 1 234,56 kr | YYYY-MM-DD | yyyy/MM/dd | Swedish | no | EU |
 | Brazil | `br` | Ltda., S.A. | BRL | R$ 1.234,56 | DD/MM/YYYY | dd/MM/yyyy | Portuguese (Brazil) | yes | NA |
-| Mexico | `mx` | S.A. de C.V., S. de R.L. de C.V. | MXN | $1,234.56 MXN | DD/MM/YYYY | dd/MM/yyyy | Spanish (Mexico) | yes | NA |
+| Mexico | `mx` | S.A. de C.V., S. de R.L. de C.V. | MXN | MX$1,234.56 | DD/MM/YYYY | dd/MM/yyyy | Spanish (Mexico) | yes | NA |
+| Canada | `ca` | Inc., Ltd., Corp. | CAD | C$1,234.56 | YYYY-MM-DD | yyyy/MM/dd | English (Canada) | yes | CA |
 | Australia | `anz` | Pty Ltd, Ltd | AUD | A$1,234.56 | DD/MM/YYYY | dd/MM/yyyy | English (Australia) | yes | AU |
+| Japan | `jp` | K.K., G.K. | JPY | ¥1,234 | YYYY/MM/DD | yyyy/MM/dd | Japanese | yes | JP |
 | United States | `us` | Inc., LLC, Corp. | USD | $1,234.56 | MM/DD/YYYY | MM/dd/yyyy | English (US) | yes | NA |
 
 Each country's location pack (`references/location-packs/<pack>.md`) has its law, regulators, signature tier, eID, concept map
@@ -83,9 +180,13 @@ and watch-outs. Read only the pack of the user's country. The packs and their st
 - `fr` France: seed
 - `es` Spain: available, not yet reviewed
 - `it` Italy: available, not yet reviewed
+- `nl` Netherlands: seed
+- `se` Sweden: seed
 - `br` Brazil: seed
 - `mx` Mexico: seed
+- `ca` Canada: seed
 - `anz` Australia: available, not yet reviewed
+- `jp` Japan: seed
 - `us` United States: seed
 
 Write the currency, dates and numbers into the files as each skill's references say (docusign-solution: the manifest's `region`).

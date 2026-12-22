@@ -475,7 +475,9 @@ export function buildEsignTemplate(spec, o = {}) {
             // The payment tab must be placed by POSITION: an anchored formula tab is stored without its paymentDetails (lab
             // 2026-10-30, the same JSON with x/y kept them). So the payment is the first document's last page, and the tab sits
             // at a fixed point under the heading (PAYMENT_AT); the amount keeps its anchor.
-            html.push(`<div style="page-break-before: always"><h2>Payment</h2><p>${esc(pm.item)}: ${esc(pm.currency ?? 'USD')} <span class="slot cell">${mint({ kind: 'paymentAmount', role: pm.role, label: 'PaymentAmount', required: true, cell: true })}</span></p><p>Pay here:</p></div>`);
+            // No currency code in print: a PDF is the same for every demo company, and the payment tab shows the currency of
+            // its own paymentDetails, which a company load fills (src/company-tokens.ts).
+            html.push(`<div style="page-break-before: always"><h2>Payment</h2><p>${esc(pm.item)}: <span class="slot cell">${mint({ kind: 'paymentAmount', role: pm.role, label: 'PaymentAmount', required: true, cell: true })}</span></p><p>Pay here:</p></div>`);
             payer = pm.role;
         }
         const label = p.variantLabel ?? Object.values(variant).join(', ');

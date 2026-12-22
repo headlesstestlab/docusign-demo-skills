@@ -14,6 +14,17 @@ Confirmed on 2026-12-19: en-AU ships as a locale pack in Demo Hydrator, availabl
 
 Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
+## Docusign settings
+
+Docusign stored these values in a lab test on 2026-12-21. "not tested" means nobody has tried a value.
+
+| Country | User language | Date Signed format | Upload job language | Number field locale | Number field currency | Positive format | Negative format | Date field pattern |
+|---|---|---|---|---|---|---|---|---|
+| Australia | en_au | d/M/yyyy | not tested | en-AU | aud | csym_1_comma_234_comma_567_period_89 | minus_csym_1_comma_234_comma_567_period_89 | dd/MM/yyyy |
+
+- Set both formats on an eSignature number field. Docusign refuses a positive format without its negative format.
+- Write a number field's value in the field's own format. A German field reads `186500.00` as 18.650.000,00: send `186500,00`.
+
 ## Signature and identity
 
 - Signature tier: SES for most business agreements (Electronic Transactions Act 1999); a company signs under Corporations Act s127.

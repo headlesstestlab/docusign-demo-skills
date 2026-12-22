@@ -21,7 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDocx } from './docx.mjs';
-import { readZip } from './zip.mjs';
+import { makeZip, readZip } from './zip.mjs';
 import { genUrl, webLinkFiles } from './salesforce-weblink.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const loadDescribe = (file = path.join(ROOT, 'assets', 'salesforce', 'describe.json')) => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -541,7 +541,90 @@ function table(rows, header = false) {
     return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/>${border}<w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>`
         + rows.map((r, i) => `<w:tr>${i === 0 && header ? '<w:trPr><w:tblHeader/></w:trPr>' : ''}${r.join('')}</w:tr>`).join('') + '</w:tbl>' + para('');
 }
-const KEYS = new Set(['id', 'name', 'description', 'summary', 'sourceObject', 'fields', 'lists', 'partyName', 'button', 'documents']);
+// ---------------------------------------------------------------------------------------------
+// Hidden tags (spec "tagStyle": "hidden")
+// ---------------------------------------------------------------------------------------------
+/** Tag colors in the Word file (only where hidden text is shown; nothing colored reaches an output). */
+const TAG_COLORS = { value: '0070C0', condition: 'C55A11', structure: '548235', signature: '7030A0' };
+const tagRole = (kind) => ['Repeat', 'EndRepeat', 'TableRow', 'Group', 'EndGroup'].includes(kind) ? 'structure'
+    : ['Conditional', 'EndConditional', 'SuppressTableRow'].includes(kind) ? 'condition'
+        : kind === 'Signature' ? 'signature' : 'value';
+/** The visible label of a Content tag: the first field its Select reads, outside predicates, without namespace and __c/__r ('<#PrimaryContact.Email#>'). */
+function labelSpans(tag) {
+    const m = /Select\s*=\s*"/.exec(tag);
+    if (!m)
+        return [];
+    const start = m.index + m[0].length;
+    const val = tag.slice(start, tag.indexOf('"', start));
+    const masked = val.replace(/'[^']*'/g, (s) => ' '.repeat(s.length));
+    let depth = 0;
+    const depthAt = [];
+    for (const ch of masked) {
+        depthAt.push(depth);
+        depth += ch === '[' ? 1 : ch === ']' ? -1 : 0;
+    }
+    for (const t of masked.matchAll(/(?<![\w.$@-])([A-Za-z_][\w-]*(?:\.[A-Za-z_]\w*)*)/g)) {
+        const rest = masked.slice(t.index + t[0].length).trimStart();
+        if (['and', 'or', 'not', 'div', 'mod'].includes(t[1]) || /^[(/[]|^::/.test(rest) || depthAt[t.index])
+            continue;
+        const spans = [];
+        let pos = start + t.index;
+        t[1].split('.').forEach((seg, i) => {
+            const core = /^(?:[A-Za-z0-9]+__(?=\w+__[a-z]$))?(.*?)(?:__[a-z])?$/.exec(seg);
+            const a = pos + seg.indexOf(core[1]);
+            spans.push([a, a + core[1].length]);
+            if (i)
+                spans.push([pos - 1, pos]);
+            pos += seg.length + 1;
+        });
+        return spans;
+    }
+    return [];
+}
+/**
+ * Runs for one tag: its first character "<" keeps the run's own formatting with an explicit "not hidden", because Gen gives
+ * the merged value the formatting of that character's run (measured on dfsle 8.8, 2026-12-21; without run properties at the
+ * start of a paragraph or cell it takes the next run's Hidden). The rest is Word Hidden text in the tag's color, except a
+ * value tag's '#', field label and '#>', which stay visible: the template reads '<#ExpirationDate#>'.
+ */
+function hiddenTagRuns(rpr, tag) {
+    const role = tagRole(/^<#\s*<\s*([A-Za-z]+)/.exec(tag)?.[1] ?? '');
+    const visible = new Array(tag.length).fill(false);
+    if (role === 'value')
+        for (const [a, b] of [[0, 2], [tag.length - 2, tag.length], ...labelSpans(tag)])
+            for (let i = a; i < b; i++)
+                visible[i] = true;
+    const base = rpr.replace(/<w:vanish[^>]*\/>|<w:color [^>]*\/>/g, '');
+    const r = (text, props) => `<w:r><w:rPr>${props}</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r>`;
+    // w:vanish sits before w:color and w:sz in CT_RPr.
+    const props = (v, color) => {
+        const i = base.search(/<w:(sz|szCs|u|shd|vertAlign|lang)\b/);
+        const head = i < 0 ? base : base.slice(0, i);
+        return `${head}<w:vanish${v ? ' w:val="0"' : ''}/>${color ? `<w:color w:val="${color}"/>` : ''}${i < 0 ? '' : base.slice(i)}`;
+    };
+    let out = r(tag[0], props(visible[0]));
+    for (let i = 1; i < tag.length;) {
+        let j = i;
+        while (j < tag.length && visible[j] === visible[i])
+            j++;
+        out += r(tag.slice(i, j), props(visible[i], TAG_COLORS[role]));
+        i = j;
+    }
+    return out;
+}
+/** The Word file with every Gen tag's XML as Hidden text (body, headers, footers). */
+export function hideGenTags(docx) {
+    const entries = readZip(docx).map((e) => {
+        if (!/^word\/(document|header\d*|footer\d*)\.xml$/.test(e.path))
+            return e;
+        const xml = String(e.data).replace(/<w:r>(?:<w:rPr>((?:(?!<\/w:rPr>).)*)<\/w:rPr>)?<w:t xml:space="preserve">([^<]*?&lt;#[^<]*)<\/w:t><\/w:r>/g, (_m, rpr, t) => unesc(t).split(/(<#[^]*?#>)/).filter(Boolean).map((piece) => piece.startsWith('<#') && piece.endsWith('#>')
+            ? hiddenTagRuns(rpr ?? '', piece)
+            : `<w:r>${rpr ? `<w:rPr>${rpr}</w:rPr>` : ''}<w:t xml:space="preserve">${esc(piece)}</w:t></w:r>`).join(''));
+        return { path: e.path, data: xml };
+    });
+    return makeZip(entries, new Date('2026-11-06T00:00:00Z'));
+}
+const KEYS = new Set(['id', 'name', 'description', 'summary', 'sourceObject', 'fields', 'lists', 'partyName', 'button', 'tagStyle', 'documents']);
 const DOC_KEYS = new Set(['file', 'output', 'rule', 'header', 'footer', 'body']);
 const RULE_TYPES = new Set(['BOOLEAN', 'CURRENCY', 'DATE', 'DOUBLE', 'EMAIL', 'PERCENT', 'PHONE', 'PICKLIST', 'STRING', 'URL']);
 export function compileSfGenTemplate(spec, d = loadDescribe(), o = {}) {
@@ -560,6 +643,8 @@ export function compileSfGenTemplate(spec, d = loadDescribe(), o = {}) {
     const name = `${o.namePrefix ?? ''}${spec.name}`;
     if (name.length > 80)
         err(`name is ${name.length} characters; a template name is at most 80`);
+    if (spec.tagStyle !== undefined && !['plain', 'hidden'].includes(spec.tagStyle))
+        err('tagStyle: plain or hidden');
     for (const [p, f] of Object.entries(spec.fields ?? {})) {
         const r = (() => { try {
             return resolvePath(d, spec.sourceObject, p);
@@ -583,7 +668,7 @@ export function compileSfGenTemplate(spec, d = loadDescribe(), o = {}) {
             err(`documents[${doc.file}]: two documents with one file name`);
         if (!/\.docx$/.test(doc.file))
             err(`documents[${doc.file}]: file is a .docx name`);
-        if (!['Word', 'PDF'].includes(doc.output?.format))
+        if (doc.output?.format !== undefined && !['Word', 'PDF'].includes(doc.output.format))
             err(`documents[${doc.file}]: output.format Word or PDF`);
         if (!doc.output.name)
             err(`documents[${doc.file}]: output.name (Gen prints "null_…" without one)`);
@@ -612,12 +697,13 @@ export function compileSfGenTemplate(spec, d = loadDescribe(), o = {}) {
     if (json.length > 131072)
         err(`the mapping is ${json.length} characters; one ObjectMappings field holds 131072 (split it across ObjectMappings2–4 by hand)`);
     const documents = docs.map(({ doc, xml, header, footer }) => {
-        const docx = buildDocx([{ t: 'raw', xml }], new Date('2026-11-06T00:00:00Z'), { header, footer, align: 'center' });
+        const built = buildDocx([{ t: 'raw', xml }], new Date('2026-11-06T00:00:00Z'), { header, footer, align: 'center' });
+        const docx = spec.tagStyle === 'hidden' ? hideGenTags(built) : built;
         return {
             file: doc.file, docx, sha256: crypto.createHash('sha256').update(docx).digest('hex'),
             contentVersion: {
                 Title: doc.file.replace(/\.docx$/, ''), PathOnClient: doc.file,
-                dfsle__GeneratedFileName__c: doc.output.name, dfsle__GeneratedFileSuffix__c: doc.output.suffix ?? 'name', dfsle__GeneratedFileFormat__c: doc.output.format,
+                dfsle__GeneratedFileName__c: doc.output.name, dfsle__GeneratedFileSuffix__c: doc.output.suffix ?? 'name', dfsle__GeneratedFileFormat__c: doc.output.format ?? 'Word',
                 dfsle__Rule__c: doc.rule ? JSON.stringify(ruleJson(spec, doc, d)) : null,
             },
         };

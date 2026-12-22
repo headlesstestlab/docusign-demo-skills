@@ -1,0 +1,208 @@
+{
+  "$schema": "./schema.json",
+  "code": "uk-ie",
+  "market": "UK and Ireland",
+  "subRegion": "UK & Ireland",
+  "salesRegion": "EMEA",
+  "reviewStatus": "available, not yet reviewed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-14",
+  "countries": [
+    {
+      "id": "UK",
+      "name": "United Kingdom",
+      "locale": "en-GB",
+      "language": "English (UK)",
+      "aiLanguage": "EN",
+      "aiTier": "English",
+      "currency": "GBP",
+      "amount": "£1,234.56",
+      "dates": "DD/MM/YYYY",
+      "fieldDates": "dd/MM/yyyy",
+      "entities": [
+        "Ltd",
+        "plc",
+        "LLP"
+      ],
+      "dataCenter": "EU",
+      "law": "UK GDPR and the Data Protection Act 2018, Employment Rights Act 1996, Public Interest Disclosure Act 1998",
+      "regulators": "ICO; FCA and PRA (financial services)",
+      "words": {
+        "acknowledgment": "acknowledgement",
+        "acknowledgments": "acknowledgements",
+        "authorization": "authorisation",
+        "authorizations": "authorisations",
+        "authorize": "authorise",
+        "authorized": "authorised",
+        "authorizes": "authorises",
+        "authorizing": "authorising",
+        "capitalized": "capitalised",
+        "defense": "defence",
+        "favor": "favour",
+        "favorable": "favourable",
+        "favored": "favoured",
+        "generalize": "generalise",
+        "honor": "honour",
+        "labor": "labour",
+        "license": "licence",
+        "licenses": "licences",
+        "organization": "organisation",
+        "organizational": "organisational",
+        "organizations": "organisations",
+        "program": "programme",
+        "programs": "programmes",
+        "reorganization": "reorganisation",
+        "skeptic": "sceptic",
+        "unamortized": "unamortised",
+        "unauthorized": "unauthorised"
+      },
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "en_gb",
+        "signDateFormat": "d/M/yyyy",
+        "fieldCulture": "en-GB",
+        "fieldCurrency": "gbp",
+        "fieldPositive": "csym_1_comma_234_comma_567_period_89",
+        "fieldNegative": "minus_csym_1_comma_234_comma_567_period_89",
+        "fieldDatePattern": "dd/MM/yyyy"
+      }
+    },
+    {
+      "id": "IE",
+      "name": "Ireland",
+      "locale": "en-IE",
+      "language": "English (Ireland)",
+      "aiLanguage": "EN",
+      "aiTier": "English",
+      "currency": "EUR",
+      "amount": "€1,234.56",
+      "dates": "DD/MM/YYYY",
+      "fieldDates": "dd/MM/yyyy",
+      "entities": [
+        "Limited",
+        "DAC",
+        "plc"
+      ],
+      "dataCenter": "EU",
+      "law": "GDPR and the Data Protection Act 2018 (Ireland), Protected Disclosures Act 2014, DORA, NIS2",
+      "regulators": "Data Protection Commission; Central Bank of Ireland (financial services)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "signDateFormat": "d/M/yyyy",
+        "fieldCulture": "en-IE",
+        "fieldCurrency": "eur",
+        "fieldPositive": "csym_1_comma_234_comma_567_period_89",
+        "fieldNegative": "minus_csym_1_comma_234_comma_567_period_89",
+        "fieldDatePattern": "dd/MM/yyyy"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "UK eIDAS (UK) and EU eIDAS (Ireland): SES for most business agreements; AES or QES where the customer asks",
+    "eid": "UK: OneID and certified digital identity providers; Ireland: MyGovID",
+    "source": "Demo story variation framework (2026-12-14), market table"
+  },
+  "concepts": [
+    {
+      "us": "Delaware or other US legal entity",
+      "local": "UK: a Ltd registered in England and Wales. Ireland: a Limited company or a DAC",
+      "law": "Companies Act 2006 (UK); Companies Act 2014 (IE)",
+      "source": "EMEA financial services reviewer, UK departing-employee model",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "At-will employment, two weeks' notice",
+      "local": "A contractual notice period (three months for a senior role); no at-will wording anywhere",
+      "law": "Employment Rights Act 1996 s.86 (UK); Minimum Notice and Terms of Employment Act 1973 (IE)",
+      "source": "EMEA financial services reviewer, UK departing-employee model",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "DTSA whistleblower immunity notice",
+      "local": "A protected-disclosure carve-out in the confidentiality agreement",
+      "law": "Public Interest Disclosure Act 1998 (UK); Protected Disclosures Act 2014 (IE)",
+      "source": "EMEA financial services reviewer, UK departing-employee model",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Amounts in USD (commission, fees)",
+      "local": "GBP in the UK, EUR in Ireland; every dependent figure changes and the sums still add up",
+      "law": "None",
+      "source": "EMEA financial services reviewer, UK departing-employee model",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Form I-9",
+      "local": "A right-to-work check record, made before the first day",
+      "law": "Home Office employer guide to right to work checks; Immigration, Asylum and Nationality Act 2006 s.15 (UK)",
+      "source": "Locale pack draft: The notice of inspection (notes vault, 2026-12-14)",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Form W-4",
+      "local": "UK: the HMRC starter checklist, and the P45 at departure. Ireland: Revenue employment registration",
+      "law": "HMRC (UK); Revenue (IE)",
+      "source": "EMEA financial services reviewer, UK departing-employee model",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Background-check consent with a liability release",
+      "local": "A role-based screening notice, limited to what the law allows for the role",
+      "law": "UK GDPR (criminal-offence data) and the DBS check levels",
+      "source": "Locale pack draft: The file at the exit (notes vault, 2026-12-14)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Vendor contract says no personal data",
+      "local": "Processor terms (a data processing agreement) with the vendor",
+      "law": "UK GDPR Art. 28; GDPR Art. 28 (IE)",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "No incident-notification clause",
+      "local": "UK: report a personal-data breach to the ICO within 72 hours. Ireland: NIS2 24-hour early warning and 72-hour notice",
+      "law": "UK GDPR Art. 33 (UK); NIS2 Art. 23 (IE)",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "IT services vendor to a bank or insurer",
+      "local": "UK: outsourcing and third-party risk terms. Ireland: DORA ICT third-party terms and the register of information",
+      "law": "PRA SS2/21 and FCA SYSC 8 (UK); DORA Art. 28 and 30 (IE)",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "AAA arbitration seated in Chicago",
+      "local": "LCIA arbitration seated in London, English law (Dublin and Irish law for an Irish customer)",
+      "law": "LCIA Arbitration Rules",
+      "source": "Locale pack draft: The legal hold (notes vault, 2026-12-14)",
+      "confidence": "medium",
+      "verify": true
+    }
+  ],
+  "watchOuts": [
+    "UK rules aren't EU rules: no DORA or NIS2 for a UK customer.",
+    "UK English understates objections: \"quite interesting\" can mean no.",
+    "Keep the SEC sections out: use the UK whistleblowing rules for regulated firms, or leave the section out."
+  ],
+  "confirmed": [
+    {
+      "what": "en-GB ships as the first locale pack in Demo Hydrator, available, not yet reviewed",
+      "by": "the owner",
+      "on": "2026-12-19"
+    }
+  ]
+}

@@ -27,28 +27,31 @@ Product Matrix as of 2026-12-14. Advisory: nothing here stops the build.
 ### Agreement Manager
 
 - Agreements in Italian: fallback. AI-assisted Data Extractions (Standard): the AI doesn't read agreements in this language yet: use English agreements.
-- Fully translated into German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Portuguese (Brazil), Spanish (Mexico): fallback. AI-assisted Data Extractions (Standard): the screens are not localized yet: English screens with a localized talk track.
+- Agreements in Dutch, Swedish: fallback. Agreement Manager: the AI doesn't read agreements in this language yet: use English agreements. AI-assisted Data Extractions (Standard): the AI doesn't read agreements in this language yet: use English agreements.
+- Fully translated into German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Dutch, Swedish, Portuguese (Brazil), Spanish (Mexico), Japanese: fallback. AI-assisted Data Extractions (Standard): the screens are not localized yet: English screens with a localized talk track.
 
 ### Iris
 
-- Customer in United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Mexico, Australia: fallback. Custom Agents in Agent Studio: not live in the customer's country yet. Show the agent as it runs in North America. It answers in English, and the documents keep the local currency and formats.
+- Customer in United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Netherlands, Sweden, Mexico, Australia, Japan: fallback. Custom Agents in Agent Studio: not live in the customer's country yet. Show the agent as it runs in North America. It answers in English, and the documents keep the local currency and formats.
 - Customer in Brazil: fallback. Custom Agents in Agent Studio: only partly live in the customer's country.
 - Account data center CA, EU, AU, JP: skip. Custom Agents in Agent Studio: not live in your account's data center yet.
 
 ### Worksheets
 
-- Agreements in German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Portuguese (Brazil), Spanish (Mexico): fallback. Worksheets: the AI doesn't read agreements in this language yet: use English agreements.
-- Fully translated into German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Portuguese (Brazil), Spanish (Mexico): fallback. Worksheets: the screens are not localized yet: English screens with a localized talk track.
+- Agreements in German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Dutch, Swedish, Portuguese (Brazil), Spanish (Mexico), Japanese: fallback. Worksheets: the AI doesn't read agreements in this language yet: use English agreements.
+- Fully translated into German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Dutch, Swedish, Portuguese (Brazil), Spanish (Mexico), Japanese: fallback. Worksheets: the screens are not localized yet: English screens with a localized talk track.
 
 ### Agreement Desk
 
+- Customer in Japan: skip. AI-Assisted Review: not live in the customer's country yet.
 - Account data center JP: skip. AI-Assisted Review: not live in your account's data center yet.
-- Agreements in Italian: fallback. AI-Assisted Review: the AI doesn't read agreements in this language yet: use English agreements.
+- Agreements in Italian, Dutch, Swedish: fallback. AI-Assisted Review: the AI doesn't read agreements in this language yet: use English agreements.
 
 ### AI-Assisted Review
 
+- Customer in Japan: skip. AI-Assisted Review: not live in the customer's country yet.
 - Account data center JP: skip. AI-Assisted Review: not live in your account's data center yet.
-- Agreements in Italian: fallback. AI-Assisted Review: the AI doesn't read agreements in this language yet: use English agreements.
+- Agreements in Italian, Dutch, Swedish: fallback. AI-Assisted Review: the AI doesn't read agreements in this language yet: use English agreements.
 
 ### Workflow
 
@@ -60,18 +63,19 @@ Product Matrix as of 2026-12-14. Advisory: nothing here stops the build.
 
 ### CLM
 
+- Customer in Canada, Japan: skip. Agreement Manager for CLM: not available in the customer's country.
 - Account data center CA, JP: skip. Agreement Manager for CLM: not available in your account's data center.
-- Agreements in Italian: fallback. Agreement Manager for CLM: the AI doesn't read agreements in this language yet: use English agreements.
-- Fully translated into German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Portuguese (Brazil), Spanish (Mexico): fallback. Agreement Manager for CLM: the screens are not localized yet: English screens with a localized talk track.
+- Agreements in Italian, Dutch, Swedish: fallback. Agreement Manager for CLM: the AI doesn't read agreements in this language yet: use English agreements.
+- Fully translated into German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Dutch, Swedish, Portuguese (Brazil), Spanish (Mexico), Japanese: fallback. Agreement Manager for CLM: the screens are not localized yet: English screens with a localized talk track.
 - Account modules without CLM: skip: your account's plan has no CLM module
 
 ### Salesforce
 
-- go everywhere
+- Agreements in Dutch, Swedish: fallback. 3P Connectivity with Salesforce: the AI doesn't read agreements in this language yet: use English agreements.
 
 ### Workspaces
 
-- go everywhere
+- Agreements in Dutch, Swedish: fallback. Workspaces: the AI doesn't read agreements in this language yet: use English agreements.
 
 ### Web Forms
 
@@ -83,8 +87,8 @@ Product Matrix as of 2026-12-14. Advisory: nothing here stops the build.
 
 ### Notary
 
-- Customer in United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Australia: skip. Notary: not available in the customer's country.
+- Customer in United Kingdom, Ireland, Germany, Austria, Switzerland, France, Spain, Italy, Netherlands, Sweden, Canada, Australia, Japan: skip. Notary: not available in the customer's country.
 - Customer in Brazil, Mexico: skip. Notary: only available for customers in the US.
 - Account data center CA, EU, AU, JP: skip. Notary: not available in your account's data center.
-- Fully translated into German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Portuguese (Brazil), Spanish (Mexico): fallback. Notary: the screens are not localized yet: English screens with a localized talk track.
+- Fully translated into German, German (Austria), German (Switzerland), French, Spanish (Spain), Italian, Dutch, Swedish, Portuguese (Brazil), Spanish (Mexico), Japanese: fallback. Notary: the screens are not localized yet: English screens with a localized talk track.
 - Account modules without Notary: skip: your account's plan has no Notary module

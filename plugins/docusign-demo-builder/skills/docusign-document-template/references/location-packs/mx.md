@@ -11,9 +11,20 @@ Confirmed on 2026-12-14: Customers here are demoed from NA demo accounts (data c
 
 | Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Mexico | es-MX | Spanish (Mexico) | MXN | $1,234.56 MXN | DD/MM/YYYY | dd/MM/yyyy | S.A. de C.V., S. de R.L. de C.V. | NA | Código de Comercio (electronic signature), NOM-151-SCFI-2016 (conservation), LFPDPPP, Ley Federal del Trabajo | SAT; the federal data protection authority; CNBV and Banxico (financial services) |
+| Mexico | es-MX | Spanish (Mexico) | MXN | MX$1,234.56 | DD/MM/YYYY | dd/MM/yyyy | S.A. de C.V., S. de R.L. de C.V. | NA | Código de Comercio (electronic signature), NOM-151-SCFI-2016 (conservation), LFPDPPP, Ley Federal del Trabajo | SAT; the federal data protection authority; CNBV and Banxico (financial services) |
 
 Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
+
+## Docusign settings
+
+Docusign stored these values in a lab test on 2026-12-21. "not tested" means nobody has tried a value.
+
+| Country | User language | Date Signed format | Upload job language | Number field locale | Number field currency | Positive format | Negative format | Date field pattern |
+|---|---|---|---|---|---|---|---|---|
+| Mexico | es_mx | d/M/yyyy | not tested | es-MX | mxn | csym_1_comma_234_comma_567_period_89 | minus_csym_1_comma_234_comma_567_period_89 | dd/MM/yyyy |
+
+- Set both formats on an eSignature number field. Docusign refuses a positive format without its negative format.
+- Write a number field's value in the field's own format. A German field reads `186500.00` as 18.650.000,00: send `186500,00`.
 
 ## Signature and identity
 

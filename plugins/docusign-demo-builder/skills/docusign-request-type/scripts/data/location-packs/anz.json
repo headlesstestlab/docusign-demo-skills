@@ -1,0 +1,128 @@
+{
+  "$schema": "./schema.json",
+  "code": "anz",
+  "market": "Australia",
+  "subRegion": "ANZ",
+  "salesRegion": "APJ",
+  "reviewStatus": "available, not yet reviewed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-20",
+  "countries": [
+    {
+      "id": "AU",
+      "name": "Australia",
+      "locale": "en-AU",
+      "language": "English (Australia)",
+      "aiLanguage": "EN",
+      "aiTier": "English",
+      "currency": "AUD",
+      "amount": "A$1,234.56",
+      "dates": "DD/MM/YYYY",
+      "fieldDates": "dd/MM/yyyy",
+      "entities": [
+        "Pty Ltd",
+        "Ltd"
+      ],
+      "dataCenter": "AU",
+      "law": "Privacy Act 1988 and the Australian Privacy Principles, Corporations Act 2001, Electronic Transactions Act 1999",
+      "regulators": "OAIC; ASIC and APRA (financial services)",
+      "words": {
+        "acknowledgment": "acknowledgement",
+        "acknowledgments": "acknowledgements",
+        "authorization": "authorisation",
+        "authorizations": "authorisations",
+        "authorize": "authorise",
+        "authorized": "authorised",
+        "authorizes": "authorises",
+        "authorizing": "authorising",
+        "capitalized": "capitalised",
+        "defense": "defence",
+        "favor": "favour",
+        "favorable": "favourable",
+        "favored": "favoured",
+        "generalize": "generalise",
+        "honor": "honour",
+        "labor": "labour",
+        "license": "licence",
+        "licenses": "licences",
+        "organization": "organisation",
+        "organizational": "organisational",
+        "organizations": "organisations",
+        "reorganization": "reorganisation",
+        "skeptic": "sceptic",
+        "unamortized": "unamortised",
+        "unauthorized": "unauthorised"
+      },
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "en_au",
+        "signDateFormat": "d/M/yyyy",
+        "fieldCulture": "en-AU",
+        "fieldCurrency": "aud",
+        "fieldPositive": "csym_1_comma_234_comma_567_period_89",
+        "fieldNegative": "minus_csym_1_comma_234_comma_567_period_89",
+        "fieldDatePattern": "dd/MM/yyyy"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "SES for most business agreements (Electronic Transactions Act 1999); a company signs under Corporations Act s127",
+    "eid": "AU and NZ identity checks with the Document Verification Service (DVS)",
+    "source": "Demo story variation framework (2026-12-14), market table"
+  },
+  "concepts": [
+    {
+      "us": "Delaware or other US legal entity",
+      "local": "A Pty Ltd registered in Australia, with its ACN",
+      "law": "Corporations Act 2001",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Signature by an authorized officer",
+      "local": "Execution by two directors, or a director and the company secretary",
+      "law": "Corporations Act 2001 s127",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Personal data sent offshore with no condition",
+      "local": "Reasonable steps that the overseas recipient keeps to the Australian Privacy Principles",
+      "law": "Privacy Act 1988, APP 8",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Fiscal year ends 31 December",
+      "local": "The financial year ends 30 June",
+      "law": "None",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Amounts in USD",
+      "local": "Amounts in AUD; every dependent figure changes and the sums still add up",
+      "law": "None",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "high",
+      "verify": true
+    }
+  ],
+  "watchOuts": [
+    "Buyers are blunt and informal: get to the point.",
+    "Expect questions about where the data is hosted: the AU data center.",
+    "New Zealand is a separate country: NZD and its own Privacy Act 2020."
+  ],
+  "confirmed": [
+    {
+      "what": "en-AU ships as a locale pack in Demo Hydrator, available, not yet reviewed",
+      "by": "the owner",
+      "on": "2026-12-19"
+    }
+  ]
+}

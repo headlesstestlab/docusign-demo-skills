@@ -236,6 +236,11 @@ and [`residency-affidavit`](../assets/esign-templates/specs/residency-affidavit.
   "Customer Success Manager, UK & Europe". `ai-acceptable-use-acknowledgment` has it.
 - **`lockedFields`**: field keys whose tabs are locked; the sender or a workflow fills them, no signer can change
   them (the draft gate prefilled a locked tab).
+- **`lockedText`**: body text printed as a locked, prefilled tab: `{ "text", "label", "value"? }`. Every occurrence of
+  `text` becomes a tab holding `value` (default: the text). **A PDF is the same for every demo company**; the Agreements
+  app fills only the template's JSON. So the print holds no currency code, no decimal before a percent sign and no
+  numeric date: put such a value in `lockedText` ("USD 25.00" with value "$25.00", "99.9%") or reword without it. The
+  payment page prints the item and the amount tab, no currency code. `test/esign-template-print-neutral.test.ts` holds it.
 - **Two witnesses for one signer** (`witnesses: { "Witness": "Affiant", "Witness 2": "Affiant" }`) store and
   upload as written.
 

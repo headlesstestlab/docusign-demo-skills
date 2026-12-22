@@ -15,6 +15,9 @@
  * The run record: `run.json` beside the manifest (SKILL.md, Run record) goes into the bundle, finished with the skill's
  * and plugin's versions, what was built and the warnings. None, or not JSON: a WARNING, never a refusal.
  *
+ * The tailoring: `tailoring.json` beside the manifest (Demo Hydrator's story files; `node scripts/tailoring.mjs` reads it)
+ * is the location pack the manifest's `tailoring` and `region` are checked against. Without it: the skill's own pack.
+ *
  * Exit 0: written (WARNING lines are for the user). Exit 1: refused, every problem printed; nothing written.
  * Plain Node 18+, no dependencies: scripts/lib/ is generated from the gallery repo's measured compilers.
  */
@@ -60,6 +63,11 @@ run.skillVersion = front.match(/^metadata:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*
 const pluginFile = path.join(SKILL, '..', '..', '.claude-plugin', 'plugin.json');
 if (fs.existsSync(pluginFile)) { try { const p = JSON.parse(fs.readFileSync(pluginFile, 'utf8')); run.plugin = { name: p.name, version: p.version }; } catch { /* not a plugin's */ } }
 
+// Demo Hydrator's tailoring.json, copied beside the manifest: the check holds the manifest's tailoring and region to it.
+const tailoringPath = path.join(project, 'tailoring.json');
+let tailoringFile;
+if (fs.existsSync(tailoringPath)) { try { tailoringFile = JSON.parse(fs.readFileSync(tailoringPath, 'utf8')); } catch { tailoringFile = null; } }
+
 // The project's own eSignature templates: print each missing PDF before the compile reads it.
 let printing;
 try { printing = printEsignPdfs(project, noPrint ? { browser: null } : {}); } catch (e) { fail([e.message]); }
@@ -76,6 +84,7 @@ const r = checkSolution(manifest, {
   run,
   // The customer from the tailoring answers: Demo Hydrator's name check reads solution.json `customer` (docs: references/solution-spec.md).
   requireCustomer: true,
+  ...(tailoringFile !== undefined ? { tailoringFile } : {}),
   builtBy: 'the docusign-solution skill (`node scripts/compile.mjs`)',
 });
 if (r.errors.length) fail(r.errors);

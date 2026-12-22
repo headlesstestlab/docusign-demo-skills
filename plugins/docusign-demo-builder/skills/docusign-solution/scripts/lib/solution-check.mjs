@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SPEC_DIRS, capabilitiesUsedBy } from './capabilities.mjs';
 import { languageErrors } from './languages.mjs';
+import { tailoringErrors, tailoringFileWarnings } from './solution-tailoring.mjs';
 import { finishRunRecord, runRecordProblems, withRunRecord } from './run-record.mjs';
 export const NO_RUN_RECORD = 'no run.json in the project: write it as SKILL.md says (Run record: the prompt, your questions and the answers, your assumptions), then compile again; the bundle has no run record';
 /**
@@ -113,6 +114,14 @@ export function checkSolution(s, o) {
     }
     for (const e of regionErrors(s.region, r.bundle.specs))
         r.errors.push(e);
+    // The region comes from the location pack of tailoring.country (localization plan, phase 1): refuse one that disagrees.
+    // `tailoringFile`: the tailoring.json beside the manifest, when the story files had one.
+    if (s.tailoring)
+        for (const e of tailoringErrors(s.tailoring, s.region, { file: o.tailoringFile, offered: CURRENCY_CODES }))
+            r.errors.push(e);
+    if (o.tailoringFile !== undefined)
+        for (const w of tailoringFileWarnings(s.tailoring, o.tailoringFile))
+            r.warnings.push(w);
     if (s.language) {
         const project = o.roots?.[0];
         const own = (dir, id) => !!project && fs.existsSync(path.join(project, dir, 'specs', `${id}.json`));

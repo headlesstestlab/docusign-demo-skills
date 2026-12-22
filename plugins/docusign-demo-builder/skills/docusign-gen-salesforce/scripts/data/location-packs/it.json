@@ -1,0 +1,108 @@
+{
+  "$schema": "./schema.json",
+  "code": "it",
+  "market": "Italy",
+  "subRegion": "Italy",
+  "salesRegion": "EMEA",
+  "reviewStatus": "available, not yet reviewed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-14",
+  "countries": [
+    {
+      "id": "IT",
+      "name": "Italy",
+      "locale": "it-IT",
+      "language": "Italian",
+      "aiLanguage": "IT",
+      "aiTier": "Tier 2",
+      "currency": "EUR",
+      "amount": "1.234,56 €",
+      "dates": "DD/MM/YYYY",
+      "fieldDates": "dd/MM/yyyy",
+      "entities": [
+        "S.r.l.",
+        "S.p.A."
+      ],
+      "dataCenter": "EU",
+      "law": "GDPR and the Codice Privacy, Nomina a Responsabile del Trattamento, Amministratore di Sistema, DORA, NIS2",
+      "regulators": "Garante Privacy; Banca d’Italia, IVASS and CONSOB (financial services)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "it",
+        "signDateFormat": "d/M/yyyy",
+        "fieldCulture": "it-IT",
+        "fieldCurrency": "eur",
+        "fieldPositive": "leading_1_period_234_period_567_comma_89_space_csym",
+        "fieldNegative": "minus_1_period_234_period_567_comma_89_space_csym",
+        "fieldDatePattern": "dd/MM/yyyy"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "QES culture (firma digitale); CAdES (.p7m) signatures need a partner TSP",
+    "eid": "SPID and CIE",
+    "source": "Demo story variation framework (2026-12-14), market table"
+  },
+  "concepts": [
+    {
+      "us": "Background-check requirement",
+      "local": "An Autorizzazione al trattamento for each person, or a Nomina ad Amministratore di Sistema for system access",
+      "law": "GDPR Art. 29; Garante provision on system administrators",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Vendor contract says no personal data",
+      "local": "A Nomina a Responsabile del Trattamento (DPA) with the vendor",
+      "law": "GDPR Art. 28",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "No incident-notification clause",
+      "local": "24-hour early warning and 72-hour notice",
+      "law": "NIS2 Art. 23",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "IT services vendor to a bank or insurer",
+      "local": "ICT third-party contract terms and the register of information",
+      "law": "DORA Art. 28 and 30; Banca d’Italia",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Wet-ink signature",
+      "local": "A firma digitale (QES)",
+      "law": "eIDAS; Codice dell’amministrazione digitale",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Illinois or Delaware companies, USD",
+      "local": "S.r.l. or S.p.A., and EUR",
+      "law": "None",
+      "source": "EMEA financial services reviewer, localisation example (support contractors)",
+      "confidence": "high",
+      "verify": true
+    }
+  ],
+  "watchOuts": [
+    "Iris doesn't read Italian agreements yet: AI stories use English agreements.",
+    "Six people with system keys and nothing on file is a textbook Garante audit finding."
+  ],
+  "confirmed": [
+    {
+      "what": "The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian",
+      "by": "the owner",
+      "on": "2026-12-14"
+    }
+  ]
+}

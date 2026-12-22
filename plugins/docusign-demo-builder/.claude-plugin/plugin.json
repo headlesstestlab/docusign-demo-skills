@@ -1,7 +1,7 @@
 {
   "name": "docusign-demo-builder",
   "displayName": "Docusign Demo Builder",
-  "version": "2026.1220.340",
+  "version": "2026.1222.146",
   "description": "Build Docusign demo assets with Claude: AI agents, workflows, templates, web forms, CLM and Gen for Salesforce. Made by the SC team; not an official Docusign product.",
   "author": {
     "name": "Steven Cooke"

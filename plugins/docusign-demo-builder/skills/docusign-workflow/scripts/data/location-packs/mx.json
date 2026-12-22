@@ -1,0 +1,121 @@
+{
+  "$schema": "./schema.json",
+  "code": "mx",
+  "market": "Mexico",
+  "subRegion": "Mexico",
+  "salesRegion": "LATAM",
+  "reviewStatus": "seed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-14",
+  "countries": [
+    {
+      "id": "MX",
+      "name": "Mexico",
+      "locale": "es-MX",
+      "language": "Spanish (Mexico)",
+      "aiLanguage": "ES",
+      "aiTier": "Tier 1",
+      "currency": "MXN",
+      "amount": "MX$1,234.56",
+      "dates": "DD/MM/YYYY",
+      "fieldDates": "dd/MM/yyyy",
+      "entities": [
+        "S.A. de C.V.",
+        "S. de R.L. de C.V."
+      ],
+      "dataCenter": "NA",
+      "law": "Código de Comercio (electronic signature), NOM-151-SCFI-2016 (conservation), LFPDPPP, Ley Federal del Trabajo",
+      "regulators": "SAT; the federal data protection authority; CNBV and Banxico (financial services)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "userCulture": "es_mx",
+        "signDateFormat": "d/M/yyyy",
+        "fieldCulture": "es-MX",
+        "fieldCurrency": "mxn",
+        "fieldPositive": "csym_1_comma_234_comma_567_period_89",
+        "fieldNegative": "minus_csym_1_comma_234_comma_567_period_89",
+        "fieldDatePattern": "dd/MM/yyyy"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "Simple electronic signature with NOM-151 conservation; advanced signature with e.firma (FIEL)",
+    "eid": "e.firma (FIEL), issued by SAT",
+    "source": "Demo story variation framework (2026-12-14), market table"
+  },
+  "concepts": [
+    {
+      "us": "Delaware or other US legal entity, USD",
+      "local": "An S.A. de C.V. or S. de R.L. de C.V., and MXN",
+      "law": "None",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Electronic signature with an audit trail",
+      "local": "e.firma (FIEL) for advanced signatures, and NOM-151 conservation for the record",
+      "law": "Código de Comercio; NOM-151-SCFI-2016",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "Notarized document",
+      "local": "Acts that need fe pública stay with a notario público",
+      "law": "Ley del Notariado (state laws)",
+      "source": "Demo story variation framework (2026-12-14), market table",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Form W-9 and US invoices",
+      "local": "The supplier’s RFC and CFDI electronic invoices",
+      "law": "SAT",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Privacy notice",
+      "local": "An aviso de privacidad",
+      "law": "LFPDPPP",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Staffing agency",
+      "local": "A provider of specialised services registered in REPSE; general outsourcing is not allowed",
+      "law": "Ley Federal del Trabajo (2021 outsourcing reform)",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "At-will employment, two weeks' notice",
+      "local": "No at-will employment: dismissal needs a legal cause, or severance (indemnización)",
+      "law": "Ley Federal del Trabajo",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    }
+  ],
+  "watchOuts": [
+    "Avoid European Spanish.",
+    "Don’t say \"LATAM\" to customers."
+  ],
+  "confirmed": [
+    {
+      "what": "The AI language tier: Tier 1 is French, German, Spanish, Portuguese and Japanese; Tier 2 is Italian",
+      "by": "the owner",
+      "on": "2026-12-14"
+    },
+    {
+      "what": "Customers here are demoed from NA demo accounts (data center NA)",
+      "by": "the owner",
+      "on": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "./schema.json",
+  "code": "ca",
+  "market": "Canada",
+  "subRegion": "Canada",
+  "salesRegion": "NA",
+  "reviewStatus": "seed",
+  "regionalOwner": "",
+  "lastReviewed": null,
+  "seededOn": "2026-12-21",
+  "countries": [
+    {
+      "id": "CA",
+      "name": "Canada",
+      "locale": "en-CA",
+      "language": "English (Canada)",
+      "aiLanguage": "EN",
+      "aiTier": "English",
+      "currency": "CAD",
+      "amount": "C$1,234.56",
+      "dates": "YYYY-MM-DD",
+      "fieldDates": "yyyy/MM/dd",
+      "entities": [
+        "Inc.",
+        "Ltd.",
+        "Corp."
+      ],
+      "dataCenter": "CA",
+      "law": "PIPEDA, Quebec's Law 25, provincial employment standards acts (Ontario: Employment Standards Act, 2000), Quebec's Charter of the French Language",
+      "regulators": "Office of the Privacy Commissioner of Canada (OPC); OSFI (financial services)",
+      "docusign": {
+        "verifiedOn": "2026-12-21",
+        "signDateFormat": "yyyy-MM-dd",
+        "fieldCulture": "en-CA",
+        "fieldCurrency": "cad",
+        "fieldPositive": "csym_1_comma_234_comma_567_period_89",
+        "fieldNegative": "minus_csym_1_comma_234_comma_567_period_89",
+        "fieldDatePattern": "yyyy-MM-dd"
+      }
+    }
+  ],
+  "signature": {
+    "tier": "PIPEDA Part 2 and the provincial electronic commerce acts: an electronic signature is valid for most business agreements",
+    "eid": "Provincial digital identity (for example the BC Services Card); Interac verification service",
+    "source": "Seed written 2026-12-21 from general knowledge; no regional owner has checked it"
+  },
+  "concepts": [
+    {
+      "us": "Illinois or Delaware companies, USD",
+      "local": "A federal or provincial corporation (Inc., Ltd., Corp.), and CAD",
+      "law": "Canada Business Corporations Act",
+      "source": "inferred",
+      "confidence": "high",
+      "verify": true
+    },
+    {
+      "us": "At-will employment, two weeks' notice",
+      "local": "Statutory notice by length of service, plus reasonable notice at common law",
+      "law": "Provincial employment standards acts; common law",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Form I-9",
+      "local": "A Social Insurance Number (SIN) record. A SIN that starts with 9 needs a valid work permit",
+      "law": "Employment Insurance Act; Immigration and Refugee Protection Act",
+      "source": "inferred",
+      "confidence": "medium",
+      "verify": true
+    },
+    {
+      "us": "Social Security number",
+      "local": "Social Insurance Number (SIN)",
+      "law": "Employment Insurance Act",
+      "source": "inferred",
+      "confidence": "high",
+      "verify": true
+    }
+  ],
+  "watchOuts": [
+    "Quebec: a standard-form contract must be offered in French first.",
+    "Data residency: the customer may ask for the Canada data center.",
+    "Write C$ beside US documents: a plain $ reads as US dollars."
+  ]
+}

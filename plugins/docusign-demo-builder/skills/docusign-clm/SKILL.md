@@ -2,7 +2,7 @@
 name: docusign-clm
 description: Builds Docusign CLM (Contract Lifecycle Management, formerly SpringCM) assets as files - Advanced Workflows as the designer's Import JSON (approvals, decisions, external review, signature, doc generation, child workflows, XPath on Params, attribute updates, folder moves), Doc Gen forms with their Word template, and classic eForms as HTML with attributes, show-if rules and the workflow each submit starts. Use it for anything that runs inside CLM - a CLM workflow, CLM intake or eForm, Doc Launcher or doc-gen form, a contract request, filing or metadata update in CLM - even if they only describe the process. Not for Workflow Builder (IAM) or Agreement Desk - use docusign-solution, docusign-workflow or docusign-request-type.
 metadata:
-  version: "v2026.12.19"
+  version: "v2026.12.21"
 ---
 
 # Docusign CLM builder
@@ -32,19 +32,21 @@ Then stop and wait for the answer. Do not ask other questions in the same messag
 
 ## Tailor it (before you build)
 
-Do this before you plan or write a file. Questions and countries: `references/tailoring.md`.
+Do this before you plan or write a file. Details: `references/tailoring.md`.
 
-1. **Answers in the prompt.** Confirm a "Tailoring (from Demo Hydrator):" block in one line and go on:
+1. **Story files with `tailoring.json`.** Run `node scripts/tailoring.mjs <their folder>`. Use what it prints:
+   ask no customer or country question, guess no format.
+2. **Answers in the prompt.** Confirm a "Tailoring (from Demo Hydrator):" block in one line and go on:
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
-2. **Else ask.** Ask the rest in one numbered message, each with its default.
+3. **Else ask.** Ask the rest in one numbered message, each with its default.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
-3. **Warnings.** Say each warning that applies.
-4. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
-5. **Concept check: stop and wait.** Outside the United States, start from the concept map in
-   `references/location-packs/<pack>.md`. Add "Check these legal references before you show them to a customer."
+4. **Warnings.** Say each warning that applies.
+5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
+6. **Concept check: stop and wait.** Outside the United States, start from the concept map in
+   `references/location-packs/<pack>.md`. Add the legal warning.
    Then stop. Build nothing until the user approves or edits the rows.
-6. **Blockers.** A concept with no local equivalent, or a story "not for" that country, is a blocker. Explain it, then offer its "instead" story in references/stories.md, else the closest line there.
-7. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
+7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
+8. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
 
 ## Workflow
 

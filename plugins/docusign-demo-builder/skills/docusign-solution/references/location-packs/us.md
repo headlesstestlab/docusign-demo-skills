@@ -12,6 +12,17 @@ Sub-region: United States. Status: Seed: written from the variation framework an
 
 Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
 
+## Docusign settings
+
+Docusign stored these values in a lab test on 2026-12-21. "not tested" means nobody has tried a value.
+
+| Country | User language | Date Signed format | Upload job language | Number field locale | Number field currency | Positive format | Negative format | Date field pattern |
+|---|---|---|---|---|---|---|---|---|
+| United States | en_us | M/d/yyyy | en-US | en-US | usd | csym_1_comma_234_comma_567_period_89 | opar_csym_1_comma_234_comma_567_period_89_cpar | MM/dd/yyyy |
+
+- Set both formats on an eSignature number field. Docusign refuses a positive format without its negative format.
+- Write a number field's value in the field's own format. A German field reads `186500.00` as 18.650.000,00: send `186500,00`.
+
 ## Signature and identity
 
 - Signature tier: SES (ESIGN Act, UETA); IAL2 identity proofing and KBA for regulated flows.
