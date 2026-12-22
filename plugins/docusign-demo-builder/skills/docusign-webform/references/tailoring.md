@@ -90,8 +90,9 @@ Do not ask the customer or the country question again. Do not guess a format: us
 
 Document text
 - Amounts: £1,234.56 (symbol £ before the number, numbers 1,234.56, currency GBP)
-- Dates in sentences: write them out in full, in this order: 7 March 2026. Never a numeric date in a sentence.
+- Dates in sentences: write them out in full, in this order: 7 March 2026. Never write a numeric date as text in a sentence.
 - Dates in tables and lists of values: DD/MM/YYYY
+- A date field (a document template's date field, a Docusign date tab) prints numeric, as dd/MM/yyyy. It may stand in a sentence: the written-out rule is for dates that you write as text.
 - Legal forms, the usual one first: Ltd, plc, LLP
 - Law: UK GDPR and the Data Protection Act 2018, Employment Rights Act 1996, Public Interest Disclosure Act 1998
 - Regulators: ICO; FCA and PRA (financial services)
@@ -154,7 +155,7 @@ manifest keys with `tailoring.source` `skill`.
 
 ## Countries
 
-| Country | Pack | Entities | Currency | Amount | Dates in text | Date fields and web forms | Documents translated to | Iris reads it | Customers’ data center |
+| Country | Pack | Entities | Currency | Amount | Numeric dates in documents | Date fields and web forms | Documents translated to | Iris reads it | Customers’ data center |
 |---|---|---|---|---|---|---|---|---|---|
 | United Kingdom | `uk-ie` | Ltd, plc, LLP | GBP | £1,234.56 | DD/MM/YYYY | dd/MM/yyyy | English (UK) | yes | EU |
 | Ireland | `uk-ie` | Limited, DAC, plc | EUR | €1,234.56 | DD/MM/YYYY | dd/MM/yyyy | English (Ireland) | yes | EU |
@@ -193,10 +194,12 @@ and watch-outs. Read only the pack of the user's country. The packs and their st
 Write the currency, dates and numbers into the files as each skill's references say (docusign-solution: the manifest's `region`).
 Dates take three forms. A sentence in a document writes the date out in full, in the country's order. The United
 Kingdom writes "7 March 2026". The United States writes "March 7, 2026". A German document writes "7. März 2026". Never
-write a numeric date in a sentence: Docusign's AI reads 07/03/2026 as 3 July. A table or a list of values in a document uses "Dates in text"
+write a numeric date in a sentence: Docusign's AI reads 07/03/2026 as 3 July. A table or a list of values in a document uses "Numeric dates in documents"
 (14.12.2026 in Germany). Docusign date fields and web-form dates
 use "Date fields and web forms" (the manifest's `region.dateFormat`). Docusign has no dd.MM.yyyy format: a German date
 field is dd/MM/yyyy.
+The written-out rule is for a date that you write as text. A date field prints numeric only: a document template's date
+field, or a Docusign date tab. Such a field may stand in a sentence ("effective as of 07/03/2026").
 Use the amount style everywhere a number shows: documents, web forms and screens.
 
 ## Warnings
@@ -217,7 +220,9 @@ and regulators. Make one table, with these columns:
 |---|---|---|---|
 | The concept as the story has it | What the country uses | The act, article or authority | high, medium, low |
 
-The concept check covers the customer's own paper: the documents, forms and messages that the customer writes. It does
+The concept check covers the customer's own paper: the documents, forms and messages that the customer writes. Stop
+for it only when the bundle writes such paper with law or entity terms. A bundle with none has no concept check: say so
+in the summary and go on. This holds with and without `tailoring.json`. The concept check does
 not cover a counterparty's paper. Paper from a US vendor keeps its US law, its US entities and its US terms, also when
 the customer is in another country. Change only the customer's name and details in it.
 

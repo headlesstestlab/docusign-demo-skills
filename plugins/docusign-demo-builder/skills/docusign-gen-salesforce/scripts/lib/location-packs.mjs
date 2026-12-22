@@ -83,9 +83,9 @@ Sub-region: ${p.subRegion}. Status: ${STATUS[p.reviewStatus]} Regional owner: ${
 ${p.confirmed?.length ? `\n${p.confirmed.map((c) => `Confirmed on ${c.on}: ${c.what}.`).join('\n')}\n` : ''}
 ## Countries
 
-${table(['Country', 'Locale', 'Documents translated to', 'Currency', 'Amount', 'Dates in text', 'Date fields and web forms', 'Entities', 'Customers\u2019 data center', 'Law', 'Regulators'], p.countries.map((c) => [c.name, c.locale, c.language, c.currency, c.amount, c.dates, c.fieldDates, c.entities.join(', '), c.dataCenter, c.law, c.regulators]))}
+${table(['Country', 'Locale', 'Documents translated to', 'Currency', 'Amount', 'Numeric dates in documents', 'Date fields and web forms', 'Entities', 'Customers\u2019 data center', 'Law', 'Regulators'], p.countries.map((c) => [c.name, c.locale, c.language, c.currency, c.amount, c.dates, c.fieldDates, c.entities.join(', '), c.dataCenter, c.law, c.regulators]))}
 
-A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Numeric dates in documents" is for tables
 and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ${docusignSection(p)}## Signature and identity

@@ -357,7 +357,9 @@ Both bulk lists are proven (`esign-template.setting.powerforms-bulk`, `doc-templ
   - a date in a sentence of a document: written out in full, in the country's order, in every language (United Kingdom
     "7 March 2026", United States "March 7, 2026", Germany "7. März 2026"). The numeric pattern (DD/MM/YYYY) is for
     tables and fields only: Docusign's AI reads a numeric day-first date month-first. `node scripts/tailoring.mjs` prints
-    both forms for the country;
+    both forms for the country. The written-out rule is for a date you write as text. A date FIELD (a document
+    template's `date` field, a Docusign date tab) prints numeric only, in the country's field order (`dateFormat`), and
+    may stand in a sentence ("effective as of {{effective}}");
   - every date field: request type and web form `"dateFormat": "dd_MM_yyyy"` (or `yyyy_MM_dd`); document template
     `"dateFormat": "dd/MM/yyyy"`. Docusign has no dd.MM.yyyy: a German date is dd/MM/yyyy;
   - numbers, where the region writes 1.234,56: web-form and request-type numbers `"numberFormat": "commaSeparatedNumber"`,

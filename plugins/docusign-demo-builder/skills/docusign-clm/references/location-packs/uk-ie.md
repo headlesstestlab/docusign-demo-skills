@@ -8,12 +8,12 @@ Confirmed on 2026-12-19: en-GB ships as the first locale pack in Demo Hydrator, 
 
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+| Country | Locale | Documents translated to | Currency | Amount | Numeric dates in documents | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
 |---|---|---|---|---|---|---|---|---|---|---|
 | United Kingdom | en-GB | English (UK) | GBP | £1,234.56 | DD/MM/YYYY | dd/MM/yyyy | Ltd, plc, LLP | EU | UK GDPR and the Data Protection Act 2018, Employment Rights Act 1996, Public Interest Disclosure Act 1998 | ICO; FCA and PRA (financial services) |
 | Ireland | en-IE | English (Ireland) | EUR | €1,234.56 | DD/MM/YYYY | dd/MM/yyyy | Limited, DAC, plc | EU | GDPR and the Data Protection Act 2018 (Ireland), Protected Disclosures Act 2014, DORA, NIS2 | Data Protection Commission; Central Bank of Ireland (financial services) |
 
-A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Numeric dates in documents" is for tables
 and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings

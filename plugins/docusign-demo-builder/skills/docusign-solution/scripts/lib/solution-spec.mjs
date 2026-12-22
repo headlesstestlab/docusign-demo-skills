@@ -37,6 +37,7 @@ import { SPEC_DIRS, capabilitiesUsedBy } from './capabilities.mjs';
 import { findLanguage, languageProblems, LANGUAGES } from './languages.mjs';
 import { customerProblems } from './customer.mjs';
 import { tailoringProblems } from './solution-tailoring.mjs';
+import { PACKS } from './location-packs.mjs';
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 /** Every request type of the library (the skill ships them all in scripts/assets/ for this). */
 export function libraryRequestTypes() {
@@ -97,7 +98,6 @@ const REGION_LIMITS = [
     '- **Web-form controls follow each person\'s Docusign language,** not the form: Select, Submit, Add another party and the date hint are in the language of whoever fills in the form.',
     '- **Agent Studio** is documented for North America with English-language agreements only. An agent with German instructions read German agreements and answered in German in our tests (2026-11-30), but that is outside what Docusign documents: say so to a customer outside North America.',
     '- **Docusign\'s own screens** (Created dates, timelines, lists, the time zone, amounts on a request) follow the signed-in person\'s profile, not the browser: set **My Preferences ▸ Regional Settings** (language, date and time format, time zone, currency format) on the demo user before the demo (newer profiles: Manage Profile ▸ Language & Region; [Docusign help: Preferences and Settings](https://support.docusign.com/s/document-item?language=en_US&bundleId=jux1643235969954&topicId=kde1578456454912.html)).',
-    '- **Dates** are written with slashes (dd/MM/yyyy): Docusign\'s forms and templates offer no dd.MM.yyyy format.',
     '- **Date Signed** prints in the sending account\'s format, whatever the signer\'s language (12/10/2026 on a US account, 2026-12-10 language proof): an admin sets it in eSignature Settings ▸ Signing Settings ▸ Document Formatting before a demo outside the US. Docusign\'s emails and signing page follow each recipient\'s language.',
 ];
 /**
@@ -109,6 +109,19 @@ export const PAPERS_SAY = [
     'Demo Hydrator\'s Load what Claude made checks each one: the company\'s names, the money and the dates.',
     'The load does not file them. File each paper yourself where the demo needs it.',
 ];
+/**
+ * The README's line on slashes, only for a country whose own numeric date is not written with slashes (Germany's
+ * DD.MM.YYYY, the Netherlands' DD-MM-YYYY, Sweden's YYYY-MM-DD): the United Kingdom writes DD/MM/YYYY anyway.
+ * A country no location pack has gets the line.
+ */
+export function slashDatesLine(s) {
+    if (!s.region)
+        return [];
+    const country = PACKS.flatMap((p) => p.countries).find((c) => c.id === s.tailoring?.country || c.name.toLowerCase() === s.region.country.trim().toLowerCase());
+    if (country && country.dates.includes('/'))
+        return [];
+    return [`- **Dates in fields** are written with slashes (${s.region.dateFormat})${country ? `, not as ${country.dates}` : ''}: Docusign's forms and templates offer no other format.`];
+}
 /** A region whose fields differ from the US defaults: its README says what Docusign keeps as it is. */
 export const nonUsRegion = (r) => !!r && (r.currency !== 'USD' || r.dateFormat !== 'MM/dd/yyyy' || (r.numberFormat ?? '1,234.56') !== '1,234.56');
 /** Fixed, so a rebuild writes the same bytes (the gallery's date). */
@@ -1224,7 +1237,10 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
     }
     if (sol.accountBound)
         L.push('Built for one account (account values given at build): the packages name its users, groups, statuses or agent keys, and fit no other account.', '');
-    L.push('## Before you start: prerequisites', '', 'What your account needs before the uploads, and how to check each one.', '');
+    // The heading only with something under it (a bundle of one web form has no prerequisite).
+    const anyPrerequisite = sol.prerequisites.some((x) => !x.id.startsWith('placeholder-')) || sol.salesforce.length > 0;
+    if (anyPrerequisite)
+        L.push('## Before you start: prerequisites', '', 'What your account needs before the uploads, and how to check each one.', '');
     const stop = (x) => x.trim().replace(/[.\s]+$/, '');
     const line = (c) => `- [ ] ${stop(c.text)}${c.for.length ? ` (${c.for.join(', ')})` : ''}.${c.how ? ` *Check:* ${stop(c.how)}.` : ''}${c.help ? ` [Docusign help](${c.help})` : ''}${PREREQ_GUIDE[c.id] ? ` [Guide, with screen](${UPLOAD_GUIDES}#${PREREQ_GUIDE[c.id]})` : ''}`;
     // A placeholder address can be replaced only in the imported draft, after its send step's roles are picked again: it is listed under that upload.
@@ -1236,7 +1252,7 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
     if (sol.integration?.length)
         L.push('', '## Integration notes', '', ...sol.integration.map((x) => `- ${x}`));
     if (nonUsRegion(s.region) || [s.language ?? []].flat().some((n) => findLanguage(n) !== LANGUAGES[0]))
-        L.push('', `## Region: what Docusign keeps as it is`, '', ...REGION_LIMITS);
+        L.push('', `## Region: what Docusign keeps as it is`, '', ...REGION_LIMITS, ...slashDatesLine(s));
     const papers = (sol.papers ?? []);
     if (papers.length)
         L.push('', '## Demo papers', '', ...PAPERS_SAY, '', ...papers.map((p) => `- \`${p.file}\`${p.parties?.length ? ` (${p.parties.join(', ')})` : ''}`));

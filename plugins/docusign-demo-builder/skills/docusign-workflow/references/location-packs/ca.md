@@ -6,11 +6,11 @@ Sub-region: Canada. Status: Seed: written from the variation framework and the E
 
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+| Country | Locale | Documents translated to | Currency | Amount | Numeric dates in documents | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Canada | en-CA | English (Canada) | CAD | C$1,234.56 | YYYY-MM-DD | yyyy/MM/dd | Inc., Ltd., Corp. | CA | PIPEDA, Quebec's Law 25, provincial employment standards acts (Ontario: Employment Standards Act, 2000), Quebec's Charter of the French Language | Office of the Privacy Commissioner of Canada (OPC); OSFI (financial services) |
 
-A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Numeric dates in documents" is for tables
 and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings

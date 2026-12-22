@@ -49,8 +49,9 @@ export function longDate(c, english = true) {
     return new Intl.DateTimeFormat(tag, { dateStyle: 'long', timeZone: 'UTC' }).format(SAMPLE_DATE);
 }
 const dateLines = (c, numeric, english) => [
-    `- Dates in sentences: write them out in full, in this order: ${longDate(c, english)}${english || longDate(c, false) === longDate(c, true) ? '' : ` (in an English document: ${longDate(c, true)})`}. Never a numeric date in a sentence.`,
+    `- Dates in sentences: write them out in full, in this order: ${longDate(c, english)}${english || longDate(c, false) === longDate(c, true) ? '' : ` (in an English document: ${longDate(c, true)})`}. Never write a numeric date as text in a sentence.`,
     `- Dates in tables and lists of values: ${numeric}`,
+    `- A date field (a document template's date field, a Docusign date tab) prints numeric, as ${c.fieldDates}. It may stand in a sentence: the written-out rule is for dates that you write as text.`,
 ];
 /** The manifest's `region` for a pack country: its name, currency, the date format of Docusign's fields, the number format. */
 export function regionOf(c) {

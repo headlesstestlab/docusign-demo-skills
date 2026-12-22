@@ -10,7 +10,9 @@
  * - --customer (2026-12-14): the customer from the tailoring answers (src/customer.ts), written as customer.json
  *   `{ "customer": { name, legalName?, shortNames?, domain? } }` at the zip's top, so Demo Hydrator's name check looks for
  *   that customer only. Required, except for a docusign-solution bundle: its solution.json carries `customer`.
- * - A docusign-solution bundle in: that file under the name.
+ * - A docusign-solution bundle in: that file under the name, its bytes unchanged. The compile already wrote the .zip, so
+ *   this only puts it, named, where the user gets files from. The size printed is in KB of 1,000 bytes, as Finder and
+ *   Explorer show a file (it was in units of 1,024: 573 for a file the user saw as 586 KB).
  * - Otherwise the files are zipped with a README.md that lists them; a folder adds every file in it, under the folder's
  *   name. A file Demo Hydrator loads (`.webform.json`, `.esign-template.json`, an import package `.zip`, an agent's
  *   `.revision.json` and its build sheet) goes at the top as `NN-<name>`: the numbered step the webapp's lib/bundles.ts
@@ -140,6 +142,6 @@ export function main(argv, o = {}) {
     const zip = handoffZip(files, { ...o, name, ...(customerArg ? { customer: JSON.parse(customerArg) } : {}) });
     fs.writeFileSync(out, zip);
     const share = dir === OUTPUTS ? ' Share it now with your present-files tool, so the chat shows its file card.' : '';
-    console.log(`HAND-OFF ${out} (${Math.max(1, Math.round(zip.length / 1024))} KB).${share} Then end your reply with the Hand-off block, naming this file and this folder.`);
+    console.log(`HAND-OFF ${out} (${Math.max(1, Math.round(zip.length / 1000))} KB).${share} Then end your reply with the Hand-off block, naming this file and this folder.`);
     return 0;
 }

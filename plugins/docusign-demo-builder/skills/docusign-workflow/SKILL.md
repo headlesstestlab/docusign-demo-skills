@@ -2,7 +2,7 @@
 name: docusign-workflow
 description: Builds one Docusign Workflow Builder (formerly Maestro) workflow as an Import Workflow .zip - steps, approvals, parallel reviews, branches, identity checks and the start (link, Salesforce Flow, API call, envelope event or schedule), with optional upload in the user's signed-in browser. Use it when the request is only the automation and every document already exists or is uploaded at send time - notify people when an envelope completes or is declined, route a contract through a chain of approvers (any number, in order or in parallel), send a PDF a system already produced, have someone upload a file for another to acknowledge, a scheduled reminder or report. Not when a document, agreement, form, request type or AI agent must be built as well (a policy to acknowledge, an agreement with deal data, an intake form) - use docusign-solution.
 metadata:
-  version: "v2026.12.21.3"
+  version: "v2026.12.21.4"
 ---
 
 # Docusign workflow builder
@@ -48,14 +48,14 @@ Tell the user about these limits when the request needs them; `compile.mjs` refu
 Do this before you plan or write a file. Details: `references/tailoring.md`.
 
 1. **Story files with `tailoring.json`.** Run `node scripts/tailoring.mjs <their folder>`. Use what it prints:
-   ask no customer or country question, guess no format.
+   ask no customer or country question, guess no format. The account, concept check, scope and summary questions stay.
 2. **Answers in the prompt.** Confirm a "Tailoring (from Demo Hydrator):" block in one line and go on:
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
 3. **Else ask.** Ask the rest in one numbered message, each with its default.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
 4. **Warnings.** Say each warning that applies.
 5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
-6. **Concept check: stop and wait.** For the customer's own paper, not a counterparty's. Outside the United States, start from the concept map in
+6. **Concept check: stop and wait.** Only when the bundle writes the customer's OWN paper with law or entity terms. Outside the United States, start from the concept map in
    `references/location-packs/<pack>.md`. Add the legal warning.
    Then stop. Build nothing until the user approves or edits the rows.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).

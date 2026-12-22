@@ -9,11 +9,11 @@ Confirmed on 2026-12-14: Customers here are demoed from NA demo accounts (data c
 
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+| Country | Locale | Documents translated to | Currency | Amount | Numeric dates in documents | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Mexico | es-MX | Spanish (Mexico) | MXN | MX$1,234.56 | DD/MM/YYYY | dd/MM/yyyy | S.A. de C.V., S. de R.L. de C.V. | NA | Código de Comercio (electronic signature), NOM-151-SCFI-2016 (conservation), LFPDPPP, Ley Federal del Trabajo | SAT; the federal data protection authority; CNBV and Banxico (financial services) |
 
-A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Numeric dates in documents" is for tables
 and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings

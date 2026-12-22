@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.21.4"
+  version: "v2026.12.21.5"
 ---
 
 # Docusign solution builder
@@ -23,14 +23,14 @@ with docusign-gen-salesforce.
 Do this before you plan or write a file. Details: `references/tailoring.md`.
 
 1. **Story files with `tailoring.json`.** Run `node scripts/tailoring.mjs <their folder>`. Use what it prints:
-   ask no customer or country question, guess no format.
+   ask no customer or country question, guess no format. The account, concept check, scope and summary questions stay.
 2. **Answers in the prompt.** Confirm a "Tailoring (from Demo Hydrator):" block in one line and go on:
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
 3. **Else ask.** Ask the rest in one numbered message, each with its default.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
 4. **Warnings.** Say each warning that applies.
 5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
-6. **Concept check: stop and wait.** For the customer's own paper, not a counterparty's. Outside the United States, start from the concept map in
+6. **Concept check: stop and wait.** Only when the bundle writes the customer's OWN paper with law or entity terms. Outside the United States, start from the concept map in
    `references/location-packs/<pack>.md`. Add the legal warning.
    Then stop. Build nothing until the user approves or edits the rows.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
@@ -49,7 +49,7 @@ Pin down: how it starts, who fills in what, which documents, who approves and in
 is wanted, who is told at the end, the platform (IAM or CLM).
 
 **The tailoring answers**: write the manifest's `customer` (`references/solution-spec.md`), `region`, `tailoring` and, for a
-language other than English, `language` (`references/planning.md` §8). The compile refuses what disagrees, naming it.
+language other than English, `language` (`references/planning.md` §8). The compile refuses what disagrees.
 
 ### 2. Plan the asset set
 Follow `references/planning.md` table by table: platform → start → data source → documents → approvals → AI →
@@ -94,14 +94,14 @@ headless Chrome or Chromium. A document filled from answers stays a document tem
 each showing an asset kind or pattern once. Read one only for a pattern it shows; never copy an answer for a
 prompt it does not fit.
 
-**Demo papers** (papers a demo files on Agreement Desk for the triage to score): write each in
+**Demo papers** (what a demo files for the triage to score): write each in
 full as a `.docx` in `<project>/papers/` and list it in the manifest's `papers` (`expect`: the verdict, `clauses`: the
 sections the triage scores, `parties`: the legal names). Story files carry the story's own papers in `papers/`: tailor
-those, keep their full structure (sections, parties with entity type and address, signature blocks). The compile warns
-on a thin paper (`WARNING papers: …`; `references/solution-spec.md`) and still writes the bundle.
+those, keep their full structure. The compile warns
+on a thin paper (`WARNING papers: …`; `references/solution-spec.md`) and still builds.
 Fix each paper it names, then compile again.
-**The bundle .zip carries the papers** (`papers/`). Tell the user that Load what Claude made checks them and does not
-file them: they file each one themselves.
+**The bundle .zip carries the papers** (`papers/`). Tell the user: Load what Claude made checks them, and
+the user files each one.
 
 Other manifest keys: `webformTemplates` (a web form from a library eSignature template, signed on its last page),
 `clmDocgenForms`, `clmEforms` (HTML to paste; planning.md §3b says when, and which answers are attributes),
@@ -212,7 +212,7 @@ Write each line the user reads (this block, a question, an error) to `references
 
 1. **Say the story.** If the user gave you a demo story's files (a `<id>-story-files` folder or .zip from Demo Hydrator), set `"basedOnStory": "<id>"` in the manifest before you compile. The id is the `id` in its `story.json`. solution.json and the README then carry it, and Load what Claude made shows the story. Give every item a name for the customer, for example "Cascadia Third Party Paper Triage" (not "Third Party Paper Triage"). An account with the story set up already has the story's names, and a second item of one arrives as "<name> (2)". The customer must not read the story's company (Fontara) anywhere. A question whose options name it is a shared account field with a fixed list: leave it out.
 2. **Name it** `<customer>-<process>-bundle.zip` (lowercase words and hyphens, for example `john-deere-vendor-onboarding-bundle.zip`). Never a bare name such as `bundle.zip`.
-3. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-bundle.zip <files>` with the bundle .zip the compile wrote. In Cowork,
+3. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-bundle.zip <files>` with the bundle .zip the compile wrote. It only copies the bundle, under this name, to where the user gets files. In Cowork,
    add `--to <folder>` for the folder the user selected.
 4. **Share only this .zip**, never the files in it one by one:
    - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A

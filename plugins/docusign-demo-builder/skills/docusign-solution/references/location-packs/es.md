@@ -8,11 +8,11 @@ Confirmed on 2026-12-14: The AI language tier: Tier 1 is French, German, Spanish
 
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+| Country | Locale | Documents translated to | Currency | Amount | Numeric dates in documents | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Spain | es-ES | Spanish (Spain) | EUR | 1.234,56 € | DD/MM/YYYY | dd/MM/yyyy | S.L., S.A. | EU | GDPR and LOPDGDD (Art. 5 deber de confidencialidad), Contrato de Encargado del Tratamiento, cesión ilegal de trabajadores, DORA, NIS2 | AEPD; Banco de España and CNMV (financial services) |
 
-A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Numeric dates in documents" is for tables
 and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings

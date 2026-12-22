@@ -96,6 +96,12 @@ const isEnglish = (text) => {
     const words = text.toLowerCase().split(/\s+/);
     return words.filter((w) => /^(?:the|and|of|shall|to|this|any)$/.test(w)).length / Math.max(1, words.length) > 0.06;
 };
+/** A defined role term: what a paper calls a party, never a party's name. */
+const ROLE = '(?:Party|Parties|Customer|Supplier|Vendor|Company|Provider|Client|Licensor|Licensee|Buyer|Seller|Purchaser|Recipient|Discloser|Employer|Employee|Contractor|Consultant|Landlord|Tenant|Lessor|Lessee|Distributor|Reseller|Sponsor|Institution)';
+/** "Disclosing Party and Thamesbridge" (from "X is the Disclosing Party and Thamesbridge Ltd is the …"): the role and its "and" are not the name. */
+const ROLE_AND = new RegExp(`^(?:[\\s\\S]*?\\b${ROLE}(?:,?\\s+(?:and|&)\\s+|,\\s+))+`);
+/** A role term alone, with at most one word before it ("Customer", "Receiving Party"). */
+const ROLE_ONLY = new RegExp(`^(?:[\\w'’-]+\\s+)?${ROLE}$`, 'i');
 /** The parties a paper names: legal names with an entity type in its opening lines and its signature block. */
 export function paperParties(paras) {
     const names = new Set();
@@ -104,8 +110,8 @@ export function paperParties(paras) {
     const opening = paras.slice(0, 10).join('\n');
     const block = paras.filter((p) => /^[A-Z0-9 ,.&'’-]{4,}$/.test(p) && new RegExp(ENTITY.source).test(p)).join('\n');
     for (const m of `${opening}\n${block}`.matchAll(NAMED)) {
-        const core = m[1].replace(/^(?:This|The|By|And|Between|Agreement|Dated|Effective)\b[\s\S]*?\b(?=[A-Z])/, '').replace(/,$/, '').trim();
-        if (core && !/^(?:Agreement|Services|Master|Order|Customer|Vendor|Supplier|Provider|Client|Company)$/i.test(core))
+        const core = m[1].replace(/^(?:This|The|By|And|Between|Agreement|Dated|Effective)\b[\s\S]*?\b(?=[A-Z])/, '').replace(ROLE_AND, '').replace(/,$/, '').trim();
+        if (core && !/^(?:Agreement|Services|Master|Order)$/i.test(core) && !ROLE_ONLY.test(core))
             names.add(core);
     }
     return [...names];

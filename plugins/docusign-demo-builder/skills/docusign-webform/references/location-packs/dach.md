@@ -8,13 +8,13 @@ Confirmed on 2026-12-14: The AI language tier: Tier 1 is French, German, Spanish
 
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+| Country | Locale | Documents translated to | Currency | Amount | Numeric dates in documents | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Germany | de-DE | German | EUR | 1.234,56 € | DD.MM.YYYY | dd/MM/yyyy | GmbH, AG, SE | EU | GDPR and BDSG, AVV (Auftragsverarbeitungsvertrag), AÜG, BetrVG, DORA, NIS2 | BfDI and the state data protection authorities; BaFin (financial services) |
 | Austria | de-AT | German (Austria) | EUR | € 1.234,56 | DD.MM.YYYY | dd/MM/yyyy | GmbH, AG | EU | GDPR and the DSG, ArbVG (works council), DORA, NIS2 | Datenschutzbehörde; FMA (financial services) |
 | Switzerland | de-CH | German (Switzerland) | CHF | CHF 1’234.56 | DD.MM.YYYY | dd/MM/yyyy | AG, GmbH, SA | EU | revFADP (nDSG), ZertES, Code of Obligations; GDPR only where EU data is in scope | FDPIC (EDÖB); FINMA (financial services) |
 
-A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Numeric dates in documents" is for tables
 and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings

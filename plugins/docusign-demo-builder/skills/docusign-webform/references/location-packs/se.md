@@ -6,11 +6,11 @@ Sub-region: Nordics. Status: Seed: written from the variation framework and the 
 
 ## Countries
 
-| Country | Locale | Documents translated to | Currency | Amount | Dates in text | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
+| Country | Locale | Documents translated to | Currency | Amount | Numeric dates in documents | Date fields and web forms | Entities | Customers’ data center | Law | Regulators |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Sweden | sv-SE | Swedish | SEK | 1 234,56 kr | YYYY-MM-DD | yyyy/MM/dd | AB, AB (publ) | EU | GDPR and Dataskyddslagen (2018:218), Lagen om anställningsskydd (LAS, 1982:80), DORA, NIS2 | Integritetsskyddsmyndigheten (IMY); Finansinspektionen (financial services) |
 
-A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Numeric dates in documents" is for tables
 and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings
