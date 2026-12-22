@@ -6,19 +6,21 @@
  * names a capability that is really missing. The gallery's eval (scripts/eval-corpus.ts) and the
  * docusign-solution skill both run it; neither imports anything.
  */
-import { compileSolution, libraryCompany, libraryNames, libraryRequestTypes, paperPath } from './solution-spec.mjs';
+import { BUNDLE_AT, compileSolution, libraryCompany, libraryNames, libraryRequestTypes, NEW_FIELD_ASK, paperPath } from './solution-spec.mjs';
 import { buildRequestType, dropdownLists, PROVISIONS } from './request-type-spec.mjs';
 import { CURRENCY_CODES } from './webform-spec.mjs';
 import { resolve } from './document-template-spec.mjs';
-import { helpChecks, hiddenEsignFills, parityErrors, requiredFieldErrors, undeclaredFormReferences, workflowSize } from './workflow-checks.mjs';
+import { helpChecks, hiddenEsignFills, parityErrors, requiredFieldErrors, undeclaredFormReferences, unbranchedApprovals, UNBRANCHED, workflowSize } from './workflow-checks.mjs';
 import { readZip } from './zip.mjs';
 import { checkPaper, paperKind } from './paper-check.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SPEC_DIRS, capabilitiesUsedBy } from './capabilities.mjs';
-import { languageErrors } from './languages.mjs';
+import { documentLanguageProblems, languageErrors } from './languages.mjs';
+import { baseStoryWarnings, copyNameErrors, customerAddressWarnings, customerNameErrors, signPaperGapErrors } from './skill-rules.mjs';
 import { tailoringErrors, tailoringFileWarnings } from './solution-tailoring.mjs';
-import { finishRunRecord, runRecordProblems, withRunRecord } from './run-record.mjs';
+import { finishRunRecord, runRecordProblems, runState, staleRunRecord } from './run-record.mjs';
+import { makeZip } from './zip.mjs';
 export const NO_RUN_RECORD = 'no run.json in the project: write it as SKILL.md says (Run record: the prompt, your questions and the answers, your assumptions), then compile again; the bundle has no run record';
 /**
  * The demo papers (src/paper-check.ts): each `papers` entry and every other paper in `<project>/papers/`, checked
@@ -88,6 +90,11 @@ export function checkSolution(s, o) {
     // The skills build for one customer (2026-12-14): Demo Hydrator's name check reads solution.json `customer`.
     if (o.requireCustomer && s.customer === undefined)
         r.errors.push('customer: no `customer` in the manifest. Write it from the tailoring answers: { "name": "Rheinwerk", "legalName": "Rheinwerk Maschinenbau GmbH", "shortNames": [], "domain": "rheinwerk.de" } (only name is required)');
+    // Demo Hydrator's company check needs the country too (review of real builds: it ran on 1 of 24 stored bundles).
+    if (o.strict && s.tailoring === undefined)
+        r.errors.push('tailoring: no `tailoring` in the manifest. Ask the user for the customer\'s country if you do not have it. Then run `node scripts/tailoring.mjs --country <ISO code>` and write the `tailoring` and `region` it prints, also for the United States');
+    for (const e of signPaperGapErrors(s.gaps))
+        r.errors.push(e);
     const caps = new Map((o.capabilities ?? []).map((c) => [c.id, c]));
     if (o.roots?.[0]) {
         const p = paperChecks(s, o.roots[0], o.strictPapers);
@@ -136,8 +143,10 @@ export function checkSolution(s, o) {
             r.errors.push(`${w.id}: ${e}`);
         for (const x of hiddenEsignFills(def))
             r.warnings.push(`${w.id}: ${x}`);
-        for (const h of helpChecks(w.spec, workflowSize(def)))
+        for (const h of helpChecks(w.spec, workflowSize(def)).filter((x) => !UNBRANCHED.test(x)))
             r.warnings.push(`${w.id}: ${h}`);
+        for (const h of unbranchedApprovals(w.spec))
+            r.errors.push(`${w.id}: ${h}`);
         for (const h of planChecks(w.spec))
             r.errors.push(`${w.id}: ${h}`);
         for (const h of placeholderApprovers(w.spec))
@@ -153,12 +162,19 @@ export function checkSolution(s, o) {
     if (o.tailoringFile !== undefined)
         for (const w of tailoringFileWarnings(s.tailoring, o.tailoringFile))
             r.warnings.push(w);
-    if (s.language) {
+    {
         const project = o.roots?.[0];
         const own = (dir, id) => !!project && fs.existsSync(path.join(project, dir, 'specs', `${id}.json`));
-        const l = languageErrors(s.language, r.bundle.specs, own);
-        r.errors.push(...l.errors);
-        r.warnings.push(...l.warnings);
+        if (s.language) {
+            const l = languageErrors(s.language, r.bundle.specs, own);
+            r.errors.push(...l.errors);
+            r.warnings.push(...l.warnings);
+        }
+        // The forms follow the documents' language (review of real builds: a French build was redone for its English form).
+        const d = documentLanguageProblems(s.language, r.bundle.specs, own);
+        // An asset in a language the manifest does not name: refused by the skills' compile, a warning elsewhere.
+        (o.strict ? r.errors : r.warnings).push(...d.errors);
+        r.warnings.push(...d.warnings);
     }
     // Features the bundle uses that compile but are not yet proven live (the capability rows' spec-key matchers).
     if (o.capabilities) {
@@ -185,6 +201,19 @@ export function checkSolution(s, o) {
         r.errors.push(e);
     for (const e of libraryNameClashes(s, r.bundle.solution, libraryNames()))
         r.errors.push(e);
+    const created = createdNames(r.bundle.solution);
+    for (const e of copyNameErrors(created))
+        r.errors.push(e);
+    if (o.strict)
+        for (const e of customerNameErrors(s.customer, created, libraryCompany().name))
+            r.errors.push(e);
+    for (const w of customerAddressWarnings(s.customer, r.bundle.specs))
+        r.warnings.push(w);
+    if (o.strict)
+        for (const e of newFieldErrors(r.bundle.solution.footprint, s.approvedNewFields))
+            r.errors.push(e);
+    for (const w of baseStoryWarnings(s.basedOnStory, o.run?.record))
+        r.warnings.push(w);
     for (const w of r.bundle.solution.warnings ?? [])
         r.warnings.push(w);
     for (const w of tailoredNewFields(s, r.bundle.solution.customFields, libraryRequestTypes()))
@@ -197,13 +226,37 @@ export function checkSolution(s, o) {
         addRunRecord(r, o.run);
     return r;
 }
+/** Every item the bundle creates, by kind and name: each upload, and what each workflow's package carries. */
+export function createdNames(solution) {
+    return [
+        ...(solution.order ?? []).map((x) => ({ kind: x.kind, name: x.name })),
+        ...(solution.workflows ?? []).flatMap((w) => Object.entries((w.carries ?? {})).flatMap(([kind, names]) => names.map((name) => ({ kind: `${kind.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().replace(/s$/, '')} (in the workflow "${w.name}")`, name })))),
+    ];
+}
+/**
+ * More than NEW_FIELD_ASK new permanent custom fields without the user's yes (review of real builds: 7 of 15 added
+ * many, up to 22). The yes is the manifest's `approvedNewFields`: each new field's name.
+ */
+export function newFieldErrors(f, approved = []) {
+    const fresh = f?.customFields.new ?? [];
+    const open = fresh.filter((n) => !approved.includes(n));
+    if (fresh.length <= NEW_FIELD_ASK || !open.length)
+        return [];
+    return [`custom fields: the bundle adds ${fresh.length} new custom fields to the account for good (more than ${NEW_FIELD_ASK}): ${fresh.join(', ')}. Reuse library fields where the warnings name one. Then ask the user, with the list of the new ones. Write the fields the user approves in the manifest's "approvedNewFields"; not approved yet: ${open.join(', ')}`];
+}
+/** The bundle with run.json at its root (`<id>/run.json`, beside README.md), its zip rebuilt as compileSolution builds it. */
+export function withRunRecord(b, record) {
+    const files = [...b.files.filter((f) => f.path !== 'run.json'), { path: 'run.json', data: Buffer.from(JSON.stringify(record, null, 2) + '\n') }];
+    return { ...b, files, zip: makeZip(files.map((f) => ({ path: `${b.id}/${f.path}`, data: f.data })), BUNDLE_AT) };
+}
 /** The run record into the bundle, its problems as warnings first: run.json carries the final warnings. */
 function addRunRecord(r, run) {
     if (run.record === undefined && !run.problems?.length) {
         r.warnings.push(NO_RUN_RECORD);
         return;
     }
-    const problems = [...(run.problems ?? []), ...(run.record === undefined ? [] : runRecordProblems(run.record, run.now))];
+    const problems = [...(run.problems ?? []), ...(run.record === undefined ? [] : runRecordProblems(run.record, run.now)), ...staleRunRecord(run.previous, runState(r.bundle.zip, run.record))];
+    r.runState = runState(r.bundle.zip, run.record);
     for (const p of problems)
         r.warnings.push(`run.json: ${p}`);
     r.bundle = withRunRecord(r.bundle, finishRunRecord(run.record, { skill: run.skill, skillVersion: run.skillVersion, plugin: run.plugin, built: r.bundle.steps, warnings: [...r.warnings], problems, now: run.now ?? new Date() }));

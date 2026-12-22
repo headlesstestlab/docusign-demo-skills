@@ -5,6 +5,8 @@
     "name": "Fontara",
     "legalName": "Fontara, Inc."
   },
+  "tailoring": { "country": "US", "locale": "en-US", "pack": "us", "source": "skill" },
+  "region": { "country": "United States", "currency": "USD", "dateFormat": "MM/dd/yyyy" },
   "description": "A standalone eSignature template with the signature pages and the routing. Outside counsel sends it and uploads the final settlement agreement into the same envelope at send. The Plaintiff signs first after Docusign ID Verification. The Defendant signs second. Then Plaintiff's Counsel and Defendant's Counsel sign at the same time (both at routing order 3). Only the plaintiff has ID verification.",
   "esignTemplates": [
     "settlement-signature-pages"

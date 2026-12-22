@@ -2,7 +2,7 @@
 name: docusign-document-template
 description: Builds a Docusign document template, the generated-agreement kind (Templates ▸ Document Templates, Agreement Template Builder), as an importable .zip - NDAs, MSAs, SOWs, offers, leases, order forms and proposals with merge fields, conditional clauses, line-item tables, formulas and signer fields, with optional upload in the user's signed-in browser. Use it when someone asks only for the template - create, draft or convert a doc-gen template, a table of pasted rows, or rework one downloaded with Download ▸ Zip. Not when the request also says who signs in what order, who sends it, or what starts it - a generated document is sent by a workflow, so use docusign-solution. For Gen for Salesforce use docusign-gen-salesforce; for CLM Doc Gen use docusign-clm.
 metadata:
-  version: "v2026.12.21.4"
+  version: "v2026.12.22.2"
 ---
 
 # Docusign document template builder
@@ -43,6 +43,18 @@ Do this before you plan or write a file. Details: `references/tailoring.md`.
    Then stop. Build nothing until the user approves or edits the rows.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
 8. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
+
+## Rules for every build
+
+These come from real builds. Examples: `references/build-rules.md`.
+
+- **Right skill.** This skill builds one document template. Stop when the request also says who sends it, who approves or what starts it. Say so, and build it all with docusign-solution.
+- **Customer and country.** Ask once for both when you do not have them.
+- **Names.** Every name you create starts with the customer's name. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
+- **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people.
+- **Custom fields.** Reuse the library's and the account's fields. Before more than 3 new ones, list them and ask.
+- **Language.** Forms and request types are in the documents' language.
+- **Run record.** Start it with `node scripts/run-record.mjs start <project>`. Add each later request with `node scripts/run-record.mjs ask <project> "<their words>"`. Pass `--run <project>/run.json` to the hand-off.
 
 ## Workflow
 
@@ -132,9 +144,10 @@ Do this every time you finish, without being asked: the user must never have to 
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<document>-template.zip` (lowercase words and hyphens, for example `acme-mutual-nda-template.zip`). Never a bare name such as `bundle.zip`.
-2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<document>-template.zip --customer '{"name":"Acme"}' <files>` with the template .zip the compile wrote. In Cowork,
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<document>-template.zip --customer '{"name":"Acme"}' --run <project>/run.json <files>` with the template .zip the compile wrote. In Cowork,
    add `--to <folder>` for the folder the user selected.
    `--customer` is the customer answer as JSON: `{ "name", "legalName"?, "shortNames"?: [], "domain"? }`. Only name is required.
+   `--run` is the run record (Rules for every build). Fix each WARNING it prints, then run it again.
 3. **Share only this .zip**, never the files in it one by one:
    - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
      file only in your workspace (`/home/claude/…`) cannot be downloaded;

@@ -5,6 +5,8 @@
     "name": "Fontara",
     "legalName": "Fontara, Inc."
   },
+  "tailoring": { "country": "US", "locale": "en-US", "pack": "us", "source": "skill" },
+  "region": { "country": "United States", "currency": "USD", "dateFormat": "MM/dd/yyyy" },
   "description": "A template-linked web form, linked from the volunteer sign-up page: the volunteer enters the event code, their phone and an emergency contact, then signs the waiver on the form's Signature page in the same session (no email round trip). Every form field is connected to a text tab of the waiver template.",
   "webformTemplates": [
     "volunteer-waiver-signup"

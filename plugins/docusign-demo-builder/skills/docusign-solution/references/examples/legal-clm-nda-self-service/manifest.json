@@ -5,6 +5,8 @@
     "name": "Fontara",
     "legalName": "Fontara, Inc."
   },
+  "tailoring": { "country": "US", "locale": "en-US", "pack": "us", "source": "skill" },
+  "region": { "country": "United States", "currency": "USD", "dateFormat": "MM/dd/yyyy" },
   "description": "A CLM self-service NDA. The requester fills the NDA doc-gen form (counterparty, signer, mutual or one-way, template, purpose; the disclosing party shows only for one-way and extra terms only for non-standard) and generates the NDA from its Word template. The doc-gen configuration launches the workflow: the standard template goes straight to the counterparty's signer with no legal touch; a non-standard choice goes to Legal to approve first. The requester is emailed the signed NDA.",
   "clmWorkflows": [
     "nda-self-service-routing"

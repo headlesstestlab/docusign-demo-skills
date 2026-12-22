@@ -5,6 +5,8 @@
     "name": "Fontara",
     "legalName": "Fontara, Inc."
   },
+  "tailoring": { "country": "US", "locale": "en-US", "pack": "us", "source": "skill" },
+  "region": { "country": "United States", "currency": "USD", "dateFormat": "MM/dd/yyyy" },
   "description": "A link on the website starts the workflow: the prospect fills a web form, Fontara's mutual NDA is generated from the answers, the prospect's signer signs, then the general counsel countersigns.",
   "namePrefix": "",
   "workflows": [

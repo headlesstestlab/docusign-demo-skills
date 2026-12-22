@@ -25,6 +25,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { makeZip, readZip } from './zip.mjs';
 import { customerProblems } from './customer.mjs';
+import { finishRunRecord, runRecordProblems } from './run-record.mjs';
+import { carriesCustomer } from './skill-rules.mjs';
 /** claude.ai and the Claude app: the folder whose files the chat can show as file cards. */
 export const OUTPUTS = '/mnt/user-data/outputs';
 /** The name rule of every hand-off: lowercase words and hyphens, at least two, ending .zip. */
@@ -79,6 +81,11 @@ export function handoffZip(files, o = {}) {
     }
     if (o.customer)
         entries.push({ path: 'customer.json', data: `${JSON.stringify({ customer: o.customer }, null, 2)}\n` });
+    // The run record (src/run-record.ts), finished with the numbered files as what was built.
+    if (o.run) {
+        const built = entries.map((e) => /^(\d\d)-(.+)$/.exec(e.path)).filter((m) => !!m && !/\.md$/.test(m[2])).map((m) => ({ n: Number(m[1]), kind: 'file', name: m[2] }));
+        entries.push({ path: 'run.json', data: `${JSON.stringify(o.run(built), null, 2)}\n` });
+    }
     if (!entries.some((e) => e.path === 'README.md'))
         entries.unshift({ path: 'README.md', data: `# ${o.name ?? 'Hand-off'}\n\nThe files Claude made:\n\n${entries.map((e) => `- \`${e.path}\``).join('\n')}\n` });
     const seen = new Set();
@@ -119,13 +126,59 @@ function customerArgProblems(arg, bundle) {
     }
     return customerProblems(c).map((p) => `--${p}`);
 }
-/** The command: writes the .zip and says where; the exit code. */
+/** The names a workflow import package creates, read off its files: the workflow (workflow-definition.json `workflowName`) and each request type it carries (agreementdeskrequesttype/<id>.json `name`). */
+export function packageNames(zip) {
+    const out = new Set();
+    let entries;
+    try {
+        entries = readZip(zip);
+    }
+    catch {
+        return [];
+    }
+    for (const e of entries) {
+        const key = /(?:^|\/)workflow-definition\.json$/.test(e.path) ? 'workflowName' : /(?:^|\/)agreementdeskrequesttype\/[^/]+\.json$/.test(e.path) ? 'name' : undefined;
+        if (!key)
+            continue;
+        try {
+            const v = JSON.parse(Buffer.from(e.data).toString('utf8'))[key];
+            if (typeof v === 'string' && v.trim())
+                out.add(v);
+        }
+        catch { /* not JSON: no name to read */ }
+    }
+    return [...out];
+}
+/** The hand-off's WARNING lines: a name in a package that does not carry the customer's name (src/skill-rules.ts, Names). */
+export function nameWarnings(files, customer) {
+    if (!customer)
+        return [];
+    const names = files.filter((f) => /\.zip$/i.test(f.path)).flatMap((f) => packageNames(f.data));
+    return [...new Set(names)].filter((n) => !carriesCustomer(n, customer)).map((n) => `"${n}" does not carry the customer's name (${customer.name}): name it for the customer, compile again and hand over again`);
+}
+/** The skill this script is in: its name and version from SKILL.md, and the plugin's, as the solution compile reads them. */
+function skillFacts(skillDir) {
+    const out = { skill: 'unknown', skillVersion: null, plugin: null };
+    if (!skillDir)
+        return out;
+    try {
+        const front = fs.readFileSync(path.join(skillDir, 'SKILL.md'), 'utf8').split('\n---\n')[0];
+        out.skill = front.match(/^name:\s*(\S+)/m)?.[1] ?? out.skill;
+        out.skillVersion = front.match(/^metadata:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*"?([^"\n]+)"?/m)?.[1] ?? null;
+        const p = JSON.parse(fs.readFileSync(path.join(skillDir, '..', '..', '.claude-plugin', 'plugin.json'), 'utf8'));
+        out.plugin = { name: p.name, version: p.version };
+    }
+    catch { /* no SKILL.md or no plugin: the record says unknown or null */ }
+    return out;
+}
+/** The command: writes the .zip and says where; the exit code. `skillDir`: the skill's folder (scripts/handoff.mjs gives it). */
 export function main(argv, o = {}) {
     const args = [...argv];
     const flag = (f) => { const i = args.indexOf(f); return i < 0 ? undefined : args.splice(i, 2)[1]; };
     const name = flag('--name') ?? '';
     const to = flag('--to');
     const customerArg = flag('--customer');
+    const runArg = flag('--run');
     const problem = nameProblem(name) ?? (args.length ? null : 'give the files or folders to hand over');
     const missing = args.filter((p) => !fs.existsSync(p));
     const files = problem || missing.length ? [] : readInputs(args);
@@ -133,14 +186,41 @@ export function main(argv, o = {}) {
     if (problems.length) {
         for (const p of problems)
             console.error(`ERROR   ${p}`);
-        console.error('usage: node handoff.mjs --name <customer>-<what>.zip --customer \'{"name":"Acme"}\' [--to <folder>] <file or folder> …');
+        console.error('usage: node handoff.mjs --name <customer>-<what>.zip --customer \'{"name":"Acme"}\' [--run <project>/run.json] [--to <folder>] <file or folder> …');
         return 1;
     }
     const dir = outputsDir(to);
     fs.mkdirSync(dir, { recursive: true });
     const out = path.join(dir, name);
-    const zip = handoffZip(files, { ...o, name, ...(customerArg ? { customer: JSON.parse(customerArg) } : {}) });
+    const bundle = isSolutionBundle(files);
+    const customer = customerArg ? JSON.parse(customerArg) : undefined;
+    const warnings = bundle ? [] : nameWarnings(files, customer);
+    // The run record of a single-asset hand-off (a bundle carries its own): --run <project>/run.json, finished here.
+    let run;
+    if (!bundle) {
+        let record;
+        let problems = [];
+        if (!runArg || !fs.existsSync(runArg))
+            warnings.push(`no run record${runArg ? ` at ${runArg}` : ''}: start one with \`node scripts/run-record.mjs start <project>\`, write the prompt in it, and pass --run <project>/run.json. The .zip has no run record`);
+        else {
+            try {
+                record = JSON.parse(fs.readFileSync(runArg, 'utf8'));
+                problems = runRecordProblems(record);
+            }
+            catch (e) {
+                problems = [`not JSON (${e.message.replace(/\s+/g, ' ')})`];
+            }
+            for (const p of problems)
+                warnings.push(`run.json: ${p}`);
+            const facts = skillFacts(o.skillDir);
+            const final = [...warnings];
+            run = (built) => finishRunRecord(record, { ...facts, built, warnings: final, problems, now: new Date() });
+        }
+    }
+    const zip = handoffZip(files, { agentRevision: o.agentRevision, name, ...(customer ? { customer } : {}), ...(run ? { run } : {}) });
     fs.writeFileSync(out, zip);
+    for (const w of warnings)
+        console.log(`WARNING ${w}`);
     const share = dir === OUTPUTS ? ' Share it now with your present-files tool, so the chat shows its file card.' : '';
     console.log(`HAND-OFF ${out} (${Math.max(1, Math.round(zip.length / 1000))} KB).${share} Then end your reply with the Hand-off block, naming this file and this folder.`);
     return 0;

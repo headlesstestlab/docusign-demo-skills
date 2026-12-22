@@ -14,6 +14,11 @@
  *
  * The run record: `run.json` beside the manifest (SKILL.md, Run record) goes into the bundle, finished with the skill's
  * and plugin's versions, what was built and the warnings. None, or not JSON: a WARNING, never a refusal.
+ * `.run-state.json` beside it (written here) is what the last bundle was made from: a later compile of a changed
+ * bundle with an unchanged record prints a WARNING (references/build-rules.md, The run record).
+ *
+ * A real build for a customer (`strict`): the manifest has `customer` and `tailoring`, every created name carries the
+ * customer's name, and more than 3 new custom fields need `approvedNewFields` (references/build-rules.md).
  *
  * The tailoring: `tailoring.json` beside the manifest (Demo Hydrator's story files; `node scripts/tailoring.mjs` reads it)
  * is the location pack the manifest's `tailoring` and `region` are checked against. Without it: the skill's own pack.
@@ -47,7 +52,8 @@ const fail = (lines) => { for (const l of lines) console.error(`ERROR   ${l}`); 
 const readJson = (f, what) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { fail([`cannot read ${what} ${f}: ${e.message}`]); } };
 
 const manifest0 = readJson(file, 'the manifest');
-const manifest = labPrefix !== undefined ? { ...manifest0, namePrefix: labPrefix } : manifest0;
+// The lab prefix goes before the manifest's own prefix, so the names still carry the customer's name.
+const manifest = labPrefix !== undefined ? { ...manifest0, namePrefix: `${labPrefix}${manifest0.namePrefix ?? ''}` } : manifest0;
 const project = path.dirname(path.resolve(file));
 const accountFile = accountArg ?? (fs.existsSync(path.join(project, 'account.json')) ? path.join(project, 'account.json') : undefined);
 const values = accountFile ? readJson(accountFile, 'the account values') : undefined;
@@ -56,6 +62,8 @@ const values = accountFile ? readJson(accountFile, 'the account values') : undef
 const runFile = path.join(project, 'run.json');
 const run = { skill: 'docusign-solution', skillVersion: null, plugin: null };
 if (fs.existsSync(runFile)) { try { run.record = JSON.parse(fs.readFileSync(runFile, 'utf8')); } catch (e) { run.problems = [`not JSON (${e.message.replace(/\s+/g, ' ')}): fix it and compile again`]; } }
+const stateFile = path.join(project, '.run-state.json');
+if (fs.existsSync(stateFile)) { try { run.previous = JSON.parse(fs.readFileSync(stateFile, 'utf8')); } catch { /* unreadable: no comparison */ } }
 const front = fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8').split('\n---\n')[0];
 run.skill = front.match(/^name:\s*(\S+)/m)?.[1] ?? run.skill;
 run.skillVersion = front.match(/^metadata:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*"?([^"\n]+)"?/m)?.[1] ?? null;
@@ -84,6 +92,8 @@ const r = checkSolution(manifest, {
   run,
   // The customer from the tailoring answers: Demo Hydrator's name check reads solution.json `customer` (docs: references/solution-spec.md).
   requireCustomer: true,
+  // The rules from real builds (references/build-rules.md): tailoring, names for the customer, the new-field limit.
+  strict: true,
   ...(tailoringFile !== undefined ? { tailoringFile } : {}),
   builtBy: 'the docusign-solution skill (`node scripts/compile.mjs`)',
 });
@@ -93,10 +103,18 @@ const b = r.bundle;
 if (outArg && /^bundle\.zip$/i.test(path.basename(outArg))) fail([`--out ${outArg}: name the bundle for the customer and process, for example ${b.id}-bundle.zip`]);
 const out = path.resolve(outArg ?? path.join(project, `${b.id}-bundle.zip`));
 fs.writeFileSync(out, b.zip);
+if (r.runState) fs.writeFileSync(stateFile, `${JSON.stringify(r.runState)}\n`);
 for (const w of r.warnings) console.log(`WARNING ${w}`);
 console.log(`wrote ${out}`);
 for (const s of b.steps) console.log(`  ${s.n}. ${s.kind}: ${s.name}`);
 for (const f of b.files) if (/esign-template.*\.json$/.test(f.path)) printAccountSettings(JSON.parse(f.data), `${f.path}: `);
+// What the load leaves on the account (solution.json `footprint`): give these numbers to the user.
+const fp = b.solution.footprint;
+if (fp) {
+  console.log(`  FOOTPRINT new custom fields, for good: ${fp.customFields.new.length}${fp.customFields.new.length ? ` (${fp.customFields.new.join(', ')})` : ''}; library fields reused: ${fp.customFields.reused.length}`);
+  console.log(`  FOOTPRINT request statuses: ${fp.statuses.created} new, of ${fp.statuses.cap} that an account can hold`);
+  for (const [name, pct] of Object.entries(fp.workflowSizePct)) console.log(`  FOOTPRINT workflow "${name}": ${pct}% of the step limit`);
+}
 for (const p of b.solution.prerequisites) console.log(`  ${p.check === 'counted' ? 'COUNTED' : 'CONFIRM'} ${p.text}`);
 // A gap whose `instead` starts with "built" is built, only not proven live (the README lists it so too).
 for (const g of b.solution.gaps) console.log(g.onRequest ? `  LEFT OUT ON REQUEST ${g.need}` : /^built\b/i.test(g.instead?.trim() ?? '') ? `  UNPROVEN ${g.need} — ${g.instead}` : `  NOT BUILT ${g.need}${g.instead ? ` — instead: ${g.instead}` : ''}`);

@@ -38,6 +38,8 @@ import { findLanguage, languageProblems, LANGUAGES } from './languages.mjs';
 import { customerProblems } from './customer.mjs';
 import { tailoringProblems } from './solution-tailoring.mjs';
 import { PACKS } from './location-packs.mjs';
+import { SIZE_BUDGET, workflowSize } from './workflow-checks.mjs';
+import { SIGN_REQUEST_PAPER } from './skill-rules.mjs';
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 /** Every request type of the library (the skill ships them all in scripts/assets/ for this). */
 export function libraryRequestTypes() {
@@ -128,7 +130,7 @@ export const nonUsRegion = (r) => !!r && (r.currency !== 'USD' || r.dateFormat !
 export const BUNDLE_AT = new Date('2026-10-21T00:00:00Z');
 const OWNER = { userId: '00000000-0000-0000-0000-000000000000', userName: 'Docusign screen gallery' };
 const APPS = { [SF_CONNECTOR]: 'Salesforce' };
-const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'integration', 'notBuildable', 'basedOnStory', 'customer', 'region', 'tailoring', 'language', 'papers'];
+const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'approvedNewFields', 'integration', 'notBuildable', 'basedOnStory', 'customer', 'region', 'tailoring', 'language', 'papers'];
 export const HOW = {
     agent: 'Agent Studio ▸ Create agent: fill it in from the build sheet (.md), then press Publish. A hand-made agent gets a new key. So after the workflow import, select it again in each Execute AI Agent step.',
     workflow: 'Agreements ▸ Workflows ▸ Create Workflow ▸ Import Workflow, then select the .zip. For each connected app it asks about, select the account\'s connection, then press Next. It lands as a draft: review every step, then press Review & Publish.',
@@ -667,9 +669,11 @@ function compile(s, v, root, builtBy, caps = []) {
             ...(spec.knowledge?.length ? [`You upload the knowledge files (${spec.knowledge.map((k) => k.name ?? k.file).join(', ')}) by hand. Nobody can delete them from the account.`] : [])]);
     }
     // ---- standalone assets
+    const standaloneFields = [];
     for (const r of s.requestTypes ?? []) {
         const rs = read('request-types', refId(r));
         const c = buildRequestType({ ...rs, name: `${pre}${rs.name}` });
+        standaloneFields.push(...c.customFields.map((f) => f.name));
         add('request type', `${pre}${rs.name}`, HOW.requestType, [[`request-type-${rs.id}.zip`, requestTypeZip(c, BUNDLE_AT)]], [`Creates or updates the account custom fields ${c.customFields.map((f) => f.name).join(', ')}. This is hard to undo: only an account admin can delete one, by hand.`]);
     }
     for (const r of s.webforms ?? []) {
@@ -927,6 +931,7 @@ function compile(s, v, root, builtBy, caps = []) {
     const placeholders = placeholderPlaces(pkgs.map(({ pkg }) => ({ name: String(pkg.compiled.definition.workflowName), definition: pkg.compiled.definition })));
     const solution = resolved(s, steps, derived, wfSpecs.map((w) => w.spec), files, Object.keys(v).length > 0, { clmSteps: (s.clmWorkflows ?? []).flatMap((r) => read('clm-workflows', refId(r)).steps.map((x) => x.kind)), agreementSearch: agentSpecs.some(({ spec }) => spec.capabilities.some((c) => c === 'agreements' || c === 'parties')), obligations: agentSpecs.filter(({ spec }) => agentUsesObligations(spec)).map(({ id }) => id) }, compileWarnings, placeholders, clmFolders(s, read), clmTaskGroups(s, read));
     // The demo papers go in the bundle (papers/), listed in solution.json: the first root is the project folder.
+    solution.footprint = footprintOf([...solution.customFields, ...standaloneFields], solution.statuses, pkgs.map(({ pkg }) => ({ name: String(pkg.compiled.definition.workflowName), definition: pkg.compiled.definition })));
     const papers = carriedPapers(s, esignDirs[0]);
     if (papers.entries.length)
         solution.papers = papers.entries;
@@ -934,6 +939,33 @@ function compile(s, v, root, builtBy, caps = []) {
     const anchors = new Set([...steps.map((x) => GUIDE_ANCHOR[x.kind]), ...(derived.some((w) => w.statuses.created.length) ? ['request-statuses'] : []), ...[...readme.matchAll(/guides\/UPLOAD-GUIDES\.md#([a-z0-9-]+)/g)].map((m) => m[1])]);
     const all = [{ path: 'README.md', data: Buffer.from(readme) }, { path: 'solution.json', data: json(solution) }, ...files, ...papers.files, ...bundleGuides(anchors)];
     return { id: s.id, files: all, steps, solution, readme, zip: makeZip(all.map((f) => ({ path: `${s.id}/${f.path}`, data: f.data })), BUNDLE_AT), workflows: wfFiles, specs: [...used.values()] };
+}
+/** More new permanent custom fields than this, and the skills' compile asks for the user's yes (`approvedNewFields`). */
+export const NEW_FIELD_ASK = 3;
+/** An account holds at most this many live request statuses. */
+export const STATUS_CAP = 30;
+let libraryFieldNames;
+export function footprintOf(fields, statuses, workflows) {
+    libraryFieldNames ??= new Set(libraryRequestTypes().flatMap((x) => buildRequestType(x).customFields.map((f) => f.name)));
+    const all = [...new Set(fields)].sort();
+    return {
+        customFields: { new: all.filter((f) => !libraryFieldNames.has(f)), reused: all.filter((f) => libraryFieldNames.has(f)) },
+        statuses: { created: statuses.created.length, reused: statuses.reused.length, cap: STATUS_CAP },
+        workflowSizePct: Object.fromEntries(workflows.map((w) => [w.name, Math.floor((100 * workflowSize(w.definition)) / SIZE_BUDGET)])),
+    };
+}
+/** The README's lines for a footprint; empty when the load leaves nothing. */
+export function footprintLines(f) {
+    const out = [];
+    if (f.customFields.new.length)
+        out.push(`- **New custom fields: ${f.customFields.new.length}.** The import adds each one to the account for good: \`${f.customFields.new.join(', ')}\`. Only an account admin can delete one, by hand.`);
+    if (f.customFields.reused.length)
+        out.push(`- Library custom fields it reuses: ${f.customFields.reused.length}. An account with the demo library already has them.`);
+    if (f.statuses.created)
+        out.push(`- **Request statuses: ${f.statuses.created} new, of ${f.statuses.cap} that an account can hold.** A deleted status frees its place, but nobody can use its name again.`);
+    for (const [name, pct] of Object.entries(f.workflowSizePct))
+        out.push(`- Workflow "${name}": ${pct}% of the step limit.${pct >= 80 ? ' There is little room to add steps.' : ''}`);
+    return out;
 }
 function describeWorkflow(id, spec, pkg, liveIds, plan, pre, read) {
     const c = pkg.compiled.carries;
@@ -1235,6 +1267,9 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
             L.push(`- ${x}`);
         L.push('');
     }
+    const stays = sol.footprint ? footprintLines(sol.footprint) : [];
+    if (stays.length)
+        L.push('## What stays on your account', '', ...stays, '');
     if (sol.accountBound)
         L.push('Built for one account (account values given at build): the packages name its users, groups, statuses or agent keys, and fit no other account.', '');
     // The heading only with something under it (a bundle of one web form has no prerequisite).
@@ -1271,6 +1306,9 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
     // Only a bundle with a workflow has something to publish last.
     if (steps.some((x) => x.kind === 'workflow' || x.kind === 'CLM workflow'))
         L.push('## After the uploads', '', '- Publish the workflows last. Start with the ones that others depend on. Press Review and Publish: it checks every step first. After Demo Hydrator\'s Load what Claude made, press its Publish beside each workflow. Publishing can ask for consent to the steps\' access (once per publisher).', '');
+    // The uploaded paper's signature has one standard hand step (src/skill-rules.ts), the same in every bundle.
+    if ((s.gaps ?? []).some((g) => g.capability === SIGN_REQUEST_PAPER.capability))
+        L.push('## Sign the reviewed paper (by hand)', '', 'No workflow step can send a paper that a person uploaded to a request. The request\'s owner sends it:', '', ...SIGN_REQUEST_PAPER.steps.map((x, i) => `${i + 1}. ${x}`), '');
     const runs = steps.filter((x) => x.run);
     if (runs.length) {
         L.push('## Running it', '');

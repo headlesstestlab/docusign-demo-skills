@@ -3,9 +3,11 @@
  * The Claude run record (schema run/v1, 2026-12-02; the docusign-solution SKILL.md says how Claude keeps it): Claude writes `<project>/run.json` as it works (the prompt, its questions and the answers, its
  * assumptions, its workarounds), and the docusign-solution compile finishes it with what only the compile knows and puts it
  * at the bundle root. Demo Hydrator's Load what Claude made keeps it for the bundle's owner.
+ * No import from the compilers: every skill's hand-off (src/skill-handoff-zip.ts) and scripts/run-record.mjs ship this module.
  */
-import { BUNDLE_AT } from './solution-spec.mjs';
-import { makeZip } from './zip.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
 export const RUN_SCHEMA = 'run/v1';
 const SURFACES = ['desktop', 'web', 'code', 'cowork', 'unknown'];
 /** Claude's part of the record; the rest is the compile's. */
@@ -30,8 +32,12 @@ export function runRecordProblems(x, now = new Date()) {
     time('endedAt');
     // A guessed start (12-04: "2026-12-03T00:00:00Z" for a run begun 2026-12-04T07:35Z) makes the run's length meaningless.
     const started = Date.parse(r.startedAt);
-    if (started > now.getTime() + 5 * 60_000 || now.getTime() - started > 24 * 3600_000)
-        out.push('startedAt is when the run began, read from the clock (`date -u +%Y-%m-%dT%H:%M:%SZ`), not a guessed day');
+    // Midnight to the second is a typed day, not a clock reading (review of real builds: "…T00:00:00Z" passed the check above).
+    const typed = typeof r.startedAt === 'string' && /T00:00(?::00(?:\.0+)?)?(?:Z|[+-]00:?00)?$/.test(r.startedAt);
+    if (started > now.getTime() + 5 * 60_000 || now.getTime() - started > 24 * 3600_000 || typed)
+        out.push('startedAt is when the run began, read from the clock, not a guessed day: `node scripts/run-record.mjs start <project>` writes it');
+    if (Date.parse(r.endedAt) < started)
+        out.push('endedAt is before startedAt: leave endedAt empty, the compile writes it');
     if (typeof r.prompt !== 'string' || !r.prompt.trim())
         out.push("prompt is the user's first request, verbatim");
     strings('followUps', r.followUps);
@@ -73,8 +79,69 @@ export function finishRunRecord(record, f) {
         problems: f.problems,
     };
 }
-/** The bundle with run.json at its root (`<id>/run.json`, beside README.md), its zip rebuilt as compileSolution builds it. */
-export function withRunRecord(b, record) {
-    const files = [...b.files.filter((f) => f.path !== 'run.json'), { path: 'run.json', data: Buffer.from(JSON.stringify(record, null, 2) + '\n') }];
-    return { ...b, files, zip: makeZip(files.map((f) => ({ path: `${b.id}/${f.path}`, data: f.data })), BUNDLE_AT) };
+/** `<project>/.run-state.json`: what the last written bundle was made from, so the next compile can tell a stale record. */
+export const RUN_STATE_FILE = '.run-state.json';
+/** What Claude appends as the chat goes on: the later requests, the questions and the workarounds. */
+const asksOf = (record) => { const r = (record && typeof record === 'object' ? record : {}); return crypto.createHash('sha256').update(JSON.stringify([r.followUps ?? [], r.questions ?? [], r.workarounds ?? []])).digest('hex'); };
+/** The state after a bundle is written: its hash, and the hash of the record's growing lists. */
+export const runState = (zip, record) => ({ bundle: crypto.createHash('sha256').update(zip).digest('hex'), asks: asksOf(record) });
+/**
+ * The bundle changed since the last one this project wrote, and the record's followUps, questions and workarounds did
+ * not (review of real builds, 22 Dec 2026: four different bundles of one chat carried the same record). One problem line.
+ */
+export function staleRunRecord(prev, now) {
+    if (!prev || prev.bundle === now.bundle || prev.asks !== now.asks)
+        return [];
+    return ['the bundle changed since the last compile, and followUps, questions and workarounds did not: add what caused the change (`node scripts/run-record.mjs ask <project> "<the user\'s words>"`, or a workaround line for a fix of your own), then compile again'];
+}
+const SKELETON = (surface, at) => ({ schema: RUN_SCHEMA, surface, startedAt: at, endedAt: '', prompt: '', followUps: [], questions: [], assumptions: { customer: '', industry: '', region: '', baseStory: '', notes: [] }, workarounds: [] });
+const clock = (d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
+/**
+ * scripts/run-record.mjs in every skill: the record's times come from the clock, never from Claude.
+ *
+ *   node run-record.mjs start <project> [--surface desktop|web|code|cowork|unknown]   write <project>/run.json (kept when there is one)
+ *   node run-record.mjs ask <project> "<the user's later request, word for word>"     append it to followUps
+ */
+export function main(argv, now = new Date()) {
+    const args = [...argv];
+    const flag = (f) => { const i = args.indexOf(f); return i < 0 ? undefined : args.splice(i, 2)[1]; };
+    const surface = flag('--surface') ?? 'unknown';
+    const [cmd, project, ...rest] = args;
+    const usage = 'usage: node run-record.mjs start <project> [--surface desktop|web|code|cowork|unknown] | node run-record.mjs ask <project> "<the user\'s words>"';
+    if (!project || (cmd !== 'start' && cmd !== 'ask')) {
+        console.error(usage);
+        return 1;
+    }
+    if (!SURFACES.includes(surface)) {
+        console.error(`ERROR   --surface is one of ${SURFACES.join(', ')}`);
+        return 1;
+    }
+    const file = path.join(project, 'run.json');
+    if (cmd === 'start') {
+        if (fs.existsSync(file)) {
+            console.log(`kept ${file}: it is there already. For a later request use: node run-record.mjs ask ${project} "<the user's words>"`);
+            return 0;
+        }
+        fs.mkdirSync(project, { recursive: true });
+        fs.writeFileSync(file, `${JSON.stringify(SKELETON(surface, clock(now)), null, 2)}\n`);
+        console.log(`wrote ${file}, started ${clock(now)}. Now write the user's first request into "prompt", word for word.`);
+        return 0;
+    }
+    const text = rest.join(' ').trim();
+    if (!text) {
+        console.error(`ERROR   give the user's request\n${usage}`);
+        return 1;
+    }
+    let record;
+    try {
+        record = JSON.parse(fs.readFileSync(file, 'utf8'));
+    }
+    catch (e) {
+        console.error(`ERROR   cannot read ${file} (${e.message.replace(/\s+/g, ' ')}): run "start" first, or fix the JSON`);
+        return 1;
+    }
+    record.followUps = [...(Array.isArray(record.followUps) ? record.followUps : []), text];
+    fs.writeFileSync(file, `${JSON.stringify(record, null, 2)}\n`);
+    console.log(`added follow-up ${record.followUps.length} to ${file} at ${clock(now)}`);
+    return 0;
 }

@@ -6,6 +6,14 @@ const all = (xs) => xs.flatMap((x) => [x, ...all([...(x.ifSteps ?? []), ...(x.el
  * within its step limit (otm1696972807664, measured as workflowSize); a status-changed start without a request-type condition fires for
  * every request type (tsk253a6185).
  */
+/**
+ * The approvals whose outcome no rule reads: a rejection then blocks the run (con3a9658b0). The solution check refuses
+ * them (review of real builds, 22 Dec 2026: one bundle shipped 12 such warnings); `npm run workflow:check` lists them.
+ */
+export const UNBRANCHED = /^help: approval ".*its outcome is never branched on/;
+export function unbranchedApprovals(spec) {
+    return helpChecks(spec, 0).filter((h) => UNBRANCHED.test(h)).map((h) => h.replace(/^help: /, ''));
+}
 export function helpChecks(spec, size, requestType) {
     const out = [];
     const approvals = [];

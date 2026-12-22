@@ -204,11 +204,20 @@ incoming document in a Document variable for later steps; it does not search fol
   both `apps.docusign.com`/`apps-d.docusign.com` and `*.docusign.net` in the portal's CSP `frame-src`.
 - An uploaded document with roles chosen at send, no template: nothing to build; a gap, or a library template used
   for its routing only.
-- Signing the counterparty's paper after triage: the paper is a request document; a `getDocument` step then `sign`
-  sends it (`workflow.step-setting.send-envelope-other-sources`: compiled and imported, not yet run — say so), or the
-  owner sends it from the request. A web-form attachment cannot be a sent document (product limit).
+- Signing the reviewed paper. Two cases, the same in every build (`references/build-rules.md` §8):
+  a document the workflow GENERATED onto the request (`generate` with `unattended: true` under a request start) is sent
+  from the workflow: `getDocument` on the same template, an `invite`, then `sign` with `sender: "creator"`
+  (`workflow.step-setting.send-envelope-request-document`, proven). A paper a person UPLOADED to the request (the
+  counterparty's paper, a redline) cannot be sent by any step: Get Document finds a document only by the template that
+  made it, and the Send step lists no request document. End the workflow with the status "Approved to Send" and write
+  the standard gap (capability `workflow.step-setting.send-envelope-request-documents-picker`, the `instead` text the
+  check gives): the README then has the hand step. Never send a signature page in its place. A web form's uploaded
+  file can go in an envelope as an extra document beside a generated one (`workflow.step-setting.send-envelope-web-form-file`,
+  proven under a link start); it has no signature fields of its own, so it is not a way to sign the paper.
 - An eSignature for Salesforce envelope template (`salesforce` on an eSignature template) compiles but is not proven
   by a send from a record (`esign-template.salesforce.*`); prefer the IAM launcher, which is proven.
+  Built for Gen (AutoPlace anchors), it names its Nth signer's role `Signer <N>`; any other role name (Customer,
+  Counterparty) reaches the signer with no tabs. Check every signer's tabs on a test send.
 
 **Every document template carries an example.** Write at least one entry in its `examples`: a value for every
 sender field (not the Salesforce or calculated ones) taken from the prompt (its company, amounts, currency, dates,

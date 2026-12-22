@@ -172,6 +172,41 @@ export function languageErrors(language, used, own) {
     }
     return r;
 }
+/** The language most of an asset's texts read as, when at least two texts say so. */
+export function assetLanguage(spec) {
+    const count = new Map();
+    for (const t of specTexts(spec)) {
+        const l = detectLanguage(t.text);
+        if (l)
+            count.set(l, (count.get(l) ?? 0) + 1);
+    }
+    const [top] = [...count].sort((a, b) => b[1] - a[1]);
+    return top && top[1] >= 2 ? top[0] : undefined;
+}
+const DOCUMENT_DIRS = ['document-templates', 'esign-templates'];
+const FORM_DIRS = ['request-types', 'webforms', 'clm-eforms'];
+/**
+ * The forms follow the documents' language (review of real builds, 22 Dec 2026: a bundle with French documents had an
+ * English request form and no `language`; the SC had it built again). On the project's own assets:
+ * - an asset that reads as a language the manifest's `language` does not name is refused (no `language` means English);
+ * - with several languages named, a form in another language than the bundle's documents is a warning.
+ */
+export function documentLanguageProblems(language, used, own) {
+    const r = { errors: [], warnings: [] };
+    const named = [language ?? []].flat().map((n) => findLanguage(n)).filter((l) => !!l);
+    const read = used.filter((u) => own(u.dir, u.id)).map((u) => ({ ...u, l: assetLanguage(u.spec) })).filter((u) => !!u.l);
+    // With a `language`, languageErrors already holds every asset to it.
+    if (!named.length)
+        for (const u of read)
+            if (u.l !== ENGLISH)
+                r.errors.push(`${u.dir}/${u.id} reads as ${languageName(u.l)}, and the manifest has no "language": set "language": "${languageName(u.l)}". Then write the forms, request types, messages and status names in ${languageName(u.l)} too: they follow the documents' language`);
+    const docs = [...new Set(read.filter((u) => DOCUMENT_DIRS.includes(u.dir)).map((u) => u.l))];
+    if (named.length > 1 && docs.length === 1)
+        for (const u of read)
+            if (FORM_DIRS.includes(u.dir) && u.l !== docs[0])
+                r.warnings.push(`${u.dir}/${u.id} is in ${languageName(u.l)}, and the documents are in ${languageName(docs[0])}: a form follows the documents' language. Write it in ${languageName(docs[0])}, unless the user asked for ${languageName(u.l)}`);
+    return r;
+}
 /** A signature block prints its captions in the document's language: each one the language words differently from English. */
 function captionErrors(at, dt, lang) {
     if (lang === ENGLISH || !hasSignBlock(dt))

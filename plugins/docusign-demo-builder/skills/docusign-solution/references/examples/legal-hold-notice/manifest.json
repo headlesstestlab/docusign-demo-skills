@@ -5,6 +5,8 @@
     "name": "Fontara",
     "legalName": "Fontara, Inc."
   },
+  "tailoring": { "country": "US", "locale": "en-US", "pack": "us", "source": "skill" },
+  "region": { "country": "United States", "currency": "USD", "dateFormat": "MM/dd/yyyy" },
   "description": "Legal opens a Legal Hold Request in Agreement Desk: it is owned, given a status and a due date. For each custodian, Legal starts the notice workflow (or, for many custodians at once, bulk sends the hold notice document template with the bundle's list, one row per custodian): the hold notice is generated, the custodian signs to acknowledge it, and legal ops hears whether they did. A monthly schedule reminds legal ops to re-send notices for open holds.",
   "workflows": [
     "legal-hold-intake",

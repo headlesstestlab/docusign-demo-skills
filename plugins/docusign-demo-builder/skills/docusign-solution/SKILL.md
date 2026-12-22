@@ -1,8 +1,8 @@
 ---
 name: docusign-solution
-description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
+description: Plans and builds a complete Docusign solution from a short business-process description - the uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one asset (two workflows count), which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.21.5"
+  version: "v2026.12.22.2"
 ---
 
 # Docusign solution builder
@@ -36,20 +36,33 @@ Do this before you plan or write a file. Details: `references/tailoring.md`.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
 8. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
 
+## Rules for every build
+
+These come from real builds. Examples: `references/build-rules.md`.
+
+- **Right skill.** One process is one bundle, never several single-asset hand-offs.
+- **Customer and country.** Ask once for both when you do not have them. The manifest always has `customer`, `tailoring` and `region`.
+- **Names.** Every name you create starts with the customer's name. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
+- **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people.
+- **Custom fields.** Reuse the library's and the account's fields. Before more than 3 new ones, list them and ask. Write the yes in `approvedNewFields`.
+- **Language.** Forms and request types are in the documents' language.
+- **Run record.** Start it with `node scripts/run-record.mjs start <project>`. Add each later request with `node scripts/run-record.mjs ask <project> "<their words>"`.
+
 ## Workflow
 
-**Run record.** At the start, write `<project>/run.json`: `{ "schema": "run/v1", "surface": "desktop|web|code|cowork|unknown",
-"startedAt", "endedAt": "", "prompt": "<the first request, verbatim>", "followUps": [], "questions": [], "assumptions":
-{ "customer", "industry", "region", "baseStory", "notes": [] }, "workarounds": [] }` (ISO times read from the clock: `date -u +%Y-%m-%dT%H:%M:%SZ`). As the run goes, append each
-question you ask with the answer (`{ "question", "answer" }`, verbatim) and each later instruction to `followUps`; fill
-`assumptions` once decided; add each workaround when it happens. The compile adds the rest and puts it in the bundle.
+**Run record.** Start it first: `node scripts/run-record.mjs start <project> --surface desktop|web|code|cowork|unknown`.
+It writes `<project>/run.json` with the clock's time. Write the first request into `prompt`, verbatim. As the run goes,
+append each question with its answer to `questions` (`{ "question", "answer" }`), fill `assumptions` (`customer`,
+`industry`, `region`, `baseStory`, `notes`), and add each workaround. A later request: `run-record.mjs ask` (Rules).
+The compile adds the rest, puts it in the bundle, and warns when the bundle changed and the record did not.
 
 ### 1. Read the prompt
 Pin down: how it starts, who fills in what, which documents, who approves and in what order, who signs, where AI
 is wanted, who is told at the end, the platform (IAM or CLM).
 
-**The tailoring answers**: write the manifest's `customer` (`references/solution-spec.md`), `region`, `tailoring` and, for a
-language other than English, `language` (`references/planning.md` §8). The compile refuses what disagrees.
+**The tailoring answers**: always write the manifest's `customer` (`references/solution-spec.md`), `tailoring` and
+`region` (`node scripts/tailoring.mjs --country <ISO>` prints both), and for a language other than English, `language`
+(`references/planning.md` §8). The compile refuses a manifest without them, and what disagrees.
 
 ### 2. Plan the asset set
 Follow `references/planning.md` table by table: platform → start → data source → documents → approvals → AI →
@@ -64,8 +77,8 @@ notifications. Each row names the spec shape that builds it. Look every need up 
 **Ask with the tailoring questions** (same message) when the prompt leaves out the people (who approves, who
 countersigns: names and emails), the account (CLM users, folders, attributes) or the wording of a document the
 customer owns. Give each a default and **wait for the answer**. Build with placeholders only when the user says so, or
-does not know yet. A new request field is a permanent account field: reuse a library one (`references/library.md`) or
-list it here. Ask only what changes a file (`references/questions.md`); the defaults in `references/planning.md` §8
+does not know yet. A new request field is a permanent account field: reuse a library one (`references/library.md`), or
+list it here (over 3 new ones: Rules). Ask only what changes a file (`references/questions.md`); the defaults in `references/planning.md` §8
 settle the rest.
 
 ### 4. Write the specs and the manifest
@@ -94,12 +107,9 @@ headless Chrome or Chromium. A document filled from answers stays a document tem
 each showing an asset kind or pattern once. Read one only for a pattern it shows; never copy an answer for a
 prompt it does not fit.
 
-**Demo papers** (what a demo files for the triage to score): write each in
-full as a `.docx` in `<project>/papers/` and list it in the manifest's `papers` (`expect`: the verdict, `clauses`: the
-sections the triage scores, `parties`: the legal names). Story files carry the story's own papers in `papers/`: tailor
-those, keep their full structure. The compile warns
-on a thin paper (`WARNING papers: …`; `references/solution-spec.md`) and still builds.
-Fix each paper it names, then compile again.
+**Demo papers** (what a demo files for the triage to score): write each in full as a `.docx` in `<project>/papers/`
+and list it in the manifest's `papers` (`references/solution-spec.md`). Story files carry the story's papers: tailor
+those, keep their full structure. The compile warns on a thin paper and still builds: fix it, then compile again.
 **The bundle .zip carries the papers** (`papers/`). Tell the user: Load what Claude made checks them, and
 the user files each one.
 
@@ -111,8 +121,11 @@ The rules that break solutions most often (the compiler refuses most of them):
 - An agent never travels in a package: list it in `agents`, and every agent a workflow runs must be there.
 - Two workflows that both open the same request type: list it in `sharedRequestTypes`; the first one with a
   Create a Request carries it.
-- A request number cannot be branched on: give the intake a band dropdown.
-- Approval steps exist only under a request start; elsewhere use a decision web form for the approver.
+- A request FORM cannot show or hide by amount: give the intake a band dropdown. A workflow under a request-submitted
+  start can branch on a request's Number or Currency field (`if: { field, gt }`).
+- Approval steps exist only under a request start; elsewhere use a decision web form for the approver. Every approval
+  needs an `if: { approved }` after it: the compile refuses one without (a rejection would stop the run).
+- Signing the reviewed paper: one pattern, `references/build-rules.md` §8. Never a signature page in its place.
 - **An approver is never a placeholder** (`@example.com`; the compiler refuses it: Load what Claude made cannot match it, and the
   approval waited on nobody). Ask for the real person; when the user says to build anyway, an approver is
   `{ "user": "presenter" }` (whoever loads the bundle approves live: the demo default) or a `{ "group": "<role>" }`. Mode
@@ -147,9 +160,9 @@ node <skill-dir>/scripts/compile.mjs <project>/manifest.json [--account <project
 ```
 It compiles every asset, checks every file against the product's schemas, each workflow's required drawer
 fields and export-key parity, and every gap (a gap on a proven capability is refused: build it). **ERROR**
-lines mean nothing was written: fix the specs and run again. Pass every **WARNING** to the user (custom fields an
-import creates are account-wide and only an admin can delete them by hand; the README lists the not-yet-proven
-capabilities too). Also pass on:
+lines mean nothing was written: fix the specs and run again. Pass every **WARNING** to the user (the README lists the
+not-yet-proven capabilities too). Also pass on:
+- the **FOOTPRINT** lines: the new permanent custom fields, the statuses against the cap of 30, each workflow's size;
 - the **CONFIRM** lines: the account prerequisites (connected apps the workflows use, Docusign Connect for event and
   schedule starts, CLM account settings for the CLM step kinds, notary, tab order, …);
 - the **ACCOUNT SETTING** lines: each eSignature setting a template needs and who can turn it on (an account admin,
@@ -159,7 +172,9 @@ Refused by the compiler, so plan around them: a markdown table in agent instruct
 recipients, or text to an in-person signer or witness; a template-linked web form on a template with an in-person,
 witness or notary role; CLM names with `/ \ : * ? " < > |` or over the limits, attribute values over 400 characters,
 a CLM loop past 10,000 activities, a CLM workflow name the account already has. Not built by these skills: Agreement
-Manager worksheets (made in the product), notary tabs, conditional routing, a template password and signer markup.
+Manager worksheets (made in the product), notary tabs, conditional routing, a template password and signer markup;
+seed agreements in Agreement Manager, reports and dashboards, escalation, delegation, currency conversion and
+visibility by team (`references/build-rules.md` §11 says what to do for each).
 
 **Never delete or edit a gap, a prerequisite or a warning to change what the README says.** A gap you built
 anyway (a compiled-unproven setting) keeps its entry with `instead` starting "built: …": the README lists it as
@@ -187,30 +202,16 @@ what each upload creates, and the **Not built** list with its alternatives. **Co
 proven" lists from this compile's README** (its "Not built" and "Built, not yet proven live" sections) and its
 WARNING lines, never from memory or the references: a capability proven since is not listed there, and saying it
 is unproven misleads the customer. For a region, also pass on the README's
-"Region: what Docusign keeps as it is" list (shared dropdown options and status names stay English; web-form controls
-follow each person's Docusign language; Agent Studio is documented for North America and English only; Docusign's own
-screens follow the presenter's My Preferences ▸ Regional Settings). Point them at the bundle's
+"Region: what Docusign keeps as it is" list. Point them at the bundle's
 `README.md` for the upload order, the upload path of each file and the prerequisites to confirm first.
-**Demo Hydrator** (Build with Claude ▸ Load what Claude made) takes this `.zip` as it is: it previews what each upload creates
-on the connected account, loads them in the README's order, and Undo deletes them; its "Load as test copies" prefixes
-every name. Never upload, publish or run anything for them unless they ask and confirm, file by file.
-
-**Salesforce:** an eSignature for Salesforce envelope template built for Gen (AutoPlace anchors) names its Nth
-signer's role `Signer <N>`; any other role name (Customer, Counterparty) reaches the signer with no tabs. Check
-every signer's tabs on a test send.
-
-**Gallery repo only** (the deploy tooling behind these compilers, not this skill): `deploy-scenario` reads the account
-first and prints a plan: the connected apps each workflow needs (a missing one is refused before any write), the custom
-fields to create (`--create-custom-fields`, once, before any import), the signing groups (`--create-signing-groups`)
-and the eSignature account settings (on / CAN TURN ON / NEEDS DOCUSIGN; `--enable-account-settings`, `--settings-only`).
-Its Test accounts are `DS_ACCOUNT=test1…testdiff`; every write is ledgered and the account name checked first.
+Never upload, publish or run anything for them unless they ask and confirm, file by file.
 
 ## Hand-off (always the last step)
 
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
-1. **Say the story.** If the user gave you a demo story's files (a `<id>-story-files` folder or .zip from Demo Hydrator), set `"basedOnStory": "<id>"` in the manifest before you compile. The id is the `id` in its `story.json`. solution.json and the README then carry it, and Load what Claude made shows the story. Give every item a name for the customer, for example "Cascadia Third Party Paper Triage" (not "Third Party Paper Triage"). An account with the story set up already has the story's names, and a second item of one arrives as "<name> (2)". The customer must not read the story's company (Fontara) anywhere. A question whose options name it is a shared account field with a fixed list: leave it out.
+1. **Say the story.** If the user gave you a demo story's files (a `<id>-story-files` folder or .zip from Demo Hydrator), set `"basedOnStory": "<id>"` in the manifest before you compile. The id is the `id` in its `story.json`. solution.json and the README then carry it, and Load what Claude made shows the story. Set it also when a library story was only your pattern. The ids are in `references/stories.md`. Give every item a name for the customer, for example "Cascadia Third Party Paper Triage" (not "Third Party Paper Triage"). An account with the story set up already has the story's names, and a second item of one arrives as "<name> (2)". The customer must not read the story's company (Fontara) anywhere. A question whose options name it is a shared account field with a fixed list: leave it out.
 2. **Name it** `<customer>-<process>-bundle.zip` (lowercase words and hyphens, for example `john-deere-vendor-onboarding-bundle.zip`). Never a bare name such as `bundle.zip`.
 3. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-bundle.zip <files>` with the bundle .zip the compile wrote. It only copies the bundle, under this name, to where the user gets files. In Cowork,
    add `--to <folder>` for the folder the user selected.
@@ -226,16 +227,11 @@ Write each line the user reads (this block, a question, an error) to `references
    **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there.
 
 ## Files
-- `scripts/compile.mjs`: manifest + project folder → bundle `.zip`, with every check (and the ACCOUNT SETTING lines).
-- `scripts/lib/`, `scripts/docs/`, `scripts/assets/`: the compilers and their data, generated from the gallery
-  repo; don't edit them.
-- `references/planning.md`: the decision table, defaults and the gap rule.
-- `references/account-binding.md`: your account's id and Salesforce / CLM connections for connected-app steps (without them a package carries placeholders: set your Salesforce connection first).
-- `references/solution-spec.md`: every manifest key, the bundle, the prerequisites.
-- `references/capabilities.md` (`.json`): every product capability and its status.
-- `references/questions.md`: questions that change the output, with defaults.
-- `references/specs/`: the spec reference of each asset kind.
-- `references/library.md`: the worked examples (what each shows) and the library specs they compile from
-  (`references/library/`).
-- `references/examples/`: worked prompt → manifest answers, each with the hash of the bundle the gallery compiles
-  (`evals/selftest.mjs` checks it).
+- `scripts/compile.mjs`: manifest + project folder → bundle `.zip`, with every check. `scripts/lib/`, `scripts/docs/`
+  and `scripts/assets/` are generated from the gallery repo: don't edit them.
+- `references/planning.md`: the decision table, defaults and the gap rule. `references/build-rules.md`: the rules from
+  real builds, with an example each, and what cannot be built.
+- `references/solution-spec.md`: every manifest key. `references/capabilities.md` (`.json`): every capability and its status.
+- `references/account-binding.md`: your account's id and Salesforce / CLM connections (set your Salesforce connection first).
+- `references/questions.md`, `references/specs/`, `references/library.md` (the worked examples and library specs).
+- `references/examples/`: worked answers (`evals/selftest.mjs` checks them).

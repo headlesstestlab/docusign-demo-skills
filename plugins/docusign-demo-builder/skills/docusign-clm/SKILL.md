@@ -2,7 +2,7 @@
 name: docusign-clm
 description: Builds Docusign CLM (Contract Lifecycle Management, formerly SpringCM) assets as files - Advanced Workflows as the designer's Import JSON (approvals, decisions, external review, signature, doc generation, child workflows, XPath on Params, attribute updates, folder moves), Doc Gen forms with their Word template, and classic eForms as HTML with attributes, show-if rules and the workflow each submit starts. Use it for anything that runs inside CLM - a CLM workflow, CLM intake or eForm, Doc Launcher or doc-gen form, a contract request, filing or metadata update in CLM - even if they only describe the process. Not for Workflow Builder (IAM) or Agreement Desk - use docusign-solution, docusign-workflow or docusign-request-type.
 metadata:
-  version: "v2026.12.21.4"
+  version: "v2026.12.22.2"
 ---
 
 # Docusign CLM builder
@@ -47,6 +47,18 @@ Do this before you plan or write a file. Details: `references/tailoring.md`.
    Then stop. Build nothing until the user approves or edits the rows.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
 8. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
+
+## Rules for every build
+
+These come from real builds. Examples: `references/build-rules.md`.
+
+- **Right skill.** This skill builds CLM assets. Stop when the process runs in Workflow Builder or Agreement Desk. Say so, and build it with docusign-solution.
+- **Customer and country.** Ask once for both when you do not have them.
+- **Names.** Every name you create starts with the customer's name. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
+- **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people.
+- **Custom fields.** Reuse the library's and the account's fields. Before more than 3 new ones, list them and ask.
+- **Language.** Forms and request types are in the documents' language.
+- **Run record.** Start it with `node scripts/run-record.mjs start <project>`. Add each later request with `node scripts/run-record.mjs ask <project> "<their words>"`. Pass `--run <project>/run.json` to the hand-off.
 
 ## Workflow
 
@@ -220,9 +232,10 @@ Do this every time you finish, without being asked: the user must never have to 
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<process>-clm.zip` (lowercase words and hyphens, for example `acme-contract-intake-clm.zip`). Never a bare name such as `bundle.zip`.
-2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-clm.zip --customer '{"name":"Acme"}' <files>` with the folder the compile wrote (--out-dir). In Cowork,
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-clm.zip --customer '{"name":"Acme"}' --run <project>/run.json <files>` with the folder the compile wrote (--out-dir). In Cowork,
    add `--to <folder>` for the folder the user selected.
    `--customer` is the customer answer as JSON: `{ "name", "legalName"?, "shortNames"?: [], "domain"? }`. Only name is required.
+   `--run` is the run record (Rules for every build). Fix each WARNING it prints, then run it again.
 3. **Share only this .zip**, never the files in it one by one:
    - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
      file only in your workspace (`/home/claude/…`) cannot be downloaded;

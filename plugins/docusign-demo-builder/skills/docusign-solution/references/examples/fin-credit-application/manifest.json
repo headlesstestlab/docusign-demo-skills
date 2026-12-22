@@ -5,6 +5,9 @@
     "name": "Fontara",
     "legalName": "Fontara, Inc."
   },
+  "tailoring": { "country": "US", "locale": "en-US", "pack": "us", "source": "skill" },
+  "region": { "country": "United States", "currency": "USD", "dateFormat": "MM/dd/yyyy" },
+  "approvedNewFields": ["C_CreditApplicantEin", "C_CreditApplicantName", "C_CreditGuarantee", "C_CreditLimitRequested"],
   "description": "A new B2B customer applies for credit terms on the website. The application is generated and signed by the applicant; over $50,000 a guarantor signs the personal guarantee too. Once signed, an Agreement Desk request is opened and the Credit Team approves or declines it; the outcome is the request's status.",
   "workflows": [
     "credit-application-intake",

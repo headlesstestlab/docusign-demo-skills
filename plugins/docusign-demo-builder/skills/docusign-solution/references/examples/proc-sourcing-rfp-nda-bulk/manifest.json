@@ -5,6 +5,8 @@
     "name": "Fontara",
     "legalName": "Fontara, Inc."
   },
+  "tailoring": { "country": "US", "locale": "en-US", "pack": "us", "source": "skill" },
+  "region": { "country": "United States", "currency": "USD", "dateFormat": "MM/dd/yyyy" },
   "description": "25 suppliers each sign the one-signer bid NDA, sent by Bulk Send from the bundle's RFP Bid NDA template. When an NDA is completed, a workflow From an Event (Envelope Completed, template = the RFP Bid NDA) emails that supplier the RFP pack link.",
   "esignTemplates": [
     "rfp-bid-nda"

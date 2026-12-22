@@ -5,6 +5,8 @@
     "name": "Fontara",
     "legalName": "Fontara, Inc."
   },
+  "tailoring": { "country": "US", "locale": "en-US", "pack": "us", "source": "skill" },
+  "region": { "country": "United States", "currency": "USD", "dateFormat": "MM/dd/yyyy" },
   "description": "The principal signs a power of attorney in a Docusign Notary session (remote online notarization). Notary recipients and fields are not modelled, and the library holds no power of attorney template, so the bundle lists the eSignature setup.",
   "prerequisites": [
     "Docusign Notary on the account, with a commissioned notary (your own or Docusign's notary network).",

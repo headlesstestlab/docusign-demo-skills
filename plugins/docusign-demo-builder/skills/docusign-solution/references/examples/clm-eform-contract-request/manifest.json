@@ -5,6 +5,8 @@
     "name": "Fontara",
     "legalName": "Fontara, Inc."
   },
+  "tailoring": { "country": "US", "locale": "en-US", "pack": "us", "source": "skill" },
+  "region": { "country": "United States", "currency": "USD", "dateFormat": "MM/dd/yyyy" },
   "description": "A classic CLM eForm for contract requests: counterparty, entity and business unit as CLM attributes (searchable), request type, agreement type, value, date and purpose as form answers, and the counterparty's draft, shown and required only when the paper is theirs. Each submit starts the CLM workflow Contract Request to Legal, which emails the request to Legal with the answers.",
   "clmWorkflows": [
     "contract-request-to-legal"

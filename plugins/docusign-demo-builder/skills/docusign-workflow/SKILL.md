@@ -1,8 +1,8 @@
 ---
 name: docusign-workflow
-description: Builds one Docusign Workflow Builder (formerly Maestro) workflow as an Import Workflow .zip - steps, approvals, parallel reviews, branches, identity checks and the start (link, Salesforce Flow, API call, envelope event or schedule), with optional upload in the user's signed-in browser. Use it when the request is only the automation and every document already exists or is uploaded at send time - notify people when an envelope completes or is declined, route a contract through a chain of approvers (any number, in order or in parallel), send a PDF a system already produced, have someone upload a file for another to acknowledge, a scheduled reminder or report. Not when a document, agreement, form, request type or AI agent must be built as well (a policy to acknowledge, an agreement with deal data, an intake form) - use docusign-solution.
+description: Builds one Docusign Workflow Builder (formerly Maestro) workflow as an Import Workflow .zip - steps, approvals, parallel reviews, branches, identity checks and the start (link, Salesforce Flow, API call, envelope event or schedule), with optional upload in the user's signed-in browser. Use it when the request is only the automation and every document already exists or is uploaded at send time - notify people when an envelope completes or is declined, route a contract through a chain of approvers (any number, in order or in parallel), send a PDF a system already produced, have someone upload a file for another to acknowledge, a scheduled reminder or report. Not when the process needs more than one workflow (stages chained by request status), or a document, agreement, form, request type or AI agent built as well (a policy to acknowledge, an agreement with deal data, an intake form) - use docusign-solution.
 metadata:
-  version: "v2026.12.21.4"
+  version: "v2026.12.22.2"
 ---
 
 # Docusign workflow builder
@@ -41,7 +41,12 @@ against the live product, so **never write the definition or the package by hand
 - **AI-agent steps** (`agent`) name an agent that must already be published in the importing
   account. Leave them out, and suggest adding the agent in the builder after import.
 
-Tell the user about these limits when the request needs them; `compile.mjs` refuses both anyway.
+- **More than one workflow**, or a workflow with a new document, form or agent: that is a solution. Use
+  docusign-solution, which also writes the README, the prerequisites and the list of what is not built.
+- **Escalation, delegation, reminders for a waiting approval, currency conversion, reports**: no step does these
+  (`references/build-rules.md` §11 says what to do for each).
+
+Tell the user about these limits when the request needs them; `compile.mjs` refuses the first two anyway.
 
 ## Tailor it (before you build)
 
@@ -60,6 +65,18 @@ Do this before you plan or write a file. Details: `references/tailoring.md`.
    Then stop. Build nothing until the user approves or edits the rows.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
 8. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
+
+## Rules for every build
+
+These come from real builds. Examples: `references/build-rules.md`.
+
+- **Right skill.** This skill builds ONE workflow whose documents and forms exist already. Stop when the request needs a second workflow, a new document or form, a new request type or an agent. Say so, and build it all with docusign-solution.
+- **Customer and country.** Ask once for both when you do not have them.
+- **Names.** Every name you create starts with the customer's name. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
+- **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people.
+- **Custom fields.** Reuse the library's and the account's fields. Before more than 3 new ones, list them and ask.
+- **Language.** Forms and request types are in the documents' language.
+- **Run record.** Start it with `node scripts/run-record.mjs start <project>`. Add each later request with `node scripts/run-record.mjs ask <project> "<their words>"`. Pass `--run <project>/run.json` to the hand-off.
 
 ## Workflow
 
@@ -109,6 +126,8 @@ The rules that break workflows (the compiler refuses most violations):
 - **One document per send:** each `generate` is followed by its own `sign`.
 - **`{{merge}}` text** works only in certain fields: email subject and body, confirm title, invite
   subject, request titles and messages. It is refused elsewhere.
+- **Every approval has an `if: { "approved": "<its title>" }` after it.** Without one, a rejection stops the run; the
+  compiler refuses it.
 - **Limits:** at most 15 cases per `switch`, 2–15 lanes per `parallel`, and at most 2 parallels per
   workflow with one participant per lane. A status name is 40 characters at most. No email or
   createRequest after an Agreement Desk start.
@@ -154,9 +173,10 @@ Do this every time you finish, without being asked: the user must never have to 
 Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<process>-workflow.zip` (lowercase words and hyphens, for example `acme-contract-approval-workflow.zip`). Never a bare name such as `bundle.zip`.
-2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-workflow.zip --customer '{"name":"Acme"}' <files>` with the workflow .zip the compile wrote. In Cowork,
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-workflow.zip --customer '{"name":"Acme"}' --run <project>/run.json <files>` with the workflow .zip the compile wrote. In Cowork,
    add `--to <folder>` for the folder the user selected.
    `--customer` is the customer answer as JSON: `{ "name", "legalName"?, "shortNames"?: [], "domain"? }`. Only name is required.
+   `--run` is the run record (Rules for every build). Fix each WARNING it prints, then run it again.
 3. **Share only this .zip**, never the files in it one by one:
    - the Claude app, claude.ai: share it with your file-sharing (present files) tool, so the chat shows a file card. A
      file only in your workspace (`/home/claude/…`) cannot be downloaded;

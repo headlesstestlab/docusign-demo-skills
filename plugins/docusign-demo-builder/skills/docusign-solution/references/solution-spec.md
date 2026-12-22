@@ -78,6 +78,7 @@ bundle and never written twice:
 | `tailoring` | `{ country, locale, pack, libraryVersion?, source }` | the location pack country the bundle is tailored for, and where the values came from. With it, `region` is required and must agree with the pack. See *Tailoring* below |
 | `language` | a name or a list | the language the bundle is written in: `German`, `Spanish`, `Portuguese (Brazil)`, `French`, `French (Canada)`, `Italian`, `Dutch`, `Japanese` (English: leave out). See *Language* below |
 | `gaps` | `[{ need, capability?, instead?, onRequest? }]` | what the customer asked for that no compiler builds: the need in their words, the `docs/capabilities.json` id, and what the bundle does instead. `onRequest: true` is for what the user chose to leave out ("keep it small"): the README lists it under "Left out on request", and its capability is not checked. The check refuses a gap whose capability is unknown or `proven` (build it instead), and warns on `compiled-unproven`. The README lists them under "Not built"; a gap whose `instead` starts with "built" ("built: …", a `compiled-unproven` setting that was used) is listed under "Built, not yet proven live" instead, beside every capability the bundle's specs use that is `compiled-unproven` (one line each, with the asset; the check's warning names the same ones). The check warns when a step's wording states a not-built gap as done. |
+| `approvedNewFields` | custom field names | the NEW permanent custom fields the user said yes to (`["C_AlderbrookVendorTier"]`). The skills' compile refuses more than 3 new fields unless each one is listed. See *What stays on the account* below |
 
 A **ref** is a library spec id (`"third-party-paper-triage"`) or an inline spec: `{ "id": "my-triage", "spec": { … } }`.
 An inline id must not be a library id. An inline workflow may use inline request types, web forms, templates and
@@ -161,6 +162,41 @@ settings must agree: a web form's `locale`, each eSignature recipient's `message
 `signBlockLabels` of every document with signature blocks. A library asset the bundle reuses as it is gets a warning.
 `test/languages.test.ts` is the regression case.
 
+**What stays on the account (`footprint`).** solution.json carries a derived, optional top-level key (not a manifest key:
+the compile writes it; a bundle from before 22 Dec 2026 has none, so a reader treats it as optional):
+
+```json
+"footprint": {
+  "customFields": { "new": ["C_AlderbrookVendorTier"], "reused": ["C_DeskDataClass", "C_IntakeContractAmount"] },
+  "statuses": { "created": 4, "reused": 1, "cap": 30 },
+  "workflowSizePct": { "Alderbrook Vendor MSA Review": 42, "Alderbrook Vendor Negotiation": 17 }
+}
+```
+
+- `customFields.new`: the custom fields the imports add that are not the demo library's, by name, sorted. Each stays on
+  the account for good. `customFields.reused`: the library's fields the bundle binds (an account with the library has
+  them; on another account the import adds these too). Both cover every request type, carried or standalone.
+- `statuses.created` / `reused`: how many request statuses the imports create and reuse; `cap` is the account's limit (30).
+  The names are in the top-level `statuses`. The account's live count is not known at build time.
+- `workflowSizePct`: each workflow's size as a whole percent of the step limit (`workflowSize` of 750, floor), by the
+  workflow's name as the import creates it. The builder warns from 60% and publish refuses 100%.
+
+The README prints it as "What stays on your account", and the skill's compile as `FOOTPRINT` lines. A bundle that
+adds more than 3 new custom fields (`NEW_FIELD_ASK`) is refused by the skills' compile until each one is in the
+manifest's `approvedNewFields`: Claude asks the user first, with the list (review of real builds, 22 Dec 2026).
+
+**The skills' compile (`strict`).** `checkSolution` with `strict: true` is a real build for a customer
+(`src/skill-rules.ts`, from the review of 15 real builds, 22 Dec 2026). It refuses: a manifest with no `tailoring`
+(so `customer`, `tailoring` and `region` are always written); a created name that does not carry the customer's name
+or a short name (`namePrefix` settles all of them; the library's own company is exempt); more than 3 new custom fields
+without `approvedNewFields`; an asset in a language the manifest's `language` does not name. Every caller refuses: an
+approval whose outcome no rule reads (it was a warning); a name that ends like a copy ("(2)", "v2", "- copy"); a gap on
+`workflow.step-setting.send-envelope-request-documents-picker` whose `instead` is not the standard text (the README
+then adds the hand step "Sign the reviewed paper"). Every caller warns: an address at the customer's own domain in any
+spec; a base story named in run.json with no `basedOnStory`; a form in another language than the documents; a bundle
+that changed since the last compile while run.json's followUps, questions and workarounds did not
+(`<project>/.run-state.json` holds the last state).
+
 **Customer.** Every bundle and hand-off a skill builds records its customer (2026-12-14), so Demo Hydrator's
 name check looks for that customer's names only. The shape (`src/customer.ts`):
 
@@ -172,7 +208,9 @@ name check looks for that customer's names only. The shape (`src/customer.ts`):
 when the user gave one, `shortNames` other names the customer goes by, `domain` a lowercase host (no scheme or path). Unknown
 keys and empty strings are refused. A bundle carries it as solution.json's top-level `customer`. A single-asset hand-off
 (`scripts/handoff.mjs --customer '<json>'`, `src/skill-handoff-zip.ts`) carries it as `customer.json` at the zip's top:
-`{ "customer": { … } }`; an import package handed over alone goes in as `01-<name>.zip` beside it. The skills' compile
+`{ "customer": { … } }`; an import package handed over alone goes in as `01-<name>.zip` beside it. With
+`--run <project>/run.json` the zip also carries `run.json` at its top (schema `run/v1`, finished as the bundle's is;
+`built` lists the numbered files); without it `handoff.mjs` prints a WARNING. The skills' compile
 (`checkSolution` with `requireCustomer`) and `handoff.mjs` refuse a build without it; a bundle from before 2026-12-14 has none.
 
 **Tailoring.** A bundle records the location pack country it is tailored for (localization plan, phase 1, 2026-12-22; `src/solution-tailoring.ts`), so Demo Hydrator runs the same company check on a bundle as on its own copies:
