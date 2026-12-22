@@ -31,6 +31,7 @@ import { NAME_LIMITS } from './names.mjs';
 import { compileEform, eformSheet } from './clm-eform-spec.mjs';
 import { checkBytes } from './asset-schemas.mjs';
 import { makeZip, readZip } from './zip.mjs';
+import { paperKind } from './paper-check.mjs';
 import { deskSettingsSheet, validateDeskSettings } from './desk-settings.mjs';
 import { SPEC_DIRS, capabilitiesUsedBy } from './capabilities.mjs';
 import { findLanguage, languageProblems, LANGUAGES } from './languages.mjs';
@@ -98,6 +99,15 @@ const REGION_LIMITS = [
     '- **Docusign\'s own screens** (Created dates, timelines, lists, the time zone, amounts on a request) follow the signed-in person\'s profile, not the browser: set **My Preferences ▸ Regional Settings** (language, date and time format, time zone, currency format) on the demo user before the demo (newer profiles: Manage Profile ▸ Language & Region; [Docusign help: Preferences and Settings](https://support.docusign.com/s/document-item?language=en_US&bundleId=jux1643235969954&topicId=kde1578456454912.html)).',
     '- **Dates** are written with slashes (dd/MM/yyyy): Docusign\'s forms and templates offer no dd.MM.yyyy format.',
     '- **Date Signed** prints in the sending account\'s format, whatever the signer\'s language (12/10/2026 on a US account, 2026-12-10 language proof): an admin sets it in eSignature Settings ▸ Signing Settings ▸ Document Formatting before a demo outside the US. Docusign\'s emails and signing page follow each recipient\'s language.',
+];
+/**
+ * What the README tells the user about the papers in the bundle. Load what Claude made checks them; it does not file
+ * them (22 Dec 2026). When a load files them, change the last sentence here.
+ */
+export const PAPERS_SAY = [
+    'The papers of the demo are in the `papers/` folder of this .zip.',
+    'Demo Hydrator\'s Load what Claude made checks each one: the company\'s names, the money and the dates.',
+    'The load does not file them. File each paper yourself where the demo needs it.',
 ];
 /** A region whose fields differ from the US defaults: its README says what Docusign keeps as it is. */
 export const nonUsRegion = (r) => !!r && (r.currency !== 'USD' || r.dateFormat !== 'MM/dd/yyyy' || (r.numberFormat ?? '1,234.56') !== '1,234.56');
@@ -537,6 +547,35 @@ function refuseMadeUpValues(id, v) {
     if (fake)
         throw new Error(`${id}: account values: the directory user ${fake.email} is not a real account user — a directory holds the account's own users; without one each person compiles to a placeholder the README names`);
 }
+/** A manifest paper's path in the project folder: a bare `<name>.docx` is `papers/<name>.docx`. */
+export const paperPath = (file) => (/[\\/]/.test(file) ? file : `papers/${file}`);
+/**
+ * The papers a bundle carries (2026-12-22): each paper the manifest lists that is in the project folder, then
+ * every other paper in `<project>/papers/` (the ones the paper check reads, listed or not), as `papers/<its file name>`, with its solution.json entry { file, kind?, parties? }. The answer key (`expect`, `clauses`)
+ * stays in the manifest. A paper that fails the paper check is carried too; one that is not in the folder is not.
+ */
+export function carriedPapers(s, project) {
+    const out = { files: [], entries: [] };
+    if (!project)
+        return out;
+    const listed = (s.papers ?? []).filter((p) => typeof p.file === 'string');
+    const dir = path.join(project, 'papers');
+    const loose = fs.existsSync(dir) ? fs.readdirSync(dir).sort().filter((f) => !f.startsWith('.') && paperKind(f) && !listed.some((p) => path.normalize(paperPath(p.file)) === path.join('papers', f))) : [];
+    for (const p of [...listed, ...loose.map((f) => ({ file: `papers/${f}` }))]) {
+        if (!/\.docx$/i.test(p.file))
+            continue;
+        const src = path.join(project, paperPath(p.file));
+        if (!fs.existsSync(src) || !fs.statSync(src).isFile())
+            continue;
+        const file = `papers/${path.basename(src)}`;
+        if (out.files.some((f) => f.path.toLowerCase() === file.toLowerCase()))
+            throw new Error(`${s.id}: papers: two papers are named ${path.basename(src)} — the bundle holds them in one folder, so give each its own file name`);
+        const kind = p.kind ?? paperKind(path.basename(src)) ?? undefined;
+        out.files.push({ path: file, data: fs.readFileSync(src) });
+        out.entries.push({ file, ...(kind ? { kind } : {}), ...(p.parties?.length ? { parties: p.parties } : {}) });
+    }
+    return out;
+}
 /** `roots`: folders holding `<kind>/specs/<id>.json` (default: this repo's assets/). */
 /** `builtBy`: what built the bundle, as the README names it (the script, or the docusign-solution skill). */
 /** `capabilities`: the capability map's rows; the README lists the ones the bundle uses that are not yet proven live. */
@@ -874,9 +913,13 @@ function compile(s, v, root, builtBy, caps = []) {
         throw new Error(`${s.id}: the bundle has no assets — build the nearest pattern, or say why it cannot be built as asked (notBuildable)`);
     const placeholders = placeholderPlaces(pkgs.map(({ pkg }) => ({ name: String(pkg.compiled.definition.workflowName), definition: pkg.compiled.definition })));
     const solution = resolved(s, steps, derived, wfSpecs.map((w) => w.spec), files, Object.keys(v).length > 0, { clmSteps: (s.clmWorkflows ?? []).flatMap((r) => read('clm-workflows', refId(r)).steps.map((x) => x.kind)), agreementSearch: agentSpecs.some(({ spec }) => spec.capabilities.some((c) => c === 'agreements' || c === 'parties')), obligations: agentSpecs.filter(({ spec }) => agentUsesObligations(spec)).map(({ id }) => id) }, compileWarnings, placeholders, clmFolders(s, read), clmTaskGroups(s, read));
+    // The demo papers go in the bundle (papers/), listed in solution.json: the first root is the project folder.
+    const papers = carriedPapers(s, esignDirs[0]);
+    if (papers.entries.length)
+        solution.papers = papers.entries;
     const readme = renderReadme(s, solution, steps, builtBy, unprovenUses([...used.values()], caps));
     const anchors = new Set([...steps.map((x) => GUIDE_ANCHOR[x.kind]), ...(derived.some((w) => w.statuses.created.length) ? ['request-statuses'] : []), ...[...readme.matchAll(/guides\/UPLOAD-GUIDES\.md#([a-z0-9-]+)/g)].map((m) => m[1])]);
-    const all = [{ path: 'README.md', data: Buffer.from(readme) }, { path: 'solution.json', data: json(solution) }, ...files, ...bundleGuides(anchors)];
+    const all = [{ path: 'README.md', data: Buffer.from(readme) }, { path: 'solution.json', data: json(solution) }, ...files, ...papers.files, ...bundleGuides(anchors)];
     return { id: s.id, files: all, steps, solution, readme, zip: makeZip(all.map((f) => ({ path: `${s.id}/${f.path}`, data: f.data })), BUNDLE_AT), workflows: wfFiles, specs: [...used.values()] };
 }
 function describeWorkflow(id, spec, pkg, liveIds, plan, pre, read) {
@@ -1156,8 +1199,15 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
         L.push('## Not buildable as asked', '', s.notBuildable, '');
     // A gap whose `instead` starts "built" is built, only not proven live: listed as such, never as not built (acceptance 4, bug 9).
     const isBuilt = (g) => /^built\b/i.test(g.instead?.trim() ?? '');
-    const notBuilt = (s.gaps ?? []).filter((g) => !isBuilt(g));
-    const unproven = (s.gaps ?? []).filter(isBuilt);
+    const leftOut = (s.gaps ?? []).filter((g) => g.onRequest);
+    const notBuilt = (s.gaps ?? []).filter((g) => !g.onRequest && !isBuilt(g));
+    const unproven = (s.gaps ?? []).filter((g) => !g.onRequest && isBuilt(g));
+    if (leftOut.length) {
+        L.push('## Left out on request', '', 'You asked to leave these out. Nothing here does them:', '');
+        for (const g of leftOut)
+            L.push(`- ${g.need}${g.instead ? `. Instead: ${g.instead}` : ''}`);
+        L.push('');
+    }
     if (notBuilt.length) {
         L.push('## Not built', '', 'Asked for, but no file here does it:', '');
         for (const g of notBuilt)
@@ -1187,6 +1237,9 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
         L.push('', '## Integration notes', '', ...sol.integration.map((x) => `- ${x}`));
     if (nonUsRegion(s.region) || [s.language ?? []].flat().some((n) => findLanguage(n) !== LANGUAGES[0]))
         L.push('', `## Region: what Docusign keeps as it is`, '', ...REGION_LIMITS);
+    const papers = (sol.papers ?? []);
+    if (papers.length)
+        L.push('', '## Demo papers', '', ...PAPERS_SAY, '', ...papers.map((p) => `- \`${p.file}\`${p.parties?.length ? ` (${p.parties.join(', ')})` : ''}`));
     L.push('', '## Test copies', '', ...testCopies(steps, sol));
     L.push('', '## Upload order', '');
     for (const st of steps) {
@@ -1199,7 +1252,9 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
             L.push('');
         }
     }
-    L.push('## After the uploads', '', '- Publish the workflows last. Start with the ones that others depend on. Press Review and Publish: it checks every step first. After Demo Hydrator\'s Load what Claude made, press its Publish beside each workflow. Publishing can ask for consent to the steps\' access (once per publisher).', '');
+    // Only a bundle with a workflow has something to publish last.
+    if (steps.some((x) => x.kind === 'workflow' || x.kind === 'CLM workflow'))
+        L.push('## After the uploads', '', '- Publish the workflows last. Start with the ones that others depend on. Press Review and Publish: it checks every step first. After Demo Hydrator\'s Load what Claude made, press its Publish beside each workflow. Publishing can ask for consent to the steps\' access (once per publisher).', '');
     const runs = steps.filter((x) => x.run);
     if (runs.length) {
         L.push('## Running it', '');

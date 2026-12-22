@@ -2,7 +2,7 @@
 name: docusign-ai-agent
 description: Designs a Docusign AI agent (Agent Studio, Automations ▸ Agents) and produces a validated build sheet for Agent Studio's editor - capabilities, instructions, chat starter prompts, workflow outputs and knowledge files - with optional entry in the user's signed-in browser. Use it when someone wants just the agent - a chat assistant that answers from signed agreements, or the agent of an Execute AI Agent step (triage, NDA check, obligation extraction, summaries, risk scoring) - even if they only describe what it should do. Not when the agent is one step of a process that also needs a workflow, request type or documents built - use docusign-solution.
 metadata:
-  version: "v2026.12.21"
+  version: "v2026.12.21.3"
 ---
 
 # Docusign AI agent builder
@@ -27,7 +27,7 @@ Do this before you plan or write a file. Details: `references/tailoring.md`.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
 4. **Warnings.** Say each warning that applies.
 5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
-6. **Concept check: stop and wait.** Outside the United States, start from the concept map in
+6. **Concept check: stop and wait.** For the customer's own paper, not a counterparty's. Outside the United States, start from the concept map in
    `references/location-packs/<pack>.md`. Add the legal warning.
    Then stop. Build nothing until the user approves or edits the rows.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).

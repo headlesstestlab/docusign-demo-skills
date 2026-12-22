@@ -31,6 +31,27 @@ export function packCountry(id, packs = PACKS) {
 }
 /** The Docusign number format nearest a pack's amount style: a decimal comma is 1.234,56 (France's "1 234,56 €" too). */
 export const numberFormatOf = (amount) => /,56/.test(amount) ? '1.234,56' : '1,234.56';
+const SAMPLE_DATE = new Date(Date.UTC(2026, 2, 7));
+/**
+ * The pack countries whose English documents write a date month first ("March 7, 2026"); every other writes day first
+ * ("7 March 2026"). This list MUST equal the long order of Demo Hydrator's company check (the webapp's
+ * lib/companyCheck.ts, `WRITTEN`): a bundle with the other order gets a date-order finding on load.
+ */
+export const MONTH_FIRST = ['US', 'CA', 'JP'];
+/**
+ * 7 March 2026 as a document's prose writes it for a country: in full, in the country's order. `english`: the document
+ * is in English (month first for the countries of MONTH_FIRST, day first for every other); else in the
+ * country's own language. Docusign's AI reads a numeric day-first date month-first (docs/LOCALIZATION.md), so prose
+ * never takes the numeric pattern.
+ */
+export function longDate(c, english = true) {
+    const tag = !english ? c.locale : MONTH_FIRST.includes(c.id) ? 'en-US' : 'en-GB';
+    return new Intl.DateTimeFormat(tag, { dateStyle: 'long', timeZone: 'UTC' }).format(SAMPLE_DATE);
+}
+const dateLines = (c, numeric, english) => [
+    `- Dates in sentences: write them out in full, in this order: ${longDate(c, english)}${english || longDate(c, false) === longDate(c, true) ? '' : ` (in an English document: ${longDate(c, true)})`}. Never a numeric date in a sentence.`,
+    `- Dates in tables and lists of values: ${numeric}`,
+];
 /** The manifest's `region` for a pack country: its name, currency, the date format of Docusign's fields, the number format. */
 export function regionOf(c) {
     const numberFormat = numberFormatOf(c.amount);
@@ -198,7 +219,7 @@ export function tailoringBrief(f) {
     else {
         L.push(`Country: ${c.name} (${c.id}), locale ${c.locale}, location pack ${f.pack.code} (${f.pack.reviewStatus}), library ${f.pack.libraryVersion}.`, 'Do not ask the customer or the country question again. Do not guess a format: use the values below.', '', 'Document text');
         const sym = co ? `symbol ${co.currencySymbol} ${co.symbolAfter ? 'after' : 'before'} the number, numbers ${co.numberStyle}, currency ${co.currency}` : `currency ${c.currency}`;
-        L.push(`- Amounts: ${c.amount} (${sym})`, `- Dates: ${co?.dateFormat ?? c.dates}`, `- Legal forms, the usual one first: ${c.entities.join(', ')}`);
+        L.push(`- Amounts: ${c.amount} (${sym})`, ...dateLines(c, co?.dateFormat ?? c.dates, (f.language ?? 'english-local') === 'english-local'), `- Legal forms, the usual one first: ${c.entities.join(', ')}`);
         if (c.law)
             L.push(`- Law: ${c.law}`);
         if (c.regulators)
@@ -227,7 +248,7 @@ export function countryBrief(t) {
     const words = Object.entries(c.words ?? {});
     return [`Tailoring from the skill's location pack ${pack.code} (${pack.reviewStatus})`, '',
         `Country: ${c.name} (${c.id}), locale ${c.locale}. Concept map, law and watch-outs: references/location-packs/${pack.code}.md.`, '', 'Document text',
-        `- Amounts: ${c.amount} (currency ${c.currency})`, `- Dates: ${c.dates}`, `- Legal forms, the usual one first: ${c.entities.join(', ')}`,
+        `- Amounts: ${c.amount} (currency ${c.currency})`, ...dateLines(c, c.dates, true), ...(longDate(c, false) === longDate(c, true) ? [] : [`- Dates in sentences of a translated document: ${longDate(c, false)}`]), `- Legal forms, the usual one first: ${c.entities.join(', ')}`,
         words.length ? `- Words (${words.length}), whole words, when the user wants local spelling: ${words.map(([a, b]) => `${a} → ${b}`).join('; ')}` : '- Words: none in the pack. Keep the story\'s spelling.',
         '', 'Docusign fields and settings', ...docusignLines(c), '', ...manifestBlock({ region: t.region, tailoring: t.tailoring })].join('\n');
 }

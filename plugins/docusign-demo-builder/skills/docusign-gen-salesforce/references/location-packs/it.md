@@ -12,7 +12,8 @@ Confirmed on 2026-12-14: The AI language tier: Tier 1 is French, German, Spanish
 |---|---|---|---|---|---|---|---|---|---|---|
 | Italy | it-IT | Italian | EUR | 1.234,56 € | DD/MM/YYYY | dd/MM/yyyy | S.r.l., S.p.A. | EU | GDPR and the Codice Privacy, Nomina a Responsabile del Trattamento, Amministratore di Sistema, DORA, NIS2 | Garante Privacy; Banca d’Italia, IVASS and CONSOB (financial services) |
 
-Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings
 

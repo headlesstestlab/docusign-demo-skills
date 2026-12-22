@@ -73,11 +73,11 @@ bundle and never written twice:
 | `notBuildable` | string | why nothing is built as asked; required when the bundle has no assets |
 | `basedOnStory` | string | the demo story the bundle adapts: the `id` in the story files' `story.json`. Written to solution.json and the README; Load what Claude made records it as the story the load is based on. Every item the bundle creates is named for the customer ("Cascadia Third Party Paper Triage"): the check refuses a library item's name, which on an account where the story is set up would arrive as "<name> (2)". It reuses the story's custom fields with their library labels (the check refuses another label) and adds none of its own unless asked (a warning names each one: it stays on the account for good) |
 | `customer` | `{ name, legalName?, shortNames?, domain? }` | the customer the bundle is built for, from the tailoring answers. Written to solution.json and the README. Required by the skill's compile. See *Customer* below |
-| `papers` | `[{ file, kind?, expect?, clauses?, parties? }]` | the demo papers the story files (the vendor's MSA, an NDA): each a full `.docx` in `<project>/papers/`, checked, not carried in the bundle. `kind` (`msa`, `services`, `agreement`, `nda`, `dpa`, `sow`, `order`, `change`, `amendment`) when the name does not say it; `expect` the triage's verdict (red, yellow, green); `clauses` the sections the triage scores; `parties` the legal names as the answer key gives them. Every paper in `papers/` is checked, listed or not (a playbook or a redline is no paper). The compile (src/paper-check.ts) warns on a paper under its kind's word floor (MSA 1,200, services agreement 900, data processing 650, NDA 500, statement of work 400, other agreement 400, order form 350, change order 250, amendment 180: about 75% of the shortest story paper of each kind), without its kind's sections (English papers), a `clauses` section, both parties' entity types and addresses, or a Name/Title/Date signature block per party; with "demo", "sample …" or "fictitious" in its body; or naming a party the manifest's text (name, description, prerequisites, gaps, `parties`) does not. Each warning names the paper, what is missing and how to fix it, then one line says "N of M papers look thin"; the bundle is still written. `--strict-papers` (compile.mjs; the gallery's tests on story papers) refuses instead |
+| `papers` | `[{ file, kind?, expect?, clauses?, parties? }]` | the demo papers the story files (the vendor's MSA, an NDA): each a full `.docx` in `<project>/papers/`, checked, and carried in the bundle (see *Papers in the bundle* below). `file` is `papers/<name>.docx`, relative to the project folder; a bare `<name>.docx` means the same file. `kind` (`msa`, `services`, `agreement`, `nda`, `dpa`, `sow`, `order`, `change`, `amendment`) when the name does not say it; `expect` the triage's verdict (red, yellow, green); `clauses` the sections the triage scores; `parties` the legal names as the answer key gives them. Every paper in `papers/` is checked, listed or not (a playbook or a redline is no paper). The compile (src/paper-check.ts) warns on a paper under its kind's word floor (MSA 1,200, services agreement 900, data processing 650, NDA 500, statement of work 400, other agreement 400, order form 350, change order 250, amendment 180: about 75% of the shortest story paper of each kind), without its kind's sections (English papers), a `clauses` section, both parties' entity types and addresses, or a Name/Title/Date signature block per party; with "demo", "sample …" or "fictitious" in its body; or naming a party the manifest's text (name, description, prerequisites, gaps, `parties`) does not. Each warning names the paper, what is missing and how to fix it, then one line says "N of M papers look thin" (a paper whose only warning is a party's name is not counted); the bundle is still written. `--strict-papers` (compile.mjs; the gallery's tests on story papers) refuses instead |
 | `region` | `{ country, currency, dateFormat, numberFormat? }` | the customer's region, when the prompt names one: `currency` an upper-case code the web-form builder offers (`EUR`), `dateFormat` `MM/dd/yyyy` / `dd/MM/yyyy` / `yyyy/MM/dd` (Docusign has no dd.MM.yyyy), `numberFormat` `1,234.56` / `1.234,56`. See *Region* below |
 | `tailoring` | `{ country, locale, pack, libraryVersion?, source }` | the location pack country the bundle is tailored for, and where the values came from. With it, `region` is required and must agree with the pack. See *Tailoring* below |
 | `language` | a name or a list | the language the bundle is written in: `German`, `Spanish`, `Portuguese (Brazil)`, `French`, `French (Canada)`, `Italian`, `Dutch`, `Japanese` (English: leave out). See *Language* below |
-| `gaps` | `[{ need, capability?, instead? }]` | what the customer asked for that no compiler builds: the need in their words, the `docs/capabilities.json` id, and what the bundle does instead. The check refuses a gap whose capability is unknown or `proven` (build it instead), and warns on `compiled-unproven`. The README lists them under "Not built"; a gap whose `instead` starts with "built" ("built: …", a `compiled-unproven` setting that was used) is listed under "Built, not yet proven live" instead, beside every capability the bundle's specs use that is `compiled-unproven` (one line each, with the asset; the check's warning names the same ones). The check warns when a step's wording states a not-built gap as done. |
+| `gaps` | `[{ need, capability?, instead?, onRequest? }]` | what the customer asked for that no compiler builds: the need in their words, the `docs/capabilities.json` id, and what the bundle does instead. `onRequest: true` is for what the user chose to leave out ("keep it small"): the README lists it under "Left out on request", and its capability is not checked. The check refuses a gap whose capability is unknown or `proven` (build it instead), and warns on `compiled-unproven`. The README lists them under "Not built"; a gap whose `instead` starts with "built" ("built: …", a `compiled-unproven` setting that was used) is listed under "Built, not yet proven live" instead, beside every capability the bundle's specs use that is `compiled-unproven` (one line each, with the asset; the check's warning names the same ones). The check warns when a step's wording states a not-built gap as done. |
 
 A **ref** is a library spec id (`"third-party-paper-triage"`) or an inline spec: `{ "id": "my-triage", "spec": { … } }`.
 An inline id must not be a library id. An inline workflow may use inline request types, web forms, templates and
@@ -85,7 +85,7 @@ agents of the same manifest. Unknown keys are refused.
 
 ## The bundle
 
-`<id>/README.md`, `<id>/solution.json`, and one file per upload step, numbered in upload order:
+`<id>/README.md`, `<id>/solution.json`, the demo papers in `<id>/papers/`, and one file per upload step, numbered in upload order:
 
 | Order | File | Upload path |
 |---|---|---|
@@ -178,7 +178,7 @@ keys and empty strings are refused. A bundle carries it as solution.json's top-l
 **Tailoring.** A bundle records the location pack country it is tailored for (localization plan, phase 1, 2026-12-22; `src/solution-tailoring.ts`), so Demo Hydrator runs the same company check on a bundle as on its own copies:
 
 ```json
-"tailoring": { "country": "UK", "locale": "en-GB", "pack": "uk-ie", "libraryVersion": "v2026.12.22", "source": "demo-hydrator" }
+"tailoring": { "country": "UK", "locale": "en-GB", "pack": "uk-ie", "libraryVersion": "20261222.0049-f1f48fb", "source": "demo-hydrator" }
 ```
 
 | Key | Meaning |
@@ -218,10 +218,38 @@ object is the pack (Demo Hydrator's library may be newer than the skill's), and 
 `tailoring.json` beside a manifest with no `tailoring`, another country or `source` `skill` is a warning. solution.json
 carries `tailoring` as written; the README states it under the region. A bundle from before 2026-12-22 has none.
 
+**Papers in the bundle.** The bundle carries the demo papers (2026-12-22), so Demo Hydrator's company check reads
+them on load. The layout, with `<id>` the bundle's one top folder, where README.md and solution.json are:
+
+```
+<id>/README.md
+<id>/solution.json
+<id>/papers/<file name>.docx      one per paper, the name as in <project>/papers/
+<id>/NN-….zip …                   the upload files
+```
+
+solution.json lists them, each path relative to solution.json:
+
+```json
+"papers": [ { "file": "papers/Tessellar Devices Master Supply Agreement (2027).docx", "kind": "msa", "parties": ["Tessellar Devices"] } ]
+```
+
+- Carried: each `.docx` the manifest's `papers` lists that is in the project folder, then every other paper in
+  `<project>/papers/` (the ones the paper check reads; a playbook or a redline is no paper). The bytes are the file's own.
+- `file` is always `papers/<file name>`. `kind` is the manifest's, else the kind the file name says (`msa`, `nda`, …).
+  `parties` is the manifest's, left out when it gives none. The answer key (`expect`, `clauses`) stays in the manifest:
+  solution.json does not carry it.
+- A paper that fails the paper check is carried too (the check warns). A listed paper that is not in the project folder
+  is not carried and not listed. Two papers with one file name are refused.
+- No papers: no `papers/` folder and no `papers` key. A bundle from before 2026-12-22 has neither.
+- The README lists them under "Demo papers" and says that Load what Claude made checks them and does not file them.
+- Size: Load what Claude made takes a .zip of at most 10 MB, 300 files, 10 MB a file and 40 MB unzipped (the webapp's
+  `lib/bundles.ts`, 2026-12-22). The compile warns on a bundle past one of them (`BUNDLE_LIMITS`, `src/solution-check.ts`).
+
 **Approvers.** An approval's approver at `@example.com` is refused: Load what Claude made cannot match it to anyone, and the
 approval waited on nobody. Use a real address, `{ "user": "presenter" }` (whoever loads the bundle) or a `{ "group" }`.
 
-`solution.json` is the resolved manifest: the customer, the region, the tailoring, the upload order with each file's sha256, each workflow's carried
+`solution.json` is the resolved manifest: the customer, the region, the tailoring, the papers, the upload order with each file's sha256, each workflow's carried
 and named components, statuses, Salesforce fields, connected apps, custom fields, the prerequisites and the gaps.
 
 ## Account values (`--account`)

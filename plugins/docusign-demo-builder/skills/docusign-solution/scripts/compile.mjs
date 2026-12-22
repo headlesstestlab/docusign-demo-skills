@@ -99,5 +99,5 @@ for (const s of b.steps) console.log(`  ${s.n}. ${s.kind}: ${s.name}`);
 for (const f of b.files) if (/esign-template.*\.json$/.test(f.path)) printAccountSettings(JSON.parse(f.data), `${f.path}: `);
 for (const p of b.solution.prerequisites) console.log(`  ${p.check === 'counted' ? 'COUNTED' : 'CONFIRM'} ${p.text}`);
 // A gap whose `instead` starts with "built" is built, only not proven live (the README lists it so too).
-for (const g of b.solution.gaps) console.log(/^built\b/i.test(g.instead?.trim() ?? '') ? `  UNPROVEN ${g.need} — ${g.instead}` : `  NOT BUILT ${g.need}${g.instead ? ` — instead: ${g.instead}` : ''}`);
+for (const g of b.solution.gaps) console.log(g.onRequest ? `  LEFT OUT ON REQUEST ${g.need}` : /^built\b/i.test(g.instead?.trim() ?? '') ? `  UNPROVEN ${g.need} — ${g.instead}` : `  NOT BUILT ${g.need}${g.instead ? ` — instead: ${g.instead}` : ''}`);
 console.log(`HAND-OFF share ${out} with the user as a file now, then end your reply with the Hand-off block (SKILL.md, Hand-off)`);

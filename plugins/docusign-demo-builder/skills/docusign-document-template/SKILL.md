@@ -2,7 +2,7 @@
 name: docusign-document-template
 description: Builds a Docusign document template, the generated-agreement kind (Templates ▸ Document Templates, Agreement Template Builder), as an importable .zip - NDAs, MSAs, SOWs, offers, leases, order forms and proposals with merge fields, conditional clauses, line-item tables, formulas and signer fields, with optional upload in the user's signed-in browser. Use it when someone asks only for the template - create, draft or convert a doc-gen template, a table of pasted rows, or rework one downloaded with Download ▸ Zip. Not when the request also says who signs in what order, who sends it, or what starts it - a generated document is sent by a workflow, so use docusign-solution. For Gen for Salesforce use docusign-gen-salesforce; for CLM Doc Gen use docusign-clm.
 metadata:
-  version: "v2026.12.21"
+  version: "v2026.12.21.3"
 ---
 
 # Docusign document template builder
@@ -38,7 +38,7 @@ Do this before you plan or write a file. Details: `references/tailoring.md`.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
 4. **Warnings.** Say each warning that applies.
 5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
-6. **Concept check: stop and wait.** Outside the United States, start from the concept map in
+6. **Concept check: stop and wait.** For the customer's own paper, not a counterparty's. Outside the United States, start from the concept map in
    `references/location-packs/<pack>.md`. Add the legal warning.
    Then stop. Build nothing until the user approves or edits the rows.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).

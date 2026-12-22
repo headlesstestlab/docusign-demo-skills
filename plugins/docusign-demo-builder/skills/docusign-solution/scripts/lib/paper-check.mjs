@@ -99,7 +99,8 @@ const isEnglish = (text) => {
 /** The parties a paper names: legal names with an entity type in its opening lines and its signature block. */
 export function paperParties(paras) {
     const names = new Set();
-    const NAMED = /((?:[A-Z][\w&'’-]*|[A-Z]{2,})(?:[ ,]+(?:[A-Z][\w&'’-]*|of|and|&|for)){0,6}),?\s+(?:Inc|LLC|L\.L\.C|Ltd|Limited|Corp|Corporation|GmbH|AG|AS|ASA|AB|S\.A|SA|S\.L|Ltda|LLP|LP|PLC|plc|K\.K|B\.V|N\.V|SE|SAS|S\.p\.A|Pty|KG|Oy|ApS)\b/g;
+    // A name starts at a word's start: "London EC2A 2BQ, and Insight Baybridge, Inc." names Insight Baybridge, not "BQ, and Insight Baybridge".
+    const NAMED = /(?<![\w&'’-])((?:[A-Z][\w&'’-]*|[A-Z]{2,})(?:[ ,]+(?:[A-Z][\w&'’-]*|of|and|&|for)){0,6}),?\s+(?:Inc|LLC|L\.L\.C|Ltd|Limited|Corp|Corporation|GmbH|AG|AS|ASA|AB|S\.A|SA|S\.L|Ltda|LLP|LP|PLC|plc|K\.K|B\.V|N\.V|SE|SAS|S\.p\.A|Pty|KG|Oy|ApS)\b/g;
     const opening = paras.slice(0, 10).join('\n');
     const block = paras.filter((p) => /^[A-Z0-9 ,.&'’-]{4,}$/.test(p) && new RegExp(ENTITY.source).test(p)).join('\n');
     for (const m of `${opening}\n${block}`.matchAll(NAMED)) {
@@ -116,7 +117,7 @@ const coreWords = (name) => name.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ').
  * and papers), to which every party the paper names must belong; '' skips that check.
  */
 export function checkPaper(entry, docx, known = '') {
-    const r = { errors: [], warnings: [] };
+    const r = { errors: [], warnings: [], partyErrors: 0 };
     const name = entry.file.split('/').pop();
     if (!/\.docx$/i.test(name)) {
         r.errors.push(`${entry.file}: a demo paper is a Word file (.docx), so the check can read it; write it as .docx`);
@@ -168,10 +169,14 @@ export function checkPaper(entry, docx, known = '') {
         const k = known.toLowerCase();
         const strangers = paperParties(paras).filter((p) => { const c = coreWords(p); return c && !k.includes(c); });
         if (strangers.length)
+            r.partyErrors++;
+        if (strangers.length)
             say(`names ${strangers.map((s) => `"${s}"`).join(', ')}, which the README and the answer key do not`, `use the parties the manifest names (its description and papers[].parties), or name these there`);
         for (const p of entry.parties ?? [])
-            if (!text.toLowerCase().includes(p.toLowerCase()))
+            if (!text.toLowerCase().includes(p.toLowerCase())) {
+                r.partyErrors++;
                 say(`does not name "${p}" (papers[].parties)`, `use the legal name exactly as the manifest gives it`);
+            }
     }
     return r;
 }

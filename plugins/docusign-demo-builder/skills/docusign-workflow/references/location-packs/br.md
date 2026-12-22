@@ -13,7 +13,8 @@ Confirmed on 2026-12-14: Customers here are demoed from NA demo accounts (data c
 |---|---|---|---|---|---|---|---|---|---|---|
 | Brazil | pt-BR | Portuguese (Brazil) | BRL | R$ 1.234,56 | DD/MM/YYYY | dd/MM/yyyy | Ltda., S.A. | NA | LGPD, Law 14.063/2020 (electronic signature tiers), MP 2.200-2/2001 (ICP-Brasil), CLT | ANPD; Banco Central do Brasil and CVM (financial services) |
 
-Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings
 

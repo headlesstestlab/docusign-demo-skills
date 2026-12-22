@@ -354,6 +354,10 @@ Both bulk lists are proven (`esign-template.setting.powerforms-bulk`, `doc-templ
   DD.MM.YYYY, documents in German", or "Use Germany, EUR for the region and currency"): write the manifest's `region`
   (the solution spec, *Region*) and give every field its formats; the compile refuses a field that disagrees, naming it.
   - every currency field (request type, provision-bound too; web form): `"currency": "<code>"` (lower case);
+  - a date in a sentence of a document: written out in full, in the country's order, in every language (United Kingdom
+    "7 March 2026", United States "March 7, 2026", Germany "7. März 2026"). The numeric pattern (DD/MM/YYYY) is for
+    tables and fields only: Docusign's AI reads a numeric day-first date month-first. `node scripts/tailoring.mjs` prints
+    both forms for the country;
   - every date field: request type and web form `"dateFormat": "dd_MM_yyyy"` (or `yyyy_MM_dd`); document template
     `"dateFormat": "dd/MM/yyyy"`. Docusign has no dd.MM.yyyy: a German date is dd/MM/yyyy;
   - numbers, where the region writes 1.234,56: web-form and request-type numbers `"numberFormat": "commaSeparatedNumber"`,
@@ -394,11 +398,15 @@ Both bulk lists are proven (`esign-template.setting.powerforms-bulk`, `doc-templ
   - a run sheet: the lines the SC says in the language; the click steps keep Docusign's English screen words.
   Other languages (Swedish, Danish, Polish …): leave `language` out, write the texts in the language, and say that the
   language is not checked.
-- **Name objects for what they are, not for the company**: folders (`/Contracts`), attributes (`Legal Entity`),
-  groups and signing groups (`Legal`, `Finance Approvers`), permission profiles, web forms (`NDA Request`), workflows,
-  rules and reports. The company's name goes only in content: document text, email wording, field values. A bundle
-  then works on any account, and nothing needs a rename later (a CLM rename has its own traps: the CLM workflow spec,
-  *Renaming*).
+- **Names.** One rule, the same as the hand-off's:
+  - what the bundle creates is named for the customer and for what it is: workflows, web forms, request types,
+    templates and agents ("Cascadia NDA Request", not "NDA Request"). An account with a demo story set up already has the
+    story's names, and a second item of one arrives as "<name> (2)"; the compile refuses a library item's name in a
+    bundle that adapts a story;
+  - what the account shares and the bundle only names is named for what it is, not for the company: folders
+    (`/Contracts`), attributes (`Legal Entity`), custom fields, groups and signing groups (`Legal`, `Finance Approvers`),
+    permission profiles, statuses, rules and reports. These work on any account and need no rename later (a CLM
+    rename has its own traps: the CLM workflow spec, *Renaming*).
 - **People on the account.** Approvals and tasks go to groups or to the account's own users. Do not plan new users
   for the personas of a demo on a customer's or SC's account: one person stands in for every role, and approvals
   come to them. eSignature users cannot be deleted (only closed: the name and address stay), and a new user stays

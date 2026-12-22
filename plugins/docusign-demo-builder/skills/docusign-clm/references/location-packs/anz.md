@@ -12,7 +12,8 @@ Confirmed on 2026-12-19: en-AU ships as a locale pack in Demo Hydrator, availabl
 |---|---|---|---|---|---|---|---|---|---|---|
 | Australia | en-AU | English (Australia) | AUD | A$1,234.56 | DD/MM/YYYY | dd/MM/yyyy | Pty Ltd, Ltd | AU | Privacy Act 1988 and the Australian Privacy Principles, Corporations Act 2001, Electronic Transactions Act 1999 | OAIC; ASIC and APRA (financial services) |
 
-Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings
 

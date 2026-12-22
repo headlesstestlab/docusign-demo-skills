@@ -12,7 +12,8 @@ Confirmed on 2026-12-20: Dutch is a Wave 2 language: templates, forms and labels
 |---|---|---|---|---|---|---|---|---|---|---|
 | Netherlands | nl-NL | Dutch | EUR | € 1.234,56 | DD-MM-YYYY | dd/MM/yyyy | B.V., N.V. | EU | AVG (GDPR) and the Uitvoeringswet AVG, Burgerlijk Wetboek Book 7 (employment), DORA, NIS2 | Autoriteit Persoonsgegevens; AFM and DNB (financial services) |
 
-Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings
 

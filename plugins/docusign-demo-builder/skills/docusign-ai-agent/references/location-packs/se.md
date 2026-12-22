@@ -10,7 +10,8 @@ Sub-region: Nordics. Status: Seed: written from the variation framework and the 
 |---|---|---|---|---|---|---|---|---|---|---|
 | Sweden | sv-SE | Swedish | SEK | 1 234,56 kr | YYYY-MM-DD | yyyy/MM/dd | AB, AB (publ) | EU | GDPR and Dataskyddslagen (2018:218), Lagen om anställningsskydd (LAS, 1982:80), DORA, NIS2 | Integritetsskyddsmyndigheten (IMY); Finansinspektionen (financial services) |
 
-Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings
 

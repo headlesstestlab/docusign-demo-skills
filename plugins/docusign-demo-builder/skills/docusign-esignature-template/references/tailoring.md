@@ -63,7 +63,7 @@ node scripts/tailoring.mjs <story files folder>
 | In the file | What you do with it |
 |---|---|
 | `company` (name, legalName) | The customer. Do not ask the customer question. `null`: the file has no company, so ask it |
-| `company` (currencySymbol, symbolAfter, numberStyle, dateFormat) | Amounts and dates in document text |
+| `company` (currencySymbol, symbolAfter, numberStyle, dateFormat) | Amounts in document text, and dates in its tables. A date in a sentence is written out in full (Countries, below) |
 | `country` (id, name, locale, currency, fieldDates, amount) | The country. Do not ask the country question. The manifest’s `region` and `tailoring` come from it. `null`: no location pack has the company’s region, so ask the country question |
 | `country.entities` | The legal forms of the country’s companies, the usual one first |
 | `country.words` | US word to local word. Replace whole words in every text, only when `pack.storyPublishes` is true. Else keep the story’s spelling, as Demo Hydrator does |
@@ -76,7 +76,7 @@ node scripts/tailoring.mjs <story files folder>
 The command prints the values and the manifest keys. For this file:
 
 ```json
-{"schema":"demo-hydrator/tailoring@1","story":{"id":"third-party-paper-triage","packs":["en-GB","en-AU"]},"company":{"name":"Cascadia Rail","legalName":"Cascadia Rail Ltd","region":"UK","currency":"GBP","currencySymbol":"£","symbolAfter":false,"numberStyle":"1,234.56","dateFormat":"DD/MM/YYYY"},"country":{"id":"UK","…":"the country object of the location pack"},"pack":{"code":"uk-ie","reviewStatus":"available, not yet reviewed","libraryVersion":"v2026.12.22","storyPublishes":true},"edits":[{"from":"Fontara","to":"Cascadia Rail"}],"language":"english-local"}
+{"schema":"demo-hydrator/tailoring@1","story":{"id":"third-party-paper-triage","packs":["en-GB","en-AU"]},"company":{"name":"Cascadia Rail","legalName":"Cascadia Rail Ltd","region":"UK","currency":"GBP","currencySymbol":"£","symbolAfter":false,"numberStyle":"1,234.56","dateFormat":"DD/MM/YYYY"},"country":{"id":"UK","…":"the country object of the location pack"},"pack":{"code":"uk-ie","reviewStatus":"available, not yet reviewed","libraryVersion":"20261222.0049-f1f48fb","storyPublishes":true},"edits":[{"from":"Fontara","to":"Cascadia Rail"}],"language":"english-local"}
 ```
 
 it prints:
@@ -85,12 +85,13 @@ it prints:
 Tailoring from Demo Hydrator (tailoring.json, story third-party-paper-triage)
 
 Customer: Cascadia Rail (legal name Cascadia Rail Ltd).
-Country: United Kingdom (UK), locale en-GB, location pack uk-ie (available, not yet reviewed), library v2026.12.22.
+Country: United Kingdom (UK), locale en-GB, location pack uk-ie (available, not yet reviewed), library 20261222.0049-f1f48fb.
 Do not ask the customer or the country question again. Do not guess a format: use the values below.
 
 Document text
 - Amounts: £1,234.56 (symbol £ before the number, numbers 1,234.56, currency GBP)
-- Dates: DD/MM/YYYY
+- Dates in sentences: write them out in full, in this order: 7 March 2026. Never a numeric date in a sentence.
+- Dates in tables and lists of values: DD/MM/YYYY
 - Legal forms, the usual one first: Ltd, plc, LLP
 - Law: UK GDPR and the Data Protection Act 2018, Employment Rights Act 1996, Public Interest Disclosure Act 1998
 - Regulators: ICO; FCA and PRA (financial services)
@@ -124,7 +125,7 @@ Manifest (docusign-solution): merge these keys into manifest.json as they are.
     "country": "UK",
     "locale": "en-GB",
     "pack": "uk-ie",
-    "libraryVersion": "v2026.12.22",
+    "libraryVersion": "20261222.0049-f1f48fb",
     "source": "demo-hydrator"
   }
 }
@@ -190,7 +191,10 @@ and watch-outs. Read only the pack of the user's country. The packs and their st
 - `us` United States: seed
 
 Write the currency, dates and numbers into the files as each skill's references say (docusign-solution: the manifest's `region`).
-Dates take two forms. Document text uses "Dates in text" (14.12.2026 in Germany). Docusign date fields and web-form dates
+Dates take three forms. A sentence in a document writes the date out in full, in the country's order. The United
+Kingdom writes "7 March 2026". The United States writes "March 7, 2026". A German document writes "7. März 2026". Never
+write a numeric date in a sentence: Docusign's AI reads 07/03/2026 as 3 July. A table or a list of values in a document uses "Dates in text"
+(14.12.2026 in Germany). Docusign date fields and web-form dates
 use "Date fields and web forms" (the manifest's `region.dateFormat`). Docusign has no dd.MM.yyyy format: a German date
 field is dd/MM/yyyy.
 Use the amount style everywhere a number shows: documents, web forms and screens.
@@ -212,6 +216,10 @@ and regulators. Make one table, with these columns:
 | US concept | Local replacement | Law or regulator | Confidence |
 |---|---|---|---|
 | The concept as the story has it | What the country uses | The act, article or authority | high, medium, low |
+
+The concept check covers the customer's own paper: the documents, forms and messages that the customer writes. It does
+not cover a counterparty's paper. Paper from a US vendor keeps its US law, its US entities and its US terms, also when
+the customer is in another country. Change only the customer's name and details in it.
 
 Start from the concept map in the country's location pack. Keep its rows that the story needs, and add the story's own.
 End it with: "Check these legal references before you show them to a customer." Then stop and wait for the user to approve or edit the rows.

@@ -6,7 +6,7 @@
  * names a capability that is really missing. The gallery's eval (scripts/eval-corpus.ts) and the
  * docusign-solution skill both run it; neither imports anything.
  */
-import { compileSolution, libraryCompany, libraryNames, libraryRequestTypes } from './solution-spec.mjs';
+import { compileSolution, libraryCompany, libraryNames, libraryRequestTypes, paperPath } from './solution-spec.mjs';
 import { buildRequestType, dropdownLists, PROVISIONS } from './request-type-spec.mjs';
 import { CURRENCY_CODES } from './webform-spec.mjs';
 import { resolve } from './document-template-spec.mjs';
@@ -32,13 +32,16 @@ export function paperChecks(s, project, strict = false) {
     const r = { errors: [], warnings: [] };
     const problems = strict ? r.errors : r.warnings;
     let thin = 0;
-    const listed = s.papers ?? [];
+    // A bare file name is the paper of that name in papers/ (a real run listed "X.docx": it was reported missing, and
+    // papers/X.docx was then checked a second time as a paper the manifest does not list).
+    const listed = (s.papers ?? []).map((p) => (typeof p.file === 'string' ? { ...p, file: paperPath(p.file) } : p));
     const dir = path.join(project, 'papers');
     const loose = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => !f.startsWith('.') && paperKind(f) && !listed.some((p) => path.normalize(p.file) === path.join('papers', f))) : [];
     const known = [s.name, s.description ?? '', ...(s.prerequisites ?? []), ...(s.gaps ?? []).flatMap((g) => [g.need, g.instead ?? '']), ...listed.flatMap((p) => p.parties ?? [])].join('\n');
     const all = [...listed, ...loose.map((f) => ({ file: `papers/${f}` }))];
     for (const p of all) {
         const found = [];
+        let partyOnly = false;
         if (p.expect && !['red', 'yellow', 'green'].includes(p.expect))
             found.push(`${p.file}: expect is red, yellow or green, not "${p.expect}"`);
         const file = path.join(project, p.file);
@@ -47,15 +50,38 @@ export function paperChecks(s, project, strict = false) {
         else {
             const c = checkPaper(p, fs.readFileSync(file), known);
             found.push(...c.errors);
+            partyOnly = c.errors.length > 0 && c.errors.length === c.partyErrors;
             r.warnings.push(...c.warnings.map((w) => `papers: ${w}`));
         }
         problems.push(...found.map((e) => `papers: ${e}`));
-        if (found.length)
+        // A paper whose only problem is a party's name is not thin.
+        if (found.length && !partyOnly)
             thin++;
     }
     if (thin)
         problems.push(`papers: ${thin} of ${all.length} papers look thin: Claude should tailor the story papers in papers/`);
     return r;
+}
+/**
+ * What Demo Hydrator's Load what Claude made takes (the webapp's lib/bundles.ts LIMITS, 22 Dec 2026): a .zip of at most
+ * 10 MB, 300 files, 10 MB a file and 40 MB unzipped. The papers count.
+ */
+export const BUNDLE_LIMITS = { zip: 10 * 1024 * 1024, entries: 300, entry: 10 * 1024 * 1024, unzipped: 40 * 1024 * 1024 };
+/** A bundle past a limit of Load what Claude made: a warning each (it can still be uploaded by hand). */
+export function bundleSizeWarnings(b, limits = BUNDLE_LIMITS) {
+    const mb = (n) => `${(n / 1024 / 1024).toFixed(1)} MB`;
+    const out = [];
+    const total = b.files.reduce((n, f) => n + f.data.length, 0);
+    if (b.zip.length > limits.zip)
+        out.push(`the bundle .zip is ${mb(b.zip.length)}; Load what Claude made takes at most ${mb(limits.zip)}: make the papers smaller (no pictures) or list fewer`);
+    if (b.files.length > limits.entries)
+        out.push(`the bundle has ${b.files.length} files; Load what Claude made takes at most ${limits.entries}`);
+    for (const f of b.files)
+        if (f.data.length > limits.entry)
+            out.push(`${f.path} is ${mb(f.data.length)}; Load what Claude made takes at most ${mb(limits.entry)} a file`);
+    if (total > limits.unzipped)
+        out.push(`the bundle is ${mb(total)} unzipped; Load what Claude made takes at most ${mb(limits.unzipped)}`);
+    return out;
 }
 export function checkSolution(s, o) {
     const r = { errors: [], warnings: [] };
@@ -71,7 +97,10 @@ export function checkSolution(s, o) {
     for (const g of s.gaps ?? []) {
         if (!g.need?.trim())
             r.errors.push('gap: "need" is empty');
-        if (!g.capability || !o.capabilities)
+        // Left out because the user asked ("keep it small"): no claim that it cannot be built.
+        if (g.onRequest !== undefined && g.onRequest !== true)
+            r.errors.push(`gap "${g.need}": "onRequest" is true, or leave it out`);
+        if (!g.capability || !o.capabilities || g.onRequest)
             continue;
         const c = caps.get(g.capability);
         if (!c)
@@ -96,6 +125,8 @@ export function checkSolution(s, o) {
         console.warn = warn;
     }
     for (const x of gapClaims(s, r.bundle))
+        r.warnings.push(x);
+    for (const x of bundleSizeWarnings(r.bundle))
         r.warnings.push(x);
     for (const w of r.bundle.workflows) {
         const entries = readZip(r.bundle.files.find((f) => f.path === w.zip).data);

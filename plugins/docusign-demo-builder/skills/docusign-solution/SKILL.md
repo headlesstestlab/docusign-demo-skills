@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.21"
+  version: "v2026.12.21.4"
 ---
 
 # Docusign solution builder
@@ -30,7 +30,7 @@ Do this before you plan or write a file. Details: `references/tailoring.md`.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
 4. **Warnings.** Say each warning that applies.
 5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
-6. **Concept check: stop and wait.** Outside the United States, start from the concept map in
+6. **Concept check: stop and wait.** For the customer's own paper, not a counterparty's. Outside the United States, start from the concept map in
    `references/location-packs/<pack>.md`. Add the legal warning.
    Then stop. Build nothing until the user approves or edits the rows.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
@@ -98,10 +98,10 @@ prompt it does not fit.
 full as a `.docx` in `<project>/papers/` and list it in the manifest's `papers` (`expect`: the verdict, `clauses`: the
 sections the triage scores, `parties`: the legal names). Story files carry the story's own papers in `papers/`: tailor
 those, keep their full structure (sections, parties with entity type and address, signature blocks). The compile warns
-(`WARNING papers: …`: the paper, what is missing, how to fix it) on a paper that is short for its kind (MSA 1,200 words,
-NDA 500), misses its kind's sections, has no addresses or signature block, says "demo", "sample" or "fictitious" in its
-body, or names a party the manifest does not; it still writes the bundle. Fix every paper it names and compile again
-before you hand over.
+on a thin paper (`WARNING papers: …`; `references/solution-spec.md`) and still writes the bundle.
+Fix each paper it names, then compile again.
+**The bundle .zip carries the papers** (`papers/`). Tell the user that Load what Claude made checks them and does not
+file them: they file each one themselves.
 
 Other manifest keys: `webformTemplates` (a web form from a library eSignature template, signed on its last page),
 `clmDocgenForms`, `clmEforms` (HTML to paste; planning.md §3b says when, and which answers are attributes),

@@ -10,7 +10,8 @@ Sub-region: Canada. Status: Seed: written from the variation framework and the E
 |---|---|---|---|---|---|---|---|---|---|---|
 | Canada | en-CA | English (Canada) | CAD | C$1,234.56 | YYYY-MM-DD | yyyy/MM/dd | Inc., Ltd., Corp. | CA | PIPEDA, Quebec's Law 25, provincial employment standards acts (Ontario: Employment Standards Act, 2000), Quebec's Charter of the French Language | Office of the Privacy Commissioner of Canada (OPC); OSFI (financial services) |
 
-Write dates in document text as "Dates in text" says. Docusign date fields and web-form dates use "Date fields and web forms".
+A sentence in a document writes its date out in full, in the country's order (7 March 2026). "Dates in text" is for tables
+and lists of values in a document. Docusign date fields and web-form dates use "Date fields and web forms".
 
 ## Docusign settings
 
