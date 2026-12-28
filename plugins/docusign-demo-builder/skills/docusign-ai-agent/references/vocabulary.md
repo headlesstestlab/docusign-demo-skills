@@ -10,6 +10,7 @@
 - Signing groups (Account setup)
 - Permission profiles (Account setup)
 - Agents
+- Envelope custom fields (account-wide)
 - CLM attribute groups
 - CLM attributes
 - Web form field keys used twice or more
@@ -223,6 +224,13 @@ Before you name an account-wide object or a field, look it up here and reuse the
 | `Vendor Incident Terms` |  | For a vendor's security or privacy incident: reads the vendor's agreement for what it owes after an incident (breach notice and its timing, cooperation, logs an |
 | `Vendor Paper Router` |  | Reviews a supplier's own form of agreement (third-party paper) with the vendor context record and decides which review teams must see it (Legal, Finance, InfoSe |
 | `Vendor Risk Summary` |  | Summarises the contractual risk of taking on or renewing a supplier — data access, liability, insurance, security terms and existing agreements — and recommends |
+
+## Envelope custom fields (account-wide)
+
+| name | type | label or options |
+|---|---|---|
+| `Cost Center` | text |  |
+| `Region` | list | Americas, EMEA, APAC |
 
 ## CLM attribute groups
 

@@ -72,7 +72,17 @@ export function bundleObjects(solution, specs, vocab = loadVocabulary(), customF
         row('group', n, true);
     for (const n of g.signingGroups)
         row('signingGroup', n, true);
-    return rows;
+    // An eSignature template's envelope custom fields are the account's (Settings ▸ Envelope Custom Fields), by name.
+    for (const e of specs.filter((s) => s.dir === 'esign-templates'))
+        for (const f of (e.spec.customFields ?? [])) {
+            if (typeof f?.name === 'string')
+                row('envelopeCustomField', f.name, true, Array.isArray(f.options) ? { type: 'list', options: f.options.map(String) } : { type: 'text' });
+        }
+    // The demo papers' parties become Navigator parties when Demo Hydrator files the papers.
+    for (const p of (solution.papers ?? []))
+        for (const n of (p.parties ?? []))
+            row('party', n, true);
+    return [...new Map(rows.map((r) => [`${r.kind}/${r.name}`, r])).values()];
 }
 /** A new object beside a vocabulary one of the same kind it nearly names (same words, another form): reuse that one. */
 export function reuseWarnings(rows, vocab = loadVocabulary()) {
@@ -87,7 +97,7 @@ export function reuseWarnings(rows, vocab = loadVocabulary()) {
 }
 /** More than NEW_OBJECT_ASK new account-wide objects (of any kind) need the user's yes: `approvedNewObjects` (names). */
 export function newObjectErrors(rows, approved = []) {
-    const fresh = rows.filter((r) => r.new && r.kind !== 'agent');
+    const fresh = rows.filter((r) => r.new && r.kind !== 'agent' && r.kind !== 'party');
     const open = fresh.filter((r) => !approved.includes(r.name));
     if (fresh.length <= NEW_OBJECT_ASK || !open.length)
         return [];

@@ -1952,6 +1952,25 @@
    "uses": 1
   },
   {
+   "key": "envelopeCustomField/cost-center",
+   "kind": "envelopeCustomField",
+   "name": "Cost Center",
+   "type": "text",
+   "uses": 1
+  },
+  {
+   "key": "envelopeCustomField/region",
+   "kind": "envelopeCustomField",
+   "name": "Region",
+   "type": "list",
+   "options": [
+    "Americas",
+    "EMEA",
+    "APAC"
+   ],
+   "uses": 1
+  },
+  {
    "key": "clmAttributeGroup/agreement-profile",
    "kind": "clmAttributeGroup",
    "name": "Agreement Profile",
