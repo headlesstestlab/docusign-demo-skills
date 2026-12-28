@@ -1,0 +1,28 @@
+{
+  "_about": "Demo Hydrator's Account setup creates these on every account (agreements webapp public/content/clm-site.json: groups, profiles, signingGroups; keep them the same), and Agreement Desk's own default status New (assets/desk-settings). src/vocabulary.ts reads them.",
+  "groups": [
+    "Legal",
+    "Sales",
+    "Procurement",
+    "HR",
+    "Finance",
+    "IT/Security",
+    "Executive",
+    "Operations"
+  ],
+  "signingGroups": [
+    "Legal",
+    "Finance",
+    "Finance Approvers"
+  ],
+  "permissionProfiles": [
+    "Legal",
+    "Sales",
+    "Procurement",
+    "Finance",
+    "Executive (read-only)"
+  ],
+  "requestStatuses": [
+    "New"
+  ]
+}

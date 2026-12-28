@@ -40,6 +40,7 @@ import { tailoringProblems } from './solution-tailoring.mjs';
 import { PACKS } from './location-packs.mjs';
 import { SIZE_BUDGET, workflowSize } from './workflow-checks.mjs';
 import { SIGN_REQUEST_PAPER } from './skill-rules.mjs';
+import { bundleObjects } from './reuse-check.mjs';
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 /** Every request type of the library (the skill ships them all in scripts/assets/ for this). */
 export function libraryRequestTypes() {
@@ -130,7 +131,7 @@ export const nonUsRegion = (r) => !!r && (r.currency !== 'USD' || r.dateFormat !
 export const BUNDLE_AT = new Date('2026-10-21T00:00:00Z');
 const OWNER = { userId: '00000000-0000-0000-0000-000000000000', userName: 'Docusign screen gallery' };
 const APPS = { [SF_CONNECTOR]: 'Salesforce' };
-const KEYS = ['id', 'name', 'description', 'namePrefix', 'labPrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'approvedNewFields', 'integration', 'notBuildable', 'basedOnStory', 'customer', 'region', 'tailoring', 'language', 'papers'];
+const KEYS = ['id', 'name', 'description', 'namePrefix', 'labPrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'approvedNewFields', 'approvedNewObjects', 'integration', 'notBuildable', 'basedOnStory', 'customer', 'region', 'tailoring', 'language', 'papers'];
 export const HOW = {
     agent: 'Agent Studio ▸ Create agent: fill it in from the build sheet (.md), then press Publish. A hand-made agent gets a new key. So after the workflow import, select it again in each Execute AI Agent step.',
     workflow: 'Agreements ▸ Workflows ▸ Create Workflow ▸ Import Workflow, then select the .zip. For each connected app it asks about, select the account\'s connection, then press Next. It lands as a draft: review every step, then press Review & Publish.',
@@ -934,6 +935,8 @@ function compile(s, v, root, builtBy, caps = []) {
     const solution = resolved(s, steps, derived, wfSpecs.map((w) => w.spec), files, Object.keys(v).length > 0, { clmSteps: (s.clmWorkflows ?? []).flatMap((r) => read('clm-workflows', refId(r)).steps.map((x) => x.kind)), agreementSearch: agentSpecs.some(({ spec }) => spec.capabilities.some((c) => c === 'agreements' || c === 'parties')), obligations: agentSpecs.filter(({ spec }) => agentUsesObligations(spec)).map(({ id }) => id) }, compileWarnings, placeholders, clmFolders(s, read), clmTaskGroups(s, read));
     // The demo papers go in the bundle (papers/), listed in solution.json: the first root is the project folder.
     solution.footprint = footprintOf([...solution.customFields, ...standaloneFields], solution.statuses, pkgs.map(({ pkg }) => ({ name: String(pkg.compiled.definition.workflowName), definition: pkg.compiled.definition })));
+    // Every account-wide object it uses, matched to the vocabulary: Demo Hydrator's loader reuses an object by its key (src/reuse-check.ts).
+    solution.objects = bundleObjects(solution, [...used.values()]);
     const papers = carriedPapers(s, esignDirs[0]);
     if (papers.entries.length)
         solution.papers = papers.entries;

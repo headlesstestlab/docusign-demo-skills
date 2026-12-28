@@ -11,6 +11,7 @@ import { languageErrors } from './languages.mjs';
 import { tailoringForCountry } from './solution-tailoring.mjs';
 import { ASSET_DIR } from './skill-handoff.mjs';
 import { buildRequestType } from './request-type-spec.mjs';
+import { vocabFind } from './vocabulary.mjs';
 import fs from 'node:fs';
 /** More new permanent custom fields than this needs the user's yes (src/solution-spec.ts NEW_FIELD_ASK). */
 const NEW_FIELD_ASK = 3;
@@ -36,6 +37,8 @@ export function assetChecks(skill, files, o = {}) {
     if (!dir)
         return { errors, warnings };
     const used = specsOf(dir, files);
+    if (!used.length && (o.country || o.language))
+        errors.push('no spec among the files: hand over the spec (.spec.json, or esign-templates/specs/<id>.json) with the file the compile wrote, so the hand-off can check it');
     if (o.country) {
         const t = tailoringForCountry(o.country);
         if (!t)
@@ -52,7 +55,8 @@ export function assetChecks(skill, files, o = {}) {
     }
     if (skill === 'docusign-request-type')
         errors.push(...newFieldErrors(used, o.approvedFields ?? [], o.skillDir));
-    return { errors, warnings };
+    const objects = handoffObjects(skill, used, o.skillDir);
+    return { errors, warnings, ...(objects.length ? { objects } : {}) };
 }
 /**
  * A request type's new permanent custom fields (plugin-review 2026-12-28: a vendor-review intake made 15 C_Pinecrest…
@@ -72,4 +76,32 @@ export function newFieldErrors(used, approved, skillDir) {
     if (fresh.length <= NEW_FIELD_ASK || !open.length)
         return [];
     return [`custom fields: this adds ${fresh.length} new custom fields to the account for good (more than ${NEW_FIELD_ASK}): ${fresh.join(', ')}. Bind the library's fields where one fits (references/library-fields.md), then ask the user with the list of the new ones, and pass the ones they approve as --approved-fields ${open.slice(0, 2).join(',')},…`];
+}
+/**
+ * The account-wide objects a single-skill hand-off uses, as a solution.json's `objects` rows (src/reuse-check.ts), for
+ * objects.json at the zip's root: a request type's custom fields, an eSignature template's signing groups. `key`: the
+ * vocabulary item (scripts/data/vocabulary.json).
+ */
+export function handoffObjects(skill, used, skillDir) {
+    const vf = skillDir ? path.join(skillDir, 'scripts', 'data', 'vocabulary.json') : '';
+    const vocab = (vf && fs.existsSync(vf) ? JSON.parse(fs.readFileSync(vf, 'utf8')).entries : []);
+    const out = [];
+    const row = (kind, name, extra = {}) => {
+        const v = vocabFind(vocab, kind, name);
+        out.push({ kind, name, ...(v ? { key: v.key } : {}), new: !v, ...extra });
+    };
+    if (skill === 'docusign-request-type')
+        for (const u of used) {
+            try {
+                for (const f of buildRequestType(u.spec).customFields)
+                    row('customField', f.name, { type: f.type, ...(f.options?.length ? { options: f.options.map((x) => String(x.label ?? x)) } : {}) });
+            }
+            catch { /* the compile refused it already */ }
+        }
+    if (skill === 'docusign-esignature-template')
+        for (const u of used)
+            for (const g of Object.values((u.spec.signingGroups ?? {})))
+                if (typeof g === 'string')
+                    row('signingGroup', g);
+    return out;
 }

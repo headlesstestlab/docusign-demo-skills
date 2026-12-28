@@ -143,7 +143,7 @@ export function rulesSection(skill) {
         `- **Customer and country.** Ask once for both when you do not have them.${solution ? ' The manifest always has `customer`, `tailoring` and `region`.' : ''}`,
         '- **Names.** Every name you create starts with the customer\'s name, once. Request statuses keep plain shared names. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.',
         '- **People.** No real customer address and no real person\'s name, in recipients or sample data. Use roles, `presenter`, groups and the demo people. A signer is never a group.',
-        `- **Custom fields.** Reuse the library's and the account's fields. Before more than 3 new ones, list them and ask.${solution ? ' Write the yes in `approvedNewFields`.' : ''}`,
+        `- **Custom fields.** Reuse before create: look up each account-wide object and field in \`references/vocabulary.md\` and keep its name. Before more than 3 new ones, list them and ask.${solution ? ' Write the yes in `approvedNewObjects`.' : ''}`,
         '- **Language.** Forms and request types are in the documents\' language.',
         `- **Run record.** Start it with \`node scripts/run-record.mjs start <project>\`. Add each later request with \`node scripts/run-record.mjs ask <project> "<their words>"\`.${HANDOFF_RECORD(skill) ? ' Pass `--run <project>/run.json` to the hand-off.' : ''}`,
     ];

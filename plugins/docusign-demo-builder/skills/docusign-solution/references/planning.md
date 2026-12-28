@@ -260,6 +260,7 @@ holds that step (library `order-form-from-request`); Salesforce line items come 
 |---|---|
 | X approves (inside a request) | `approval` with approvers `owner`, `submitter`, `{user}` or `{group}`; branch on `if: { approved: <title> }` |
 | X approves, no request | invite X and give them a decision web form (Approve / Decline radio); branch on it |
+| X approves BEFORE a generated document is signed | one workflow: the intake form, the approver's decision web form, then `generate` from the form answers and `sign`. A request start cannot fill a document template from its fields, so do not move the approval after the signing |
 | in order | approvals one after another, each branched on |
 | at the same time | `parallel` lanes (2–15, at most 2 per workflow, one participant per lane) |
 | all must approve | `mode: "all"` (users only, no group) |

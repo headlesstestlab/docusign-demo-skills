@@ -92,8 +92,12 @@ export function handoffZip(files, o = {}) {
         else
             entries.push(f);
     }
+    // The account-wide objects it uses, as a solution.json's `objects` (src/reuse-check.ts): Demo Hydrator's loader reuses by key.
+    if (o.objects?.length)
+        entries.push({ path: 'objects.json', data: `${JSON.stringify({ objects: o.objects }, null, 2)}\n` });
+    // country and language too (--country, --language): Demo Hydrator's company check reads them as it reads a solution.json.
     if (o.customer)
-        entries.push({ path: 'customer.json', data: `${JSON.stringify({ customer: o.customer }, null, 2)}\n` });
+        entries.push({ path: 'customer.json', data: `${JSON.stringify({ customer: o.customer, ...(o.country ? { country: o.country } : {}), ...(o.language ? { language: o.language } : {}) }, null, 2)}\n` });
     // The run record (src/run-record.ts), finished with the numbered files as what was built.
     if (o.run) {
         const built = entries.map((e) => /^(\d\d)-(.+)$/.exec(e.path)).filter((m) => !!m && !/\.md$/.test(m[2])).map((m) => ({ n: Number(m[1]), kind: 'file', name: m[2] }));
@@ -295,7 +299,7 @@ export function main(argv, o = {}) {
             run = (built) => finishRunRecord(record, { ...facts, built, warnings: final, problems, now: new Date() });
         }
     }
-    const zip = handoffZip(files, { agentRevision: o.agentRevision, name, skill, ...(customer ? { customer } : {}), ...(run ? { run } : {}) });
+    const zip = handoffZip(files, { agentRevision: o.agentRevision, name, skill, ...(country ? { country } : {}), ...(language ? { language } : {}), ...(checked.objects?.length ? { objects: checked.objects } : {}), ...(customer ? { customer } : {}), ...(run ? { run } : {}) });
     fs.writeFileSync(out, zip);
     for (const w of warnings)
         console.log(`WARNING ${w}`);

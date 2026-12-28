@@ -24,6 +24,7 @@
  * envelope that is created at all has had every anchor found.
  */
 import crypto from 'node:crypto';
+import { STANDARD_TABS } from './vocabulary.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -658,6 +659,13 @@ ${keepPunctuation(html.join('\n'))}
     const warnings = [];
     if (name !== fullName)
         warnings.push(`the name is ${[...fullName].length} characters, over Upload Template's ${NAME_LIMITS['eSignature template']}: shortened to "${name}" (give the spec a shorter "name" to choose the words)`);
+    // Reuse before create: a text field labelled like a standard signer tab (Full Name, Email, Company, Title, Date Signed)
+    // is typed by the signer; the standard tab fills itself from the recipient (src/vocabulary.ts STANDARD_TABS).
+    for (const a of anchors.filter((x) => x.kind === 'text')) {
+        const std = STANDARD_TABS.find((t) => t.words.test(a.label.trim()));
+        if (std)
+            warnings.push(`[[text:${a.role}:${a.label}]] asks the signer to type their ${std.name.toLowerCase()}: Docusign's own ${std.name} tab fills it for them (a signature block's ${std.name} line); use that unless the field is about someone else`);
+    }
     const ownersOf = [...new Set(anchors.filter((a) => a.field).map((a) => a.role))];
     for (const r of ownersOf) {
         const early = roles.filter((x) => x !== r && orderOf(x) < orderOf(r));

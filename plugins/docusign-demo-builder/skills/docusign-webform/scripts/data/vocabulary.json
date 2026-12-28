@@ -1,0 +1,4346 @@
+{
+ "schema": "demo-gallery/vocabulary@1",
+ "entries": [
+  {
+   "key": "customField/businessownername",
+   "kind": "customField",
+   "name": "C_BusinessOwnerName",
+   "label": "Business Owner Name",
+   "type": "Text",
+   "uses": 39
+  },
+  {
+   "key": "customField/intakeurgencyreason",
+   "kind": "customField",
+   "name": "C_IntakeUrgencyReason",
+   "label": "Urgency Reason",
+   "type": "Text",
+   "uses": 36
+  },
+  {
+   "key": "customField/targetduedate",
+   "kind": "customField",
+   "name": "C_TargetDueDate",
+   "label": "Target Due Date",
+   "type": "Date",
+   "uses": 36
+  },
+  {
+   "key": "customField/deskurgency",
+   "kind": "customField",
+   "name": "C_DeskUrgency",
+   "label": "Urgency",
+   "type": "Dropdown",
+   "options": [
+    "Standard (5 business days)",
+    "Expedited (2 business days)",
+    "Urgent (24 hours, VP approval)"
+   ],
+   "uses": 35
+  },
+  {
+   "key": "customField/deskfontaraentity",
+   "kind": "customField",
+   "name": "C_DeskFontaraEntity",
+   "label": "Contracting Entity",
+   "type": "Dropdown",
+   "options": [
+    "Fontara, Inc.",
+    "Fontara UK Ltd",
+    "Fontara Europe Ltd"
+   ],
+   "uses": 32
+  },
+  {
+   "key": "customField/requestdescription",
+   "kind": "customField",
+   "name": "C_RequestDescription",
+   "label": "Request Description",
+   "type": "Text",
+   "uses": 32
+  },
+  {
+   "key": "customField/deskdataclass",
+   "kind": "customField",
+   "name": "C_DeskDataClass",
+   "label": "Data Class",
+   "type": "Dropdown",
+   "options": [
+    "Public",
+    "Internal",
+    "Confidential",
+    "Restricted (special-category, children's or financial data)"
+   ],
+   "uses": 18
+  },
+  {
+   "key": "customField/intakedatadetails",
+   "kind": "customField",
+   "name": "C_IntakeDataDetails",
+   "label": "Personal Data Description",
+   "type": "Text",
+   "uses": 18
+  },
+  {
+   "key": "customField/deskcountry",
+   "kind": "customField",
+   "name": "C_DeskCountry",
+   "label": "Country of Counterparty",
+   "type": "Dropdown",
+   "options": [
+    "United States",
+    "United Kingdom",
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Brazil",
+    "Bulgaria",
+    "Canada",
+    "China",
+    "Croatia",
+    "Cyprus",
+    "Czechia",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "India",
+    "Ireland",
+    "Israel",
+    "Italy",
+    "Japan",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Mexico",
+    "Netherlands",
+    "New Zealand",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Singapore",
+    "Slovakia",
+    "Slovenia",
+    "South Africa",
+    "South Korea",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "United Arab Emirates",
+    "Other"
+   ],
+   "uses": 17
+  },
+  {
+   "key": "customField/deskpersonaldata",
+   "kind": "customField",
+   "name": "C_DeskPersonalData",
+   "label": "Personal Data Involved",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ],
+   "uses": 14
+  },
+  {
+   "key": "customField/intakecostcenter",
+   "kind": "customField",
+   "name": "C_IntakeCostCenter",
+   "label": "Cost Center",
+   "type": "Text",
+   "uses": 13
+  },
+  {
+   "key": "customField/intakeapprover",
+   "kind": "customField",
+   "name": "C_IntakeApprover",
+   "label": "Budget Approver",
+   "type": "Text",
+   "uses": 11
+  },
+  {
+   "key": "customField/intakeexistingagreement",
+   "kind": "customField",
+   "name": "C_IntakeExistingAgreement",
+   "label": "Related Agreement",
+   "type": "Text",
+   "uses": 11
+  },
+  {
+   "key": "customField/deskexistingdpa",
+   "kind": "customField",
+   "name": "C_DeskExistingDpa",
+   "label": "Existing DPA Covers It",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "uses": 10
+  },
+  {
+   "key": "customField/intakecrmid",
+   "kind": "customField",
+   "name": "C_IntakeCrmId",
+   "label": "CRM Opportunity ID",
+   "type": "Text",
+   "uses": 10
+  },
+  {
+   "key": "customField/desknonstandard",
+   "kind": "customField",
+   "name": "C_DeskNonStandard",
+   "label": "Non-standard Terms",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "uses": 8
+  },
+  {
+   "key": "customField/intakereferenceid",
+   "kind": "customField",
+   "name": "C_IntakeReferenceId",
+   "label": "External Reference ID",
+   "type": "Text",
+   "uses": 8
+  },
+  {
+   "key": "customField/deskdealside",
+   "kind": "customField",
+   "name": "C_DeskDealSide",
+   "label": "Buying or Selling",
+   "type": "Dropdown",
+   "options": [
+    "Buying: Fontara is the customer",
+    "Selling: Fontara is the supplier",
+    "Neither or mutual"
+   ],
+   "uses": 7
+  },
+  {
+   "key": "customField/counterpartysigner",
+   "kind": "customField",
+   "name": "C_CounterpartySigner",
+   "label": "Counterparty Signer",
+   "type": "Text",
+   "uses": 6
+  },
+  {
+   "key": "customField/deskonsite",
+   "kind": "customField",
+   "name": "C_DeskOnsite",
+   "label": "Site or System Access",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "uses": 6
+  },
+  {
+   "key": "customField/deskpapersource",
+   "kind": "customField",
+   "name": "C_DeskPaperSource",
+   "label": "Whose Paper",
+   "type": "Dropdown",
+   "options": [
+    "Fontara's paper",
+    "Counterparty's paper"
+   ],
+   "uses": 6
+  },
+  {
+   "key": "customField/intakebusinesspurpose",
+   "kind": "customField",
+   "name": "C_IntakeBusinessPurpose",
+   "label": "Business Purpose",
+   "type": "Text",
+   "uses": 6
+  },
+  {
+   "key": "customField/intakecounterpartyemail",
+   "kind": "customField",
+   "name": "C_IntakeCounterpartyEmail",
+   "label": "Counterparty Signer Email",
+   "type": "Text",
+   "uses": 6
+  },
+  {
+   "key": "customField/intakediscount",
+   "kind": "customField",
+   "name": "C_IntakeDiscount",
+   "label": "Discount Percent",
+   "type": "Number",
+   "uses": 5
+  },
+  {
+   "key": "customField/deskdepartment",
+   "kind": "customField",
+   "name": "C_DeskDepartment",
+   "label": "Department",
+   "type": "Dropdown",
+   "options": [
+    "Sales",
+    "Partnerships",
+    "Corporate development",
+    "Procurement",
+    "Product",
+    "Engineering",
+    "Marketing",
+    "Human Resources",
+    "Legal",
+    "Finance",
+    "IT",
+    "Operations",
+    "Other"
+   ],
+   "uses": 4
+  },
+  {
+   "key": "customField/intakeawaredate",
+   "kind": "customField",
+   "name": "C_IntakeAwareDate",
+   "label": "Date Received or Discovered",
+   "type": "Date",
+   "uses": 4
+  },
+  {
+   "key": "customField/deskaiuse",
+   "kind": "customField",
+   "name": "C_DeskAIUse",
+   "label": "AI on Fontara Data",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No",
+    "Unknown"
+   ],
+   "uses": 3
+  },
+  {
+   "key": "customField/intakequantity",
+   "kind": "customField",
+   "name": "C_IntakeQuantity",
+   "label": "Quantity",
+   "type": "Number",
+   "uses": 3
+  },
+  {
+   "key": "customField/intaketermmonths",
+   "kind": "customField",
+   "name": "C_IntakeTermMonths",
+   "label": "Term in Months",
+   "type": "Number",
+   "uses": 3
+  },
+  {
+   "key": "customField/deskchannel",
+   "kind": "customField",
+   "name": "C_DeskChannel",
+   "label": "Marketing Channel",
+   "type": "Dropdown",
+   "options": [
+    "Web",
+    "Email",
+    "Social",
+    "Print",
+    "Event",
+    "Other"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/deskdatalocation",
+   "kind": "customField",
+   "name": "C_DeskDataLocation",
+   "label": "Data Location",
+   "type": "Dropdown",
+   "options": [
+    "United States",
+    "United Kingdom",
+    "EU or EEA",
+    "Multiple regions",
+    "Unknown"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/deskdealsize",
+   "kind": "customField",
+   "name": "C_DeskDealSize",
+   "label": "Deal Size",
+   "type": "Dropdown",
+   "options": [
+    "Up to 1,000,000 USD",
+    "Over 1,000,000 USD"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/deskgovofficial",
+   "kind": "customField",
+   "name": "C_DeskGovOfficial",
+   "label": "Government Official",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/deskmarkets",
+   "kind": "customField",
+   "name": "C_DeskMarkets",
+   "label": "Markets",
+   "type": "Dropdown",
+   "options": [
+    "United States",
+    "United Kingdom",
+    "EU or EEA",
+    "Global"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/desknegotiatedposition",
+   "kind": "customField",
+   "name": "C_DeskNegotiatedPosition",
+   "label": "Position Negotiated",
+   "type": "Dropdown",
+   "options": [
+    "Balanced",
+    "Favours Fontara",
+    "Favours the counterparty"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/deskplan",
+   "kind": "customField",
+   "name": "C_DeskPlan",
+   "label": "Plan Tier",
+   "type": "Dropdown",
+   "options": [
+    "Standard",
+    "Professional",
+    "Enterprise"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/deskrenewalterms",
+   "kind": "customField",
+   "name": "C_DeskRenewalTerms",
+   "label": "Renewal Terms",
+   "type": "Dropdown",
+   "options": [
+    "Auto-renews yearly",
+    "Fixed term",
+    "Follows the master agreement"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/desksalesagreementtype",
+   "kind": "customField",
+   "name": "C_DeskSalesAgreementType",
+   "label": "Sales Agreement Type",
+   "type": "Dropdown",
+   "options": [
+    "Customer agreement",
+    "MSA",
+    "Order Form",
+    "SOW"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/desksecurityreview",
+   "kind": "customField",
+   "name": "C_DeskSecurityReview",
+   "label": "Security Review Stage",
+   "type": "Dropdown",
+   "options": [
+    "Not started",
+    "In progress",
+    "Complete",
+    "Not applicable"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/desksubprocessors",
+   "kind": "customField",
+   "name": "C_DeskSubprocessors",
+   "label": "Sub-processors Used",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No",
+    "Unknown"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "customField/intakejobtitle",
+   "kind": "customField",
+   "name": "C_IntakeJobTitle",
+   "label": "Job Title",
+   "type": "Text",
+   "uses": 2
+  },
+  {
+   "key": "customField/intakenonstandard",
+   "kind": "customField",
+   "name": "C_IntakeNonStandard",
+   "label": "Non-standard Terms Requested",
+   "type": "Text",
+   "uses": 2
+  },
+  {
+   "key": "customField/intakeoveragerate",
+   "kind": "customField",
+   "name": "C_IntakeOverageRate",
+   "label": "Overage Rate",
+   "type": "Text",
+   "uses": 2
+  },
+  {
+   "key": "customField/deskacquisition",
+   "kind": "customField",
+   "name": "C_DeskAcquisition",
+   "label": "Acquisition Method",
+   "type": "Dropdown",
+   "options": [
+    "Purchase",
+    "Lease or rental"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskamendmenttype",
+   "kind": "customField",
+   "name": "C_DeskAmendmentType",
+   "label": "Amendment Type",
+   "type": "Dropdown",
+   "options": [
+    "Scope",
+    "Pricing",
+    "Term or extension",
+    "Entity or name change",
+    "Assignment",
+    "Data processing",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskbilling",
+   "kind": "customField",
+   "name": "C_DeskBilling",
+   "label": "Billing Model",
+   "type": "Dropdown",
+   "options": [
+    "Subscription billed annually upfront",
+    "Subscription billed quarterly",
+    "Subscription billed monthly",
+    "Usage-based",
+    "One-time fee"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskclaims",
+   "kind": "customField",
+   "name": "C_DeskClaims",
+   "label": "Makes Marketing Claims",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskconsultantgovofficial",
+   "kind": "customField",
+   "name": "C_DeskConsultantGovOfficial",
+   "label": "Consultant Is a Public Official",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskconsultantkind",
+   "kind": "customField",
+   "name": "C_DeskConsultantKind",
+   "label": "Consultant Kind",
+   "type": "Dropdown",
+   "options": [
+    "A firm",
+    "An individual: HR has confirmed contractor status",
+    "An individual: classification not yet confirmed"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskconsultingfees",
+   "kind": "customField",
+   "name": "C_DeskConsultingFees",
+   "label": "Consulting Fee Model",
+   "type": "Dropdown",
+   "options": [
+    "Fixed fee",
+    "Time and materials",
+    "Retainer"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskdataregions",
+   "kind": "customField",
+   "name": "C_DeskDataRegions",
+   "label": "Data Regions",
+   "type": "Dropdown",
+   "options": [
+    "EU or EEA",
+    "United Kingdom",
+    "United States",
+    "Multiple regions",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskdatarole",
+   "kind": "customField",
+   "name": "C_DeskDataRole",
+   "label": "Fontara Data Role",
+   "type": "Dropdown",
+   "options": [
+    "Controller",
+    "Processor",
+    "Sub-processor",
+    "Joint controller"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskdatatransfer",
+   "kind": "customField",
+   "name": "C_DeskDataTransfer",
+   "label": "Transfer Mechanism",
+   "type": "Dropdown",
+   "options": [
+    "No transfer",
+    "Yes: EU SCCs",
+    "Yes: UK IDTA or Addendum",
+    "Yes: EU-US Data Privacy Framework",
+    "Yes: adequacy decision",
+    "Yes: mechanism not yet known"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskdsartype",
+   "kind": "customField",
+   "name": "C_DeskDsarType",
+   "label": "Data Subject Request Type",
+   "type": "Dropdown",
+   "options": [
+    "Access",
+    "Deletion",
+    "Correction",
+    "Opt-out of sale or sharing",
+    "Portability",
+    "Objection or restriction"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskextensionreason",
+   "kind": "customField",
+   "name": "C_DeskExtensionReason",
+   "label": "Extension Reason",
+   "type": "Dropdown",
+   "options": [
+    "Bridge while renegotiating",
+    "RFP in progress",
+    "Project delay",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskfirstagreement",
+   "kind": "customField",
+   "name": "C_DeskFirstAgreement",
+   "label": "First Agreement Needed",
+   "type": "Dropdown",
+   "options": [
+    "MSA",
+    "Order Form",
+    "SOW",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskholdtrigger",
+   "kind": "customField",
+   "name": "C_DeskHoldTrigger",
+   "label": "Hold Trigger",
+   "type": "Dropdown",
+   "options": [
+    "Reasonably anticipated",
+    "Dispute or claim threatened",
+    "Claim filed",
+    "Investigation opened"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskinboundagreementtype",
+   "kind": "customField",
+   "name": "C_DeskInboundAgreementType",
+   "label": "Inbound Agreement Type",
+   "type": "Dropdown",
+   "options": [
+    "NDA",
+    "MSA",
+    "Customer agreement",
+    "Vendor agreement",
+    "Partnership agreement",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskincidenttype",
+   "kind": "customField",
+   "name": "C_DeskIncidentType",
+   "label": "Incident Type",
+   "type": "Dropdown",
+   "options": [
+    "Security breach",
+    "Personal data breach",
+    "Service outage",
+    "Lost or stolen device",
+    "Vendor or supplier incident",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskleaseaction",
+   "kind": "customField",
+   "name": "C_DeskLeaseAction",
+   "label": "Lease Action",
+   "type": "Dropdown",
+   "options": [
+    "New lease",
+    "Renewal",
+    "Expansion",
+    "Sublease (Fontara is landlord)",
+    "Surrender"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/desklegalarea",
+   "kind": "customField",
+   "name": "C_DeskLegalArea",
+   "label": "Legal Area",
+   "type": "Dropdown",
+   "options": [
+    "Contract question",
+    "Dispute, claim or investigation",
+    "Regulatory or compliance",
+    "Employment",
+    "Intellectual property",
+    "Corporate or entity matter",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/desklicense",
+   "kind": "customField",
+   "name": "C_DeskLicense",
+   "label": "Open Source Licence",
+   "type": "Dropdown",
+   "options": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause or BSD-3-Clause",
+    "ISC",
+    "MPL-2.0",
+    "LGPL-2.1 or LGPL-3.0",
+    "GPL-2.0",
+    "GPL-3.0",
+    "AGPL-3.0",
+    "EPL-2.0",
+    "SSPL or BUSL (source-available)",
+    "Other or no license"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskmarkconsent",
+   "kind": "customField",
+   "name": "C_DeskMarkConsent",
+   "label": "Trademark Consent",
+   "type": "Dropdown",
+   "options": [
+    "Yes: written consent on file",
+    "Yes: covered by an existing agreement",
+    "Yes: consent not yet obtained"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskmarkdirection",
+   "kind": "customField",
+   "name": "C_DeskMarkDirection",
+   "label": "Whose Marks",
+   "type": "Dropdown",
+   "options": [
+    "A third party wants to use Fontara's marks",
+    "Fontara wants to use a third party's marks",
+    "Both (co-branding)"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskmattertype",
+   "kind": "customField",
+   "name": "C_DeskMatterType",
+   "label": "Matter Type",
+   "type": "Dropdown",
+   "options": [
+    "Litigation",
+    "Government or regulatory investigation",
+    "Internal investigation",
+    "Employment claim",
+    "Intellectual property dispute",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskndapaper",
+   "kind": "customField",
+   "name": "C_DeskNdaPaper",
+   "label": "NDA Paper",
+   "type": "Dropdown",
+   "options": [
+    "Fontara's standard NDA",
+    "The counterparty's NDA"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskndapurpose",
+   "kind": "customField",
+   "name": "C_DeskNdaPurpose",
+   "label": "NDA Purpose",
+   "type": "Dropdown",
+   "options": [
+    "Sales opportunity",
+    "Partnership or integration",
+    "Mergers and acquisitions",
+    "Vendor evaluation",
+    "Hiring a contractor or consultant",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskndaurgency",
+   "kind": "customField",
+   "name": "C_DeskNdaUrgency",
+   "label": "NDA Turnaround",
+   "type": "Dropdown",
+   "options": [
+    "Standard: within 3 business days",
+    "Urgent: needed within 1 business day"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskossmodify",
+   "kind": "customField",
+   "name": "C_DeskOssModify",
+   "label": "Use or Modify",
+   "type": "Dropdown",
+   "options": [
+    "Use as-is",
+    "Modify or fork"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskossusage",
+   "kind": "customField",
+   "name": "C_DeskOssUsage",
+   "label": "How the Code Is Used",
+   "type": "Dropdown",
+   "options": [
+    "Internal tool only",
+    "Distributed in our product",
+    "Distributed on-prem or in a mobile app",
+    "Offered as a service"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskpartnermarks",
+   "kind": "customField",
+   "name": "C_DeskPartnerMarks",
+   "label": "Partner Marks Used",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskpartnershiptype",
+   "kind": "customField",
+   "name": "C_DeskPartnershipType",
+   "label": "Partnership Type",
+   "type": "Dropdown",
+   "options": [
+    "Reseller or referral",
+    "Co-marketing",
+    "Technology / integration",
+    "Licensing"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskpolicytopic",
+   "kind": "customField",
+   "name": "C_DeskPolicyTopic",
+   "label": "Policy Area",
+   "type": "Dropdown",
+   "options": [
+    "Data privacy",
+    "Gifts, hospitality or anti-bribery",
+    "Conflicts of interest",
+    "Export controls or sanctions",
+    "Insider trading",
+    "Whistleblowing or ethics concern",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskpremisesuse",
+   "kind": "customField",
+   "name": "C_DeskPremisesUse",
+   "label": "Premises Use",
+   "type": "Dropdown",
+   "options": [
+    "Office",
+    "Warehouse",
+    "Lab",
+    "Retail",
+    "Data center"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskprivacylaw",
+   "kind": "customField",
+   "name": "C_DeskPrivacyLaw",
+   "label": "Privacy Law",
+   "type": "Dropdown",
+   "options": [
+    "EU GDPR",
+    "UK GDPR",
+    "California CCPA/CPRA",
+    "Other US state law",
+    "Other or unknown"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskprocesstype",
+   "kind": "customField",
+   "name": "C_DeskProcessType",
+   "label": "Legal Process Type",
+   "type": "Dropdown",
+   "options": [
+    "Subpoena",
+    "Court order",
+    "Law-enforcement request",
+    "Regulator inquiry",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskpromotion",
+   "kind": "customField",
+   "name": "C_DeskPromotion",
+   "label": "Promotion Type",
+   "type": "Dropdown",
+   "options": [
+    "None",
+    "Contest or sweepstakes",
+    "Influencer or paid endorsement",
+    "Discount or special offer"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskrenewalaction",
+   "kind": "customField",
+   "name": "C_DeskRenewalAction",
+   "label": "Renewal Action",
+   "type": "Dropdown",
+   "options": [
+    "Renew as-is",
+    "Renew with changes or renegotiate"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/desksecurityask",
+   "kind": "customField",
+   "name": "C_DeskSecurityAsk",
+   "label": "Security Ask",
+   "type": "Dropdown",
+   "options": [
+    "Security questionnaire",
+    "Security exhibit or addendum",
+    "Privacy or DPA questions",
+    "Audit or penetration-test request",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/desksettlementparty",
+   "kind": "customField",
+   "name": "C_DeskSettlementParty",
+   "label": "Settling Party",
+   "type": "Dropdown",
+   "options": [
+    "Employee or former employee",
+    "Customer",
+    "Vendor or supplier",
+    "Other third party"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/desksettlementstage",
+   "kind": "customField",
+   "name": "C_DeskSettlementStage",
+   "label": "Dispute Stage",
+   "type": "Dropdown",
+   "options": [
+    "Dispute or claim threatened",
+    "Claim filed",
+    "Investigation opened"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskseverity",
+   "kind": "customField",
+   "name": "C_DeskSeverity",
+   "label": "Severity",
+   "type": "Dropdown",
+   "options": [
+    "SEV1 Critical",
+    "SEV2 High",
+    "SEV3 Medium",
+    "SEV4 Low"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/desksignaturebasis",
+   "kind": "customField",
+   "name": "C_DeskSignatureBasis",
+   "label": "Signature Basis",
+   "type": "Dropdown",
+   "options": [
+    "Approved by Legal",
+    "Unmodified Fontara template",
+    "Neither"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/desksowfees",
+   "kind": "customField",
+   "name": "C_DeskSowFees",
+   "label": "SOW Fee Model",
+   "type": "Dropdown",
+   "options": [
+    "Fixed fee",
+    "Time and materials",
+    "Milestone payments"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/desksowsubcontractors",
+   "kind": "customField",
+   "name": "C_DeskSowSubcontractors",
+   "label": "Subcontractors on the SOW",
+   "type": "Dropdown",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/desksponsorshipside",
+   "kind": "customField",
+   "name": "C_DeskSponsorshipSide",
+   "label": "Sponsorship Direction",
+   "type": "Dropdown",
+   "options": [
+    "Buying: Fontara pays the sponsorship",
+    "Selling: Fontara receives sponsorship"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskterminationdispute",
+   "kind": "customField",
+   "name": "C_DeskTerminationDispute",
+   "label": "Dispute Before Termination",
+   "type": "Dropdown",
+   "options": [
+    "Not raised with them",
+    "Discussed informally",
+    "Formal notice sent",
+    "Dispute or claim threatened",
+    "Claim filed"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskterminationreason",
+   "kind": "customField",
+   "name": "C_DeskTerminationReason",
+   "label": "Reason for Termination",
+   "type": "Dropdown",
+   "options": [
+    "Convenience",
+    "Breach",
+    "Non-renewal",
+    "Mutual agreement",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskterritory",
+   "kind": "customField",
+   "name": "C_DeskTerritory",
+   "label": "Territory",
+   "type": "Dropdown",
+   "options": [
+    "United States",
+    "United Kingdom",
+    "EU or EEA",
+    "Global",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskthirdpartymarks",
+   "kind": "customField",
+   "name": "C_DeskThirdPartyMarks",
+   "label": "Third-Party Marks Used",
+   "type": "Dropdown",
+   "options": [
+    "No",
+    "Yes: written consent on file",
+    "Yes: consent not yet obtained"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/deskvendoragreementtype",
+   "kind": "customField",
+   "name": "C_DeskVendorAgreementType",
+   "label": "Vendor Agreement Type",
+   "type": "Dropdown",
+   "options": [
+    "Purchase agreement",
+    "Services agreement",
+    "Subscription / SaaS",
+    "Supply agreement",
+    "Other"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "customField/intakeaddress",
+   "kind": "customField",
+   "name": "C_IntakeAddress",
+   "label": "Property Address",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakecompensation",
+   "kind": "customField",
+   "name": "C_IntakeCompensation",
+   "label": "Base Compensation",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakecontactphone",
+   "kind": "customField",
+   "name": "C_IntakeContactPhone",
+   "label": "Contact Phone",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakecontractamount",
+   "kind": "customField",
+   "name": "C_IntakeContractAmount",
+   "label": "Contract Amount",
+   "type": "Currency",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakeemergencycontact",
+   "kind": "customField",
+   "name": "C_IntakeEmergencyContact",
+   "label": "Fontara Emergency Contact",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakehostapprover",
+   "kind": "customField",
+   "name": "C_IntakeHostApprover",
+   "label": "Hosting Provider Approver",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakehostapproveremail",
+   "kind": "customField",
+   "name": "C_IntakeHostApproverEmail",
+   "label": "Hosting Provider Approver Email",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakehostingprovider",
+   "kind": "customField",
+   "name": "C_IntakeHostingProvider",
+   "label": "Hosting Provider",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakeoutofscope",
+   "kind": "customField",
+   "name": "C_IntakeOutOfScope",
+   "label": "Out of Scope",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakesitepostalcode",
+   "kind": "customField",
+   "name": "C_IntakeSitePostalCode",
+   "label": "Site Postal Code",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakesourceips",
+   "kind": "customField",
+   "name": "C_IntakeSourceIps",
+   "label": "Source IP Addresses",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intaketestend",
+   "kind": "customField",
+   "name": "C_IntakeTestEnd",
+   "label": "Testing Ends",
+   "type": "Date",
+   "uses": 1
+  },
+  {
+   "key": "customField/intaketesthours",
+   "kind": "customField",
+   "name": "C_IntakeTestHours",
+   "label": "Testing Hours",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intaketestscope",
+   "kind": "customField",
+   "name": "C_IntakeTestScope",
+   "label": "Systems in Scope",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "customField/intaketeststart",
+   "kind": "customField",
+   "name": "C_IntakeTestStart",
+   "label": "Testing Starts",
+   "type": "Date",
+   "uses": 1
+  },
+  {
+   "key": "customField/intakevendoremergencycontact",
+   "kind": "customField",
+   "name": "C_IntakeVendorEmergencyContact",
+   "label": "Testing Firm Emergency Contact",
+   "type": "Text",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/pending-approval",
+   "kind": "requestStatus",
+   "name": "Pending Approval",
+   "uses": 19
+  },
+  {
+   "key": "requestStatus/in-progress",
+   "kind": "requestStatus",
+   "name": "In Progress",
+   "uses": 10
+  },
+  {
+   "key": "requestStatus/business-review",
+   "kind": "requestStatus",
+   "name": "Business Review",
+   "uses": 8
+  },
+  {
+   "key": "requestStatus/legal-review",
+   "kind": "requestStatus",
+   "name": "Legal Review",
+   "uses": 8
+  },
+  {
+   "key": "requestStatus/ready-for-signature",
+   "kind": "requestStatus",
+   "name": "Ready for Signature",
+   "uses": 4
+  },
+  {
+   "key": "requestStatus/in-legal-review",
+   "kind": "requestStatus",
+   "name": "In Legal Review",
+   "uses": 3
+  },
+  {
+   "key": "requestStatus/in-triage",
+   "kind": "requestStatus",
+   "name": "In Triage",
+   "uses": 2
+  },
+  {
+   "key": "requestStatus/renewal-approved",
+   "kind": "requestStatus",
+   "name": "Renewal Approved",
+   "uses": 2
+  },
+  {
+   "key": "requestStatus/renewal-declined",
+   "kind": "requestStatus",
+   "name": "Renewal Declined",
+   "uses": 2
+  },
+  {
+   "key": "requestStatus/authorization-in-progress",
+   "kind": "requestStatus",
+   "name": "Authorization in Progress",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/authorized",
+   "kind": "requestStatus",
+   "name": "Authorized",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/closed",
+   "kind": "requestStatus",
+   "name": "Closed",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/commercial-legal",
+   "kind": "requestStatus",
+   "name": "Commercial Legal",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/data-protection-review",
+   "kind": "requestStatus",
+   "name": "Data Protection Review",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/deal-desk-review",
+   "kind": "requestStatus",
+   "name": "Deal Desk Review",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/dpia-required",
+   "kind": "requestStatus",
+   "name": "DPIA Required",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/escalated-to-vp",
+   "kind": "requestStatus",
+   "name": "Escalated to VP",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/gc-review-non-standard",
+   "kind": "requestStatus",
+   "name": "GC Review — Non-Standard",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/hold-notice-pending",
+   "kind": "requestStatus",
+   "name": "Hold Notice Pending",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/hold-notice-urgent",
+   "kind": "requestStatus",
+   "name": "Hold Notice Urgent",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/hr-legal-review",
+   "kind": "requestStatus",
+   "name": "HR Legal Review",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/in-review-finance",
+   "kind": "requestStatus",
+   "name": "In Review – Finance",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/nda-signed",
+   "kind": "requestStatus",
+   "name": "NDA Signed",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/new",
+   "kind": "requestStatus",
+   "name": "New",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/notice-clock-running",
+   "kind": "requestStatus",
+   "name": "Notice Clock Running",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/privacy-review",
+   "kind": "requestStatus",
+   "name": "Privacy Review",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/privacy-security-review",
+   "kind": "requestStatus",
+   "name": "Privacy & Security Review",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/procurement-legal",
+   "kind": "requestStatus",
+   "name": "Procurement Legal",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/procurement-legal-review",
+   "kind": "requestStatus",
+   "name": "Procurement Legal Review",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/procurement-review",
+   "kind": "requestStatus",
+   "name": "Procurement Review",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/ready-to-finalize",
+   "kind": "requestStatus",
+   "name": "Ready to Finalize",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/renewal-in-review",
+   "kind": "requestStatus",
+   "name": "Renewal In Review",
+   "uses": 1
+  },
+  {
+   "key": "requestStatus/waiting-on-counterparty",
+   "kind": "requestStatus",
+   "name": "Waiting on Counterparty",
+   "uses": 1
+  },
+  {
+   "key": "group/executive",
+   "kind": "group",
+   "name": "Executive",
+   "uses": 1
+  },
+  {
+   "key": "group/finance",
+   "kind": "group",
+   "name": "Finance",
+   "uses": 1
+  },
+  {
+   "key": "group/hr",
+   "kind": "group",
+   "name": "HR",
+   "uses": 1
+  },
+  {
+   "key": "group/it-security",
+   "kind": "group",
+   "name": "IT/Security",
+   "uses": 1
+  },
+  {
+   "key": "group/legal",
+   "kind": "group",
+   "name": "Legal",
+   "uses": 1
+  },
+  {
+   "key": "group/operations",
+   "kind": "group",
+   "name": "Operations",
+   "uses": 1
+  },
+  {
+   "key": "group/procurement",
+   "kind": "group",
+   "name": "Procurement",
+   "uses": 1
+  },
+  {
+   "key": "group/sales",
+   "kind": "group",
+   "name": "Sales",
+   "uses": 1
+  },
+  {
+   "key": "signingGroup/finance",
+   "kind": "signingGroup",
+   "name": "Finance",
+   "uses": 1
+  },
+  {
+   "key": "signingGroup/finance-approvers",
+   "kind": "signingGroup",
+   "name": "Finance Approvers",
+   "uses": 1
+  },
+  {
+   "key": "signingGroup/legal",
+   "kind": "signingGroup",
+   "name": "Legal",
+   "uses": 1
+  },
+  {
+   "key": "permissionProfile/executive-read-only",
+   "kind": "permissionProfile",
+   "name": "Executive (read-only)",
+   "uses": 1
+  },
+  {
+   "key": "permissionProfile/finance",
+   "kind": "permissionProfile",
+   "name": "Finance",
+   "uses": 1
+  },
+  {
+   "key": "permissionProfile/legal",
+   "kind": "permissionProfile",
+   "name": "Legal",
+   "uses": 1
+  },
+  {
+   "key": "permissionProfile/procurement",
+   "kind": "permissionProfile",
+   "name": "Procurement",
+   "uses": 1
+  },
+  {
+   "key": "permissionProfile/sales",
+   "kind": "permissionProfile",
+   "name": "Sales",
+   "uses": 1
+  },
+  {
+   "key": "agent/account-brief",
+   "kind": "agent",
+   "name": "Account Brief",
+   "label": "Prepares a one-page brief on a named customer from our signed agreements: one row per master family with its children, total value and next date as its agreemen",
+   "uses": 1
+  },
+  {
+   "key": "agent/ad-risk-based-triage-agent",
+   "kind": "agent",
+   "name": "AD Risk Based Triage Agent",
+   "label": "Analyzes an Agreement Desk intake request by reviewing request details, activity, attached documents, related Salesforce and agreement data, and available AI-As",
+   "uses": 1
+  },
+  {
+   "key": "agent/address-splitter",
+   "kind": "agent",
+   "name": "Address Splitter",
+   "label": "Splits a free-text postal address into street, city, state or region, and postal code, so a workflow can fill a document's address fields from one answer.",
+   "uses": 1
+  },
+  {
+   "key": "agent/approval-brief",
+   "kind": "agent",
+   "name": "Approval Brief",
+   "label": "Writes the brief an approver reads before deciding — what is being approved, the value and term, what deviates from standard, and a recommendation — from the ag",
+   "uses": 1
+  },
+  {
+   "key": "agent/auto-renewal-risk-analysis",
+   "kind": "agent",
+   "name": "Auto Renewal Risk Analysis",
+   "label": "Flags terms in auto-renewal contract that should be renegotiated prior to renewal due to risk or unfavorable position, with a link that opens each agreement",
+   "uses": 1
+  },
+  {
+   "key": "agent/breach-notice-clock",
+   "kind": "agent",
+   "name": "Breach Notice Clock",
+   "label": "For a security incident, returns each customer's strictest breach-notification clock from its agreement: the deadline, the notice method and addressee, and the ",
+   "uses": 1
+  },
+  {
+   "key": "agent/change-of-control-checker",
+   "kind": "agent",
+   "name": "Change of Control Checker",
+   "label": "Reads the assignment and change of control clauses of Fontara's agreements: whether an acquisition of Fontara or a group reorganisation needs the other party's ",
+   "uses": 1
+  },
+  {
+   "key": "agent/compliance-notes-agent",
+   "kind": "agent",
+   "name": "Compliance Notes Agent",
+   "label": "Generates compliance notes for our teams from the Agreement Desk request that holds a signed supplier agreement: a Word document of the key terms, each team's o",
+   "uses": 1
+  },
+  {
+   "key": "agent/contract-intake-questioner",
+   "kind": "agent",
+   "name": "Contract Intake Questioner",
+   "label": "Asks a requester a few short questions to find out which contract they need, then names it and the facts Legal will want.",
+   "uses": 1
+  },
+  {
+   "key": "agent/contract-system-verification",
+   "kind": "agent",
+   "name": "Contract System Verification",
+   "label": "Checks named agreements against our billing system extract, its knowledge file. Tier 1 (price or rate, dates, entity) and Tier 2 (currency, payment terms) are c",
+   "uses": 1
+  },
+  {
+   "key": "agent/counterparty-brief-fontara-copy",
+   "kind": "agent",
+   "name": "Counterparty Brief Fontara copy",
+   "label": "A copy of Docusign's ready-to-deploy Counterparty Brief Agent: a short brief on a counterparty from the agreements we hold with them — active agreements, total ",
+   "uses": 1
+  },
+  {
+   "key": "agent/data-use-rights-checker",
+   "kind": "agent",
+   "name": "Data Use Rights Checker",
+   "label": "Answers what a vendor may do with our data, from the data-use clause of its agreement: service only, aggregated and de-identified use, training unless we opt ou",
+   "uses": 1
+  },
+  {
+   "key": "agent/deal-desk-crm-check",
+   "kind": "agent",
+   "name": "Deal Desk CRM Check",
+   "label": "Compares an order form's commercial terms with the opportunity in Salesforce — amount, term, products, close date — and lists every mismatch for the deal desk b",
+   "uses": 1
+  },
+  {
+   "key": "agent/docusign-capabilities-guide",
+   "kind": "agent",
+   "name": "Docusign Capabilities Guide",
+   "label": "Answers questions about what Docusign IAM can do and how to set it up — eSignature, Workflow Builder workflows, Agreement Desk, Web Forms, Agreement Manager, Do",
+   "uses": 1
+  },
+  {
+   "key": "agent/dpa-coverage-check",
+   "kind": "agent",
+   "name": "DPA Coverage Check",
+   "label": "Searches our agreements for a signed data processing agreement with a named vendor and answers Yes, Referenced, not on file, No, or Not needed, naming the DPA o",
+   "uses": 1
+  },
+  {
+   "key": "agent/envelope-status-helper",
+   "kind": "agent",
+   "name": "Envelope Status Helper",
+   "label": "Looks up eSignature envelopes and templates for the person asking: who has signed, who is next, when it was sent. It can resend or void an envelope only after t",
+   "uses": 1
+  },
+  {
+   "key": "agent/execution-check",
+   "kind": "agent",
+   "name": "Execution Check",
+   "label": "Checks how an agreement was signed against our four signing rules, its knowledge file: both parties signed, the signer has authority for the value, the signing ",
+   "uses": 1
+  },
+  {
+   "key": "agent/exit-terms-reviewer",
+   "kind": "agent",
+   "name": "Exit Terms Reviewer",
+   "label": "Answers the five exit questions for a vendor agreement from its text: the next point we can leave, the cost to leave, transition help, getting the data back, an",
+   "uses": 1
+  },
+  {
+   "key": "agent/force-majeure-reader",
+   "kind": "agent",
+   "name": "Force Majeure Reader",
+   "label": "Reads a vendor agreement's force majeure clause from its text: whether the event counts (cyber attacks, the vendor's own systems), the vendor's continuity duty,",
+   "uses": 1
+  },
+  {
+   "key": "agent/insurance-certificate-checker",
+   "kind": "agent",
+   "name": "Insurance Certificate Checker",
+   "label": "Compares each vendor agreement's insurance clause with the certificate of insurance on file, its knowledge file, and lists certificates that have lapsed, expire",
+   "uses": 1
+  },
+  {
+   "key": "agent/key-terms-summary",
+   "kind": "agent",
+   "name": "Key Terms Summary",
+   "label": "Reads one signed agreement and writes a short summary of its key terms: the parties, the term and renewal, the notice period, fees and termination. In a workflo",
+   "uses": 1
+  },
+  {
+   "key": "agent/legal-hold-builder",
+   "kind": "agent",
+   "name": "Legal Hold Builder",
+   "label": "Builds the starting point of a legal hold for a dispute with a named counterparty from its agreements: every agreement in scope, the people named in them on bot",
+   "uses": 1
+  },
+  {
+   "key": "agent/liability-cap-checker",
+   "kind": "agent",
+   "name": "Liability Cap Checker",
+   "label": "Reads the limitation of liability clause and says what the cap is, how it compares to the fees, and what is carved out, with a link that opens each agreement",
+   "uses": 1
+  },
+  {
+   "key": "agent/mfn-check",
+   "kind": "agent",
+   "name": "MFN Check",
+   "label": "Given a proposed deal (product, user count, annual price, term and payment terms), checks every signed customer agreement for the same product with a most-favou",
+   "uses": 1
+  },
+  {
+   "key": "agent/milestone-acceptance-reader",
+   "kind": "agent",
+   "name": "Milestone Acceptance Reader",
+   "label": "For each delivered milestone in our milestone acceptance log, its knowledge file, reads the statement of work's acceptance section and fees clause and says what",
+   "uses": 1
+  },
+  {
+   "key": "agent/msa-positions-guide",
+   "kind": "agent",
+   "name": "MSA Positions Guide",
+   "label": "Answers questions about our negotiating positions on master services agreement clauses (Standard, Acceptable and Fallback), for the sell side (our own paper) an",
+   "uses": 1
+  },
+  {
+   "key": "agent/nda-deviation-review",
+   "kind": "agent",
+   "name": "NDA Deviation Review",
+   "label": "Analyzes a counterparty NDA stored in Agreement Manager and compares its clause language against our standard mutual NDA positions for term, governing law, non-",
+   "uses": 1
+  },
+  {
+   "key": "agent/nda-quick-check",
+   "kind": "agent",
+   "name": "NDA Quick Check",
+   "label": "Checks a non-disclosure agreement against our NDA standard — mutuality, term, carve-outs, residuals, non-solicit and governing law — and says whether it can be ",
+   "uses": 1
+  },
+  {
+   "key": "agent/notice-address-check",
+   "kind": "agent",
+   "name": "Notice Address Check",
+   "label": "Checks where each agreement sends notices to Fontara against Fontara's current offices and notice roles, its knowledge file, and flags former addresses and role",
+   "uses": 1
+  },
+  {
+   "key": "agent/obligation-extractor",
+   "kind": "agent",
+   "name": "Obligation Extractor",
+   "label": "Reads a signed agreement and lists the obligations Fontara has taken on — what, who owns it, and when it is due — with the next deadline called out.",
+   "uses": 1
+  },
+  {
+   "key": "agent/pilot-end-check",
+   "kind": "agent",
+   "name": "Pilot End Check",
+   "label": "Reads a pilot or evaluation agreement and says when the pilot ends, what happens at the end (converts to paid, extends, or stops), what notice is needed, and wh",
+   "uses": 1
+  },
+  {
+   "key": "agent/price-increase-checker",
+   "kind": "agent",
+   "name": "Price Increase Checker",
+   "label": "Checks a vendor's price-increase letter against its agreement: the renewal pricing clause (capped, CPI-linked, list price or same fees), the notice the vendor m",
+   "uses": 1
+  },
+  {
+   "key": "agent/relationship-next-action",
+   "kind": "agent",
+   "name": "Relationship Next Action",
+   "label": "Builds a short brief on a counterparty from every agreement we hold with it — what is active, what it is worth, what renews soon and what to do next.",
+   "uses": 1
+  },
+  {
+   "key": "agent/renewal-notice-watcher",
+   "kind": "agent",
+   "name": "Renewal Notice Watcher",
+   "label": "Finds an agreement's renewal terms and notice window and tells the owner what to do — renew, renegotiate or give notice — and by which date, with a link that op",
+   "uses": 1
+  },
+  {
+   "key": "agent/renewal-terms-chat",
+   "kind": "agent",
+   "name": "Renewal Terms Chat",
+   "label": "Answers account managers' questions in Docusign chat about when an agreement renews or expires and what notice it needs, from the signed agreements in Agreement",
+   "uses": 1
+  },
+  {
+   "key": "agent/request-intake-classifier",
+   "kind": "agent",
+   "name": "Request Intake Classifier",
+   "label": "Reads a free-text description of what someone needs from Legal and classifies it — which request type, how urgent, and a one-line title — so intake can route it",
+   "uses": 1
+  },
+  {
+   "key": "agent/revenue-whitespace-intelligence",
+   "kind": "agent",
+   "name": "Revenue Whitespace Intelligence",
+   "label": "Analyzes Salesforce or other CRM signals together with agreement and contract data to identify and rank the best whitespace revenue opportunities across a selle",
+   "uses": 1
+  },
+  {
+   "key": "agent/service-credit-checker",
+   "kind": "agent",
+   "name": "Service Credit Checker",
+   "label": "Reads each vendor agreement's service level and credit clause (uptime commitment, credit per shortfall, claim window, how to claim) against Fontara's availabili",
+   "uses": 1
+  },
+  {
+   "key": "agent/subprocessor-notice-checker",
+   "kind": "agent",
+   "name": "Subprocessor Notice Checker",
+   "label": "For a new sub-processor, returns what each customer agreement requires before we engage it: consent first, then notice periods, and what an objection gives the ",
+   "uses": 1
+  },
+  {
+   "key": "agent/supplier-redline-reviewer",
+   "kind": "agent",
+   "name": "Supplier Redline Reviewer",
+   "label": "Compares a supplier's returned MSA with the negotiation playbook: accepts, counters or holds each term, scores the risk, and returns one XML document (Negotiati",
+   "uses": 1
+  },
+  {
+   "key": "agent/supplier-renewal-analyst",
+   "kind": "agent",
+   "name": "Supplier Renewal Analyst",
+   "label": "Reads a supplier relationship (the expiring MSA, amendments, SOWs, change orders, insurance certificates, order forms) inside its renewal window, finds the oper",
+   "uses": 1
+  },
+  {
+   "key": "agent/template-drafter",
+   "kind": "agent",
+   "name": "Template Drafter",
+   "label": "Finds the right document template for a request and drafts the agreement from it once the person confirms the template and the values.",
+   "uses": 1
+  },
+  {
+   "key": "agent/third-party-paper-triage",
+   "kind": "agent",
+   "name": "Third Party Paper Triage",
+   "label": "Reviews a counterparty's own contract paper for Fontara, extracts the commercial and legal terms that matter, classifies it GREEN, YELLOW or RED against Fontara",
+   "uses": 1
+  },
+  {
+   "key": "agent/usage-terms-reader",
+   "kind": "agent",
+   "name": "Usage Terms Reader",
+   "label": "For each usage agreement, returns the annual commitment, the tier table, the overage rate and what triggers it, and the true-up date, each with the clause it ca",
+   "uses": 1
+  },
+  {
+   "key": "agent/vendor-incident-terms",
+   "kind": "agent",
+   "name": "Vendor Incident Terms",
+   "label": "For a vendor's security or privacy incident: reads the vendor's agreement for what it owes after an incident (breach notice and its timing, cooperation, logs an",
+   "uses": 1
+  },
+  {
+   "key": "agent/vendor-paper-router",
+   "kind": "agent",
+   "name": "Vendor Paper Router",
+   "label": "Reviews a supplier's own form of agreement (third-party paper) with the vendor context record and decides which review teams must see it (Legal, Finance, InfoSe",
+   "uses": 1
+  },
+  {
+   "key": "agent/vendor-risk-summary",
+   "kind": "agent",
+   "name": "Vendor Risk Summary",
+   "label": "Summarises the contractual risk of taking on or renewing a supplier — data access, liability, insurance, security terms and existing agreements — and recommends",
+   "uses": 1
+  },
+  {
+   "key": "clmAttributeGroup/agreement-profile",
+   "kind": "clmAttributeGroup",
+   "name": "Agreement Profile",
+   "uses": 2
+  },
+  {
+   "key": "clmAttributeGroup/counterparty-profile",
+   "kind": "clmAttributeGroup",
+   "name": "Counterparty Profile",
+   "uses": 1
+  },
+  {
+   "key": "clmAttribute/agreement-profile-agreement-type",
+   "kind": "clmAttribute",
+   "name": "Agreement Profile.Agreement Type",
+   "type": "Drop Down",
+   "options": [
+    "Master Service Agreement",
+    "Statement Of Work",
+    "Non-Disclosure Agreement",
+    "Services Agreement",
+    "Order Form",
+    "Subscription",
+    "Amendment",
+    "Change Order",
+    "Privacy and Security",
+    "Purchase Order",
+    "Supply / Distribution",
+    "Lease",
+    "Engagement Letter",
+    "Miscellaneous"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "clmAttribute/agreement-profile-counterparty",
+   "kind": "clmAttribute",
+   "name": "Agreement Profile.Counterparty",
+   "type": "String",
+   "uses": 2
+  },
+  {
+   "key": "clmAttribute/agreement-profile-department",
+   "kind": "clmAttribute",
+   "name": "Agreement Profile.Department",
+   "type": "Drop Down",
+   "options": [
+    "Sales",
+    "IT",
+    "Facilities",
+    "Marketing",
+    "Operations",
+    "Finance",
+    "Human Resources",
+    "Legal"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "clmAttribute/agreement-profile-legal-entity",
+   "kind": "clmAttribute",
+   "name": "Agreement Profile.Legal Entity",
+   "type": "Drop Down",
+   "options": [
+    "Fontara, Inc.",
+    "Fontara UK Ltd",
+    "Fontara Europe Ltd",
+    "Fontara GmbH"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "clmAttribute/agreement-profile-line-of-business",
+   "kind": "clmAttribute",
+   "name": "Agreement Profile.Line of Business",
+   "type": "Drop Down",
+   "options": [
+    "Sales",
+    "Procurement",
+    "Human Resources"
+   ],
+   "uses": 2
+  },
+  {
+   "key": "clmAttribute/agreement-profile-information-classification",
+   "kind": "clmAttribute",
+   "name": "Agreement Profile.Information Classification",
+   "type": "Drop Down",
+   "options": [
+    "Public",
+    "Internal",
+    "Confidential",
+    "Restricted"
+   ],
+   "uses": 1
+  },
+  {
+   "key": "clmAttribute/counterparty-profile-counterparty-country",
+   "kind": "clmAttribute",
+   "name": "Counterparty Profile.Counterparty Country",
+   "type": "Dynamic Drop Down",
+   "uses": 1
+  },
+  {
+   "key": "clmAttribute/counterparty-profile-counterparty-industry",
+   "kind": "clmAttribute",
+   "name": "Counterparty Profile.Counterparty Industry",
+   "type": "Dynamic Drop Down",
+   "uses": 1
+  },
+  {
+   "key": "clmAttribute/counterparty-profile-counterparty-region",
+   "kind": "clmAttribute",
+   "name": "Counterparty Profile.Counterparty Region",
+   "type": "Dynamic Drop Down",
+   "uses": 1
+  },
+  {
+   "key": "clmAttribute/counterparty-profile-counterparty-state",
+   "kind": "clmAttribute",
+   "name": "Counterparty Profile.Counterparty State",
+   "type": "Dynamic Drop Down",
+   "uses": 1
+  },
+  {
+   "key": "clmAttribute/counterparty-profile-counterparty-type",
+   "kind": "clmAttribute",
+   "name": "Counterparty Profile.Counterparty Type",
+   "type": "Dynamic Drop Down",
+   "uses": 1
+  },
+  {
+   "key": "webformField/sign-agree",
+   "kind": "webformField",
+   "name": "sign_agree",
+   "label": "I agree to sign electronically, and I certify the statements above.",
+   "type": "checkbox",
+   "uses": 30
+  },
+  {
+   "key": "webformField/sign-date",
+   "kind": "webformField",
+   "name": "sign_date",
+   "label": "Date",
+   "type": "date",
+   "uses": 30
+  },
+  {
+   "key": "webformField/sign-name",
+   "kind": "webformField",
+   "name": "sign_name",
+   "label": "Type your full legal name as your signature",
+   "type": "text",
+   "uses": 30
+  },
+  {
+   "key": "webformField/email",
+   "kind": "webformField",
+   "name": "email",
+   "label": "Email",
+   "type": "email",
+   "uses": 21
+  },
+  {
+   "key": "webformField/phone",
+   "kind": "webformField",
+   "name": "phone",
+   "label": "Phone",
+   "type": "phone",
+   "uses": 15
+  },
+  {
+   "key": "webformField/dob",
+   "kind": "webformField",
+   "name": "dob",
+   "label": "Date of birth",
+   "type": "date",
+   "uses": 14
+  },
+  {
+   "key": "webformField/entity",
+   "kind": "webformField",
+   "name": "entity",
+   "label": "Your employing entity",
+   "type": "radio",
+   "uses": 12
+  },
+  {
+   "key": "webformField/first-name",
+   "kind": "webformField",
+   "name": "first_name",
+   "label": "First name",
+   "type": "text",
+   "uses": 11
+  },
+  {
+   "key": "webformField/last-name",
+   "kind": "webformField",
+   "name": "last_name",
+   "label": "Last name",
+   "type": "text",
+   "uses": 11
+  },
+  {
+   "key": "webformField/requester-email",
+   "kind": "webformField",
+   "name": "requester_email",
+   "label": "Your work email",
+   "type": "email",
+   "uses": 10
+  },
+  {
+   "key": "webformField/home-city",
+   "kind": "webformField",
+   "name": "home_city",
+   "label": "City or town",
+   "type": "text",
+   "uses": 8
+  },
+  {
+   "key": "webformField/home-line1",
+   "kind": "webformField",
+   "name": "home_line1",
+   "label": "Street address",
+   "type": "text",
+   "uses": 8
+  },
+  {
+   "key": "webformField/home-line2",
+   "kind": "webformField",
+   "name": "home_line2",
+   "label": "Apartment, suite, unit or building (optional)",
+   "type": "text",
+   "uses": 8
+  },
+  {
+   "key": "webformField/home-state",
+   "kind": "webformField",
+   "name": "home_state",
+   "label": "State",
+   "type": "dropdown",
+   "uses": 8
+  },
+  {
+   "key": "webformField/home-zip",
+   "kind": "webformField",
+   "name": "home_zip",
+   "label": "ZIP code",
+   "type": "text",
+   "uses": 8
+  },
+  {
+   "key": "webformField/priv-ack",
+   "kind": "webformField",
+   "name": "priv_ack",
+   "label": "I have read the privacy notice above.",
+   "type": "checkbox",
+   "uses": 8
+  },
+  {
+   "key": "webformField/requester",
+   "kind": "webformField",
+   "name": "requester",
+   "label": "Your name",
+   "type": "text",
+   "uses": 8
+  },
+  {
+   "key": "webformField/name",
+   "kind": "webformField",
+   "name": "name",
+   "label": "Your name",
+   "type": "text",
+   "uses": 7
+  },
+  {
+   "key": "webformField/ssn",
+   "kind": "webformField",
+   "name": "ssn",
+   "label": "Social Security number",
+   "type": "text",
+   "uses": 7
+  },
+  {
+   "key": "webformField/company",
+   "kind": "webformField",
+   "name": "company",
+   "label": "Company",
+   "type": "text",
+   "uses": 6
+  },
+  {
+   "key": "webformField/citizenship",
+   "kind": "webformField",
+   "name": "citizenship",
+   "label": "Citizenship",
+   "type": "radio",
+   "uses": 5
+  },
+  {
+   "key": "webformField/country",
+   "kind": "webformField",
+   "name": "country",
+   "label": "Country",
+   "type": "dropdown",
+   "uses": 4
+  },
+  {
+   "key": "webformField/effective",
+   "kind": "webformField",
+   "name": "effective",
+   "label": "Effective date",
+   "type": "date",
+   "uses": 4
+  },
+  {
+   "key": "webformField/ein",
+   "kind": "webformField",
+   "name": "ein",
+   "label": "EIN",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "webformField/job-title",
+   "kind": "webformField",
+   "name": "job_title",
+   "label": "Job title",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "webformField/patient-name",
+   "kind": "webformField",
+   "name": "patient_name",
+   "label": "Patient full name",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "webformField/purpose",
+   "kind": "webformField",
+   "name": "purpose",
+   "label": "Trip or expense (purpose and destination)",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "webformField/reason",
+   "kind": "webformField",
+   "name": "reason",
+   "label": "Reason for the change",
+   "type": "longtext",
+   "uses": 4
+  },
+  {
+   "key": "webformField/sign-title",
+   "kind": "webformField",
+   "name": "sign_title",
+   "label": "Your job title",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "webformField/website",
+   "kind": "webformField",
+   "name": "website",
+   "label": "Website",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "webformField/changes",
+   "kind": "webformField",
+   "name": "changes",
+   "label": "What would you like to change?",
+   "type": "checkbox",
+   "uses": 3
+  },
+  {
+   "key": "webformField/dba",
+   "kind": "webformField",
+   "name": "dba",
+   "label": "Trading name (if different)",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "webformField/department",
+   "kind": "webformField",
+   "name": "department",
+   "label": "Your department",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "webformField/employee-name",
+   "kind": "webformField",
+   "name": "employee_name",
+   "label": "Your full name",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "webformField/entity-type",
+   "kind": "webformField",
+   "name": "entity_type",
+   "label": "Type of entity",
+   "type": "dropdown",
+   "uses": 3
+  },
+  {
+   "key": "webformField/language",
+   "kind": "webformField",
+   "name": "language",
+   "label": "Preferred language",
+   "type": "dropdown",
+   "uses": 3
+  },
+  {
+   "key": "webformField/legal-name",
+   "kind": "webformField",
+   "name": "legal_name",
+   "label": "Legal name",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "webformField/marketing",
+   "kind": "webformField",
+   "name": "marketing",
+   "label": "Novedades por correo (opcional)",
+   "type": "checkbox",
+   "uses": 3
+  },
+  {
+   "key": "webformField/middle-name",
+   "kind": "webformField",
+   "name": "middle_name",
+   "label": "Middle name",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "webformField/mobile",
+   "kind": "webformField",
+   "name": "mobile",
+   "label": "Mobile phone (for event-day updates)",
+   "type": "phone",
+   "uses": 3
+  },
+  {
+   "key": "webformField/notes",
+   "kind": "webformField",
+   "name": "notes",
+   "label": "Anything else Sales Operations should know",
+   "type": "longtext",
+   "uses": 3
+  },
+  {
+   "key": "webformField/other-names",
+   "kind": "webformField",
+   "name": "other_names",
+   "label": "Other names used on your records",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "webformField/physician",
+   "kind": "webformField",
+   "name": "physician",
+   "label": "Student's physician",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "webformField/preferred-name",
+   "kind": "webformField",
+   "name": "preferred_name",
+   "label": "Preferred first name",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "webformField/product",
+   "kind": "webformField",
+   "name": "product",
+   "label": "Account",
+   "type": "radio",
+   "uses": 3
+  },
+  {
+   "key": "webformField/requester-phone",
+   "kind": "webformField",
+   "name": "requester_phone",
+   "label": "Your phone",
+   "type": "phone",
+   "uses": 3
+  },
+  {
+   "key": "webformField/scope",
+   "kind": "webformField",
+   "name": "scope",
+   "label": "Which period?",
+   "type": "radio",
+   "uses": 3
+  },
+  {
+   "key": "webformField/sig-rep-authority",
+   "kind": "webformField",
+   "name": "sig_rep_authority",
+   "label": "Your authority",
+   "type": "dropdown",
+   "uses": 3
+  },
+  {
+   "key": "webformField/sig-rep-name",
+   "kind": "webformField",
+   "name": "sig_rep_name",
+   "label": "Your full name",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "webformField/sig-signer",
+   "kind": "webformField",
+   "name": "sig_signer",
+   "label": "Who is completing this form?",
+   "type": "radio",
+   "uses": 3
+  },
+  {
+   "key": "webformField/start",
+   "kind": "webformField",
+   "name": "start",
+   "label": "Start date (or current start date, for an extension)",
+   "type": "date",
+   "uses": 3
+  },
+  {
+   "key": "webformField/uses",
+   "kind": "webformField",
+   "name": "uses",
+   "label": "In",
+   "type": "checkbox",
+   "uses": 3
+  },
+  {
+   "key": "webformField/access-end",
+   "kind": "webformField",
+   "name": "access_end",
+   "label": "Remove access",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/accurate",
+   "kind": "webformField",
+   "name": "accurate",
+   "label": "The information in this report is accurate to the best of my knowledge.",
+   "type": "checkbox",
+   "uses": 2
+  },
+  {
+   "key": "webformField/action",
+   "kind": "webformField",
+   "name": "action",
+   "label": "I want to",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/addr-city",
+   "kind": "webformField",
+   "name": "addr_city",
+   "label": "City or town",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/addr-line1",
+   "kind": "webformField",
+   "name": "addr_line1",
+   "label": "Street address",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/addr-line2",
+   "kind": "webformField",
+   "name": "addr_line2",
+   "label": "Apartment, suite, unit or building (optional)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/addr-state",
+   "kind": "webformField",
+   "name": "addr_state",
+   "label": "State",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/addr-zip",
+   "kind": "webformField",
+   "name": "addr_zip",
+   "label": "ZIP code",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/adult",
+   "kind": "webformField",
+   "name": "adult",
+   "label": "Are you 18 or older?",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/amount",
+   "kind": "webformField",
+   "name": "amount",
+   "label": "How much would you like to borrow?",
+   "type": "currency",
+   "uses": 2
+  },
+  {
+   "key": "webformField/assurance",
+   "kind": "webformField",
+   "name": "assurance",
+   "label": "Independent assurance",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/assurance-report",
+   "kind": "webformField",
+   "name": "assurance_report",
+   "label": "Latest report or certificate (with any bridge letter)",
+   "type": "file",
+   "uses": 2
+  },
+  {
+   "key": "webformField/au-dob",
+   "kind": "webformField",
+   "name": "au_dob",
+   "label": "Date of birth",
+   "type": "date",
+   "uses": 2
+  },
+  {
+   "key": "webformField/au-name",
+   "kind": "webformField",
+   "name": "au_name",
+   "label": "Full legal name",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/background",
+   "kind": "webformField",
+   "name": "background",
+   "label": "Background check",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/bank-account",
+   "kind": "webformField",
+   "name": "bank_account",
+   "label": "Account number",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/bank-bank",
+   "kind": "webformField",
+   "name": "bank_bank",
+   "label": "Bank name",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/bank-holder",
+   "kind": "webformField",
+   "name": "bank_holder",
+   "label": "Name on the account",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/bank-letter",
+   "kind": "webformField",
+   "name": "bank_letter",
+   "label": "Letter from the bank on its letterhead, dated in the last 30 days, or a voided cheque",
+   "type": "file",
+   "uses": 2
+  },
+  {
+   "key": "webformField/bank-routing",
+   "kind": "webformField",
+   "name": "bank_routing",
+   "label": "ABA routing number",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/bank-type",
+   "kind": "webformField",
+   "name": "bank_type",
+   "label": "Account type",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/citizen-country",
+   "kind": "webformField",
+   "name": "citizen_country",
+   "label": "Country of citizenship",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/co-dob",
+   "kind": "webformField",
+   "name": "co_dob",
+   "label": "Date of birth (Co-applicant)",
+   "type": "date",
+   "uses": 2
+  },
+  {
+   "key": "webformField/co-name",
+   "kind": "webformField",
+   "name": "co_name",
+   "label": "Full name",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/co-relationship",
+   "kind": "webformField",
+   "name": "co_relationship",
+   "label": "Relationship",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/company-no",
+   "kind": "webformField",
+   "name": "company_no",
+   "label": "Companies House number",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/contract-no",
+   "kind": "webformField",
+   "name": "contract_no",
+   "label": "Contract or warranty ID",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/cost-centre",
+   "kind": "webformField",
+   "name": "cost_centre",
+   "label": "Cost centre",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/cp-city",
+   "kind": "webformField",
+   "name": "cp_city",
+   "label": "City or town",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/cp-line1",
+   "kind": "webformField",
+   "name": "cp_line1",
+   "label": "Street address",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/cp-signer",
+   "kind": "webformField",
+   "name": "cp_signer",
+   "label": "Who signs for them: name",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/cp-signer-email",
+   "kind": "webformField",
+   "name": "cp_signer_email",
+   "label": "Their email",
+   "type": "email",
+   "uses": 2
+  },
+  {
+   "key": "webformField/cp-state",
+   "kind": "webformField",
+   "name": "cp_state",
+   "label": "State",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/cp-zip",
+   "kind": "webformField",
+   "name": "cp_zip",
+   "label": "ZIP code",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/currency",
+   "kind": "webformField",
+   "name": "currency",
+   "label": "Currency",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/current-title",
+   "kind": "webformField",
+   "name": "current_title",
+   "label": "Current job title",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/custodian",
+   "kind": "webformField",
+   "name": "custodian",
+   "label": "Custodian full name",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/custodian-email",
+   "kind": "webformField",
+   "name": "custodian_email",
+   "label": "Custodian email",
+   "type": "email",
+   "uses": 2
+  },
+  {
+   "key": "webformField/customer",
+   "kind": "webformField",
+   "name": "customer",
+   "label": "Customer legal name",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/customer-no",
+   "kind": "webformField",
+   "name": "customer_no",
+   "label": "Fontara customer number",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/data-categories",
+   "kind": "webformField",
+   "name": "data_categories",
+   "label": "What kind?",
+   "type": "checkbox",
+   "uses": 2
+  },
+  {
+   "key": "webformField/decision",
+   "kind": "webformField",
+   "name": "decision",
+   "label": "Your decision",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/delivery",
+   "kind": "webformField",
+   "name": "delivery",
+   "label": "How should we reply?",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/duns",
+   "kind": "webformField",
+   "name": "duns",
+   "label": "D-U-N-S number (if you have one)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/duration",
+   "kind": "webformField",
+   "name": "duration",
+   "label": "For how long?",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/ec-name",
+   "kind": "webformField",
+   "name": "ec_name",
+   "label": "Emergency contact",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/ec-phone",
+   "kind": "webformField",
+   "name": "ec_phone",
+   "label": "Emergency contact phone",
+   "type": "phone",
+   "uses": 2
+  },
+  {
+   "key": "webformField/employees",
+   "kind": "webformField",
+   "name": "employees",
+   "label": "Employees (full-time equivalent)",
+   "type": "number",
+   "uses": 2
+  },
+  {
+   "key": "webformField/employer",
+   "kind": "webformField",
+   "name": "employer",
+   "label": "Employer (or \"self-employed\", \"retired\")",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/employment",
+   "kind": "webformField",
+   "name": "employment",
+   "label": "Employment",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/end",
+   "kind": "webformField",
+   "name": "end",
+   "label": "End date (or the new end date)",
+   "type": "date",
+   "uses": 2
+  },
+  {
+   "key": "webformField/eu-vat",
+   "kind": "webformField",
+   "name": "eu_vat",
+   "label": "VAT identification number",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/fcra",
+   "kind": "webformField",
+   "name": "fcra",
+   "label": "You authorise Larkspire Bank to obtain consumer reports about you now and later to decide on this application and to review, renew or collect on the account.",
+   "type": "checkbox",
+   "uses": 2
+  },
+  {
+   "key": "webformField/grade",
+   "kind": "webformField",
+   "name": "grade",
+   "label": "Grade",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/group-no",
+   "kind": "webformField",
+   "name": "group_no",
+   "label": "Group number",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/holder-name",
+   "kind": "webformField",
+   "name": "holder_name",
+   "label": "Account holder name",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/housing",
+   "kind": "webformField",
+   "name": "housing",
+   "label": "Housing",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/housing-payment",
+   "kind": "webformField",
+   "name": "housing_payment",
+   "label": "Monthly rent or mortgage payment",
+   "type": "currency",
+   "uses": 2
+  },
+  {
+   "key": "webformField/impact",
+   "kind": "webformField",
+   "name": "impact",
+   "label": "Business impact (users, stores or transactions affected)",
+   "type": "longtext",
+   "uses": 2
+  },
+  {
+   "key": "webformField/income",
+   "kind": "webformField",
+   "name": "income",
+   "label": "Total annual income",
+   "type": "currency",
+   "uses": 2
+  },
+  {
+   "key": "webformField/insured-name",
+   "kind": "webformField",
+   "name": "insured_name",
+   "label": "Insured",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/jurisdiction",
+   "kind": "webformField",
+   "name": "jurisdiction",
+   "label": "Where is the matter?",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/justification",
+   "kind": "webformField",
+   "name": "justification",
+   "label": "Business justification",
+   "type": "longtext",
+   "uses": 2
+  },
+  {
+   "key": "webformField/last-day",
+   "kind": "webformField",
+   "name": "last_day",
+   "label": "Last day",
+   "type": "date",
+   "uses": 2
+  },
+  {
+   "key": "webformField/legal-contact",
+   "kind": "webformField",
+   "name": "legal_contact",
+   "label": "Legal contact (name and email)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/location",
+   "kind": "webformField",
+   "name": "location",
+   "label": "Work location",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/matter",
+   "kind": "webformField",
+   "name": "matter",
+   "label": "Matter name",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/matter-id",
+   "kind": "webformField",
+   "name": "matter_id",
+   "label": "Matter ID",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/member-id",
+   "kind": "webformField",
+   "name": "member_id",
+   "label": "Member ID",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/move-date",
+   "kind": "webformField",
+   "name": "move_date",
+   "label": "Date the new address applies from",
+   "type": "date",
+   "uses": 2
+  },
+  {
+   "key": "webformField/naics",
+   "kind": "webformField",
+   "name": "naics",
+   "label": "NAICS code",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/new-city",
+   "kind": "webformField",
+   "name": "new_city",
+   "label": "City or town",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/new-line1",
+   "kind": "webformField",
+   "name": "new_line1",
+   "label": "Street address",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/new-line2",
+   "kind": "webformField",
+   "name": "new_line2",
+   "label": "Apartment, suite, unit or building (optional)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/new-state",
+   "kind": "webformField",
+   "name": "new_state",
+   "label": "State",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/new-type",
+   "kind": "webformField",
+   "name": "new_type",
+   "label": "New employment type",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/new-zip",
+   "kind": "webformField",
+   "name": "new_zip",
+   "label": "ZIP code",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/occupancy",
+   "kind": "webformField",
+   "name": "occupancy",
+   "label": "How is it used?",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/owner-name",
+   "kind": "webformField",
+   "name": "owner_name",
+   "label": "Policy owner (if not the insured)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/owner1-name",
+   "kind": "webformField",
+   "name": "owner1_name",
+   "label": "Full name (Owner 1)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/owner1-pct",
+   "kind": "webformField",
+   "name": "owner1_pct",
+   "label": "Ownership (%) (Owner 1)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/owner2-name",
+   "kind": "webformField",
+   "name": "owner2_name",
+   "label": "Full name (Owner 2)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/owner2-pct",
+   "kind": "webformField",
+   "name": "owner2_pct",
+   "label": "Ownership (%) (Owner 2)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/owner2-q",
+   "kind": "webformField",
+   "name": "owner2_q",
+   "label": "Is there another owner with 20% or more? (Owner 1)",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/owner3-name",
+   "kind": "webformField",
+   "name": "owner3_name",
+   "label": "Full name (Owner 3)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/owner3-pct",
+   "kind": "webformField",
+   "name": "owner3_pct",
+   "label": "Ownership (%) (Owner 3)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/owner3-q",
+   "kind": "webformField",
+   "name": "owner3_q",
+   "label": "Is there another owner with 20% or more? (Owner 2)",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/paper",
+   "kind": "webformField",
+   "name": "paper",
+   "label": "Whose paper?",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/pay-method",
+   "kind": "webformField",
+   "name": "pay_method",
+   "label": "How should we pay you?",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/payment-terms",
+   "kind": "webformField",
+   "name": "payment_terms",
+   "label": "Payment terms",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/personal-data",
+   "kind": "webformField",
+   "name": "personal_data",
+   "label": "Will we process the customer's personal data?",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/pharmacy",
+   "kind": "webformField",
+   "name": "pharmacy",
+   "label": "Pharmacy your new prescriptions were sent to",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/policy-no",
+   "kind": "webformField",
+   "name": "policy_no",
+   "label": "Policy number",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/position",
+   "kind": "webformField",
+   "name": "position",
+   "label": "Position",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/pregnant",
+   "kind": "webformField",
+   "name": "pregnant",
+   "label": "Are you pregnant, breastfeeding or planning a pregnancy in the next year?",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/products",
+   "kind": "webformField",
+   "name": "products",
+   "label": "Products",
+   "type": "checkbox",
+   "uses": 2
+  },
+  {
+   "key": "webformField/pronouns",
+   "kind": "webformField",
+   "name": "pronouns",
+   "label": "Pronouns (optional)",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/prop-city",
+   "kind": "webformField",
+   "name": "prop_city",
+   "label": "City or town",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/prop-line1",
+   "kind": "webformField",
+   "name": "prop_line1",
+   "label": "Street address",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/prop-line2",
+   "kind": "webformField",
+   "name": "prop_line2",
+   "label": "Apartment, suite, unit or building (optional)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/prop-state",
+   "kind": "webformField",
+   "name": "prop_state",
+   "label": "State",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/prop-zip",
+   "kind": "webformField",
+   "name": "prop_zip",
+   "label": "ZIP code",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/questions",
+   "kind": "webformField",
+   "name": "questions",
+   "label": "I had the chance to ask questions, and they were answered to my satisfaction.",
+   "type": "checkbox",
+   "uses": 2
+  },
+  {
+   "key": "webformField/receipt",
+   "kind": "webformField",
+   "name": "receipt",
+   "label": "Receipt",
+   "type": "file",
+   "uses": 2
+  },
+  {
+   "key": "webformField/recipient",
+   "kind": "webformField",
+   "name": "recipient",
+   "label": "Send them to",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/records",
+   "kind": "webformField",
+   "name": "records",
+   "label": "About how many people or records?",
+   "type": "number",
+   "uses": 2
+  },
+  {
+   "key": "webformField/relationship",
+   "kind": "webformField",
+   "name": "relationship",
+   "label": "Their relationship to Fontara",
+   "type": "checkbox",
+   "uses": 2
+  },
+  {
+   "key": "webformField/school",
+   "kind": "webformField",
+   "name": "school",
+   "label": "School",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/sex",
+   "kind": "webformField",
+   "name": "sex",
+   "label": "Sex",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/ship-city",
+   "kind": "webformField",
+   "name": "ship_city",
+   "label": "Town or city",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/ship-county",
+   "kind": "webformField",
+   "name": "ship_county",
+   "label": "County (optional)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/ship-line1",
+   "kind": "webformField",
+   "name": "ship_line1",
+   "label": "Street address",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/ship-line2",
+   "kind": "webformField",
+   "name": "ship_line2",
+   "label": "Apartment, suite, unit or building (optional)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/ship-postcode",
+   "kind": "webformField",
+   "name": "ship_postcode",
+   "label": "Postcode",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/ship-state",
+   "kind": "webformField",
+   "name": "ship_state",
+   "label": "State",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/ship-zip",
+   "kind": "webformField",
+   "name": "ship_zip",
+   "label": "ZIP code",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/signer",
+   "kind": "webformField",
+   "name": "signer",
+   "label": "Customer signer: name",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/signer-email",
+   "kind": "webformField",
+   "name": "signer_email",
+   "label": "Their email",
+   "type": "email",
+   "uses": 2
+  },
+  {
+   "key": "webformField/site-contact",
+   "kind": "webformField",
+   "name": "site_contact",
+   "label": "Site contact",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/site-phone",
+   "kind": "webformField",
+   "name": "site_phone",
+   "label": "Site contact phone",
+   "type": "phone",
+   "uses": 2
+  },
+  {
+   "key": "webformField/sponsor-email",
+   "kind": "webformField",
+   "name": "sponsor_email",
+   "label": "Your email",
+   "type": "email",
+   "uses": 2
+  },
+  {
+   "key": "webformField/start-date",
+   "kind": "webformField",
+   "name": "start_date",
+   "label": "Start date",
+   "type": "date",
+   "uses": 2
+  },
+  {
+   "key": "webformField/state",
+   "kind": "webformField",
+   "name": "state",
+   "label": "State you live in",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "webformField/student-id",
+   "kind": "webformField",
+   "name": "student_id",
+   "label": "Student ID",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/subprocessors",
+   "kind": "webformField",
+   "name": "subprocessors",
+   "label": "Sub-processors (name, service, country)",
+   "type": "longtext",
+   "uses": 2
+  },
+  {
+   "key": "webformField/summary",
+   "kind": "webformField",
+   "name": "summary",
+   "label": "Briefly, what do you need help with? (no confidential details)",
+   "type": "longtext",
+   "uses": 2
+  },
+  {
+   "key": "webformField/supplier-no",
+   "kind": "webformField",
+   "name": "supplier_no",
+   "label": "Supplier number (if set up)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/systems",
+   "kind": "webformField",
+   "name": "systems",
+   "label": "Systems they need",
+   "type": "checkbox",
+   "uses": 2
+  },
+  {
+   "key": "webformField/terms",
+   "kind": "webformField",
+   "name": "terms",
+   "label": "I have read the Pricing and Terms, including the rates and fees table, and agree to the Cardmember Agreement if my application is approved.",
+   "type": "checkbox",
+   "uses": 2
+  },
+  {
+   "key": "webformField/treatment",
+   "kind": "webformField",
+   "name": "treatment",
+   "label": "Treatment",
+   "type": "radio",
+   "uses": 2
+  },
+  {
+   "key": "webformField/types",
+   "kind": "webformField",
+   "name": "types",
+   "label": "What are you disclosing?",
+   "type": "checkbox",
+   "uses": 2
+  },
+  {
+   "key": "webformField/uk-vat",
+   "kind": "webformField",
+   "name": "uk_vat",
+   "label": "UK VAT number (if registered)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "webformField/worker-type",
+   "kind": "webformField",
+   "name": "worker_type",
+   "label": "Worker type",
+   "type": "dropdown",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/effective",
+   "kind": "docTemplateField",
+   "name": "effective",
+   "label": "EffectiveDate",
+   "type": "provision",
+   "uses": 42
+  },
+  {
+   "key": "docTemplateField/fontara-entity",
+   "kind": "docTemplateField",
+   "name": "fontara_entity",
+   "label": "Contracting entity",
+   "type": "select",
+   "uses": 37
+  },
+  {
+   "key": "docTemplateField/currency",
+   "kind": "docTemplateField",
+   "name": "currency",
+   "label": "Currency",
+   "type": "select",
+   "uses": 25
+  },
+  {
+   "key": "docTemplateField/customer",
+   "kind": "docTemplateField",
+   "name": "customer",
+   "label": "AgreementParty",
+   "type": "provision",
+   "uses": 20
+  },
+  {
+   "key": "docTemplateField/customer-address",
+   "kind": "docTemplateField",
+   "name": "customer_address",
+   "label": "Customer street address",
+   "type": "text",
+   "uses": 17
+  },
+  {
+   "key": "docTemplateField/customer-city",
+   "kind": "docTemplateField",
+   "name": "customer_city",
+   "label": "Customer city",
+   "type": "text",
+   "uses": 17
+  },
+  {
+   "key": "docTemplateField/customer-entity",
+   "kind": "docTemplateField",
+   "name": "customer_entity",
+   "label": "Customer entity type",
+   "type": "text",
+   "uses": 17
+  },
+  {
+   "key": "docTemplateField/customer-postal",
+   "kind": "docTemplateField",
+   "name": "customer_postal",
+   "label": "Customer ZIP code",
+   "type": "text",
+   "uses": 17
+  },
+  {
+   "key": "docTemplateField/customer-region",
+   "kind": "docTemplateField",
+   "name": "customer_region",
+   "label": "Customer state",
+   "type": "text",
+   "uses": 17
+  },
+  {
+   "key": "docTemplateField/position",
+   "kind": "docTemplateField",
+   "name": "position",
+   "label": "Negotiated position",
+   "type": "select",
+   "uses": 17
+  },
+  {
+   "key": "docTemplateField/agreement",
+   "kind": "docTemplateField",
+   "name": "agreement",
+   "label": "Agreement the Policy forms part of",
+   "type": "text",
+   "uses": 13
+  },
+  {
+   "key": "docTemplateField/payment-terms",
+   "kind": "docTemplateField",
+   "name": "payment_terms",
+   "label": "Payment terms",
+   "type": "select",
+   "uses": 13
+  },
+  {
+   "key": "docTemplateField/contract-value",
+   "kind": "docTemplateField",
+   "name": "contract_value",
+   "label": "New total contract value",
+   "type": "number",
+   "uses": 8
+  },
+  {
+   "key": "docTemplateField/initial-term",
+   "kind": "docTemplateField",
+   "name": "initial_term",
+   "label": "Initial term",
+   "type": "select",
+   "uses": 8
+  },
+  {
+   "key": "docTemplateField/price-cap",
+   "kind": "docTemplateField",
+   "name": "price_cap",
+   "label": "Renewal price-increase cap",
+   "type": "select",
+   "uses": 8
+  },
+  {
+   "key": "docTemplateField/annual-value",
+   "kind": "docTemplateField",
+   "name": "annual_value",
+   "label": "New annual value",
+   "type": "number",
+   "uses": 7
+  },
+  {
+   "key": "docTemplateField/expiration",
+   "kind": "docTemplateField",
+   "name": "expiration",
+   "label": "ExpirationDate",
+   "type": "provision",
+   "uses": 7
+  },
+  {
+   "key": "docTemplateField/governing-law",
+   "kind": "docTemplateField",
+   "name": "governing_law",
+   "label": "GoverningLaw",
+   "type": "provision",
+   "uses": 7
+  },
+  {
+   "key": "docTemplateField/msa-date",
+   "kind": "docTemplateField",
+   "name": "msa_date",
+   "label": "Master agreement date",
+   "type": "date",
+   "uses": 6
+  },
+  {
+   "key": "docTemplateField/end",
+   "kind": "docTemplateField",
+   "name": "end",
+   "label": "ExpirationDate",
+   "type": "provision",
+   "uses": 5
+  },
+  {
+   "key": "docTemplateField/renewal-type",
+   "kind": "docTemplateField",
+   "name": "renewal_type",
+   "label": "Renewal",
+   "type": "select",
+   "uses": 5
+  },
+  {
+   "key": "docTemplateField/start",
+   "kind": "docTemplateField",
+   "name": "start",
+   "label": "Rental start",
+   "type": "date",
+   "uses": 5
+  },
+  {
+   "key": "docTemplateField/agreement-date",
+   "kind": "docTemplateField",
+   "name": "agreement_date",
+   "label": "Agreement date",
+   "type": "date",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/counterparty",
+   "kind": "docTemplateField",
+   "name": "counterparty",
+   "label": "AgreementParty",
+   "type": "provision",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/counterparty-address",
+   "kind": "docTemplateField",
+   "name": "counterparty_address",
+   "label": "Counterparty street address",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/counterparty-city",
+   "kind": "docTemplateField",
+   "name": "counterparty_city",
+   "label": "Counterparty city",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/counterparty-entity",
+   "kind": "docTemplateField",
+   "name": "counterparty_entity",
+   "label": "Counterparty entity type",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/counterparty-postal",
+   "kind": "docTemplateField",
+   "name": "counterparty_postal",
+   "label": "Counterparty ZIP code",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/counterparty-region",
+   "kind": "docTemplateField",
+   "name": "counterparty_region",
+   "label": "Counterparty state",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/plan",
+   "kind": "docTemplateField",
+   "name": "plan",
+   "label": "Membership plan",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/quote",
+   "kind": "docTemplateField",
+   "name": "quote",
+   "label": "Quote number",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/quote-valid",
+   "kind": "docTemplateField",
+   "name": "quote_valid",
+   "label": "Quote valid until",
+   "type": "date",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/services",
+   "kind": "docTemplateField",
+   "name": "services",
+   "label": "Services",
+   "type": "text",
+   "uses": 4
+  },
+  {
+   "key": "docTemplateField/amount",
+   "kind": "docTemplateField",
+   "name": "amount",
+   "label": "Fee change",
+   "type": "number",
+   "uses": 3
+  },
+  {
+   "key": "docTemplateField/employee",
+   "kind": "docTemplateField",
+   "name": "employee",
+   "label": "AgreementParty",
+   "type": "provision",
+   "uses": 3
+  },
+  {
+   "key": "docTemplateField/fee",
+   "kind": "docTemplateField",
+   "name": "fee",
+   "label": "Fixed fee or fee estimate (USD)",
+   "type": "number",
+   "uses": 3
+  },
+  {
+   "key": "docTemplateField/firm",
+   "kind": "docTemplateField",
+   "name": "firm",
+   "label": "AgreementParty",
+   "type": "provision",
+   "uses": 3
+  },
+  {
+   "key": "docTemplateField/manager",
+   "kind": "docTemplateField",
+   "name": "manager",
+   "label": "Your manager",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "docTemplateField/overage-rate",
+   "kind": "docTemplateField",
+   "name": "overage_rate",
+   "label": "Overage rate",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "docTemplateField/purpose",
+   "kind": "docTemplateField",
+   "name": "purpose",
+   "label": "Purpose",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "docTemplateField/scope",
+   "kind": "docTemplateField",
+   "name": "scope",
+   "label": "What to preserve (claims, subjects and systems)",
+   "type": "text",
+   "uses": 3
+  },
+  {
+   "key": "docTemplateField/amendment-number",
+   "kind": "docTemplateField",
+   "name": "amendment_number",
+   "label": "Amendment number",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/arrangement",
+   "kind": "docTemplateField",
+   "name": "arrangement",
+   "label": "Work arrangement",
+   "type": "select",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/bonus-target",
+   "kind": "docTemplateField",
+   "name": "bonus_target",
+   "label": "Annual bonus target (% of salary)",
+   "type": "number",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/changes-section",
+   "kind": "docTemplateField",
+   "name": "changes_section",
+   "label": "Replaces a section",
+   "type": "select",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/changes-term",
+   "kind": "docTemplateField",
+   "name": "changes_term",
+   "label": "Changes the expiration date",
+   "type": "select",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/changes-value",
+   "kind": "docTemplateField",
+   "name": "changes_value",
+   "label": "Changes the contract value",
+   "type": "select",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/confidentiality-period",
+   "kind": "docTemplateField",
+   "name": "confidentiality_period",
+   "label": "Confidentiality period",
+   "type": "select",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/custodian",
+   "kind": "docTemplateField",
+   "name": "custodian",
+   "label": "Custodian name",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/deposit",
+   "kind": "docTemplateField",
+   "name": "deposit",
+   "label": "Security Deposit (USD)",
+   "type": "number",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/disclosure-period",
+   "kind": "docTemplateField",
+   "name": "disclosure_period",
+   "label": "Disclosure period",
+   "type": "select",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/event",
+   "kind": "docTemplateField",
+   "name": "event",
+   "label": "Event",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/expires",
+   "kind": "docTemplateField",
+   "name": "expires",
+   "label": "Offer expires",
+   "type": "date",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/fees",
+   "kind": "docTemplateField",
+   "name": "fees",
+   "label": "Annual fees for the additional services",
+   "type": "number",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/firm-address",
+   "kind": "docTemplateField",
+   "name": "firm_address",
+   "label": "Consulting firm street address",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/firm-city",
+   "kind": "docTemplateField",
+   "name": "firm_city",
+   "label": "Consulting firm city",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/firm-postal",
+   "kind": "docTemplateField",
+   "name": "firm_postal",
+   "label": "Consulting firm ZIP code",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/firm-region",
+   "kind": "docTemplateField",
+   "name": "firm_region",
+   "label": "Consulting firm state",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/hours",
+   "kind": "docTemplateField",
+   "name": "hours",
+   "label": "Testing hours",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/issued",
+   "kind": "docTemplateField",
+   "name": "issued",
+   "label": "Date issued",
+   "type": "date",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/legal-contact",
+   "kind": "docTemplateField",
+   "name": "legal_contact",
+   "label": "Legal contact (name and email)",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/liability-cap",
+   "kind": "docTemplateField",
+   "name": "liability_cap",
+   "label": "Liability cap",
+   "type": "select",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/location",
+   "kind": "docTemplateField",
+   "name": "location",
+   "label": "Location code",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/matter",
+   "kind": "docTemplateField",
+   "name": "matter",
+   "label": "Matter",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/matter-id",
+   "kind": "docTemplateField",
+   "name": "matter_id",
+   "label": "Matter ID",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/new-expiration",
+   "kind": "docTemplateField",
+   "name": "new_expiration",
+   "label": "New expiration date",
+   "type": "date",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/out-of-scope",
+   "kind": "docTemplateField",
+   "name": "out_of_scope",
+   "label": "Out of scope",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/partner",
+   "kind": "docTemplateField",
+   "name": "partner",
+   "label": "AgreementParty",
+   "type": "provision",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/partner-address",
+   "kind": "docTemplateField",
+   "name": "partner_address",
+   "label": "Partner street address",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/partner-city",
+   "kind": "docTemplateField",
+   "name": "partner_city",
+   "label": "Partner city",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/partner-entity",
+   "kind": "docTemplateField",
+   "name": "partner_entity",
+   "label": "Partner entity type",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/partner-postal",
+   "kind": "docTemplateField",
+   "name": "partner_postal",
+   "label": "Partner ZIP code",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/partner-region",
+   "kind": "docTemplateField",
+   "name": "partner_region",
+   "label": "Partner state",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/payer",
+   "kind": "docTemplateField",
+   "name": "payer",
+   "label": "Settlement payment",
+   "type": "select",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/rate",
+   "kind": "docTemplateField",
+   "name": "rate",
+   "label": "Blended hourly rate",
+   "type": "number",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/recipient-entity",
+   "kind": "docTemplateField",
+   "name": "recipient_entity",
+   "label": "Service recipient",
+   "type": "select",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/renewal-notice",
+   "kind": "docTemplateField",
+   "name": "renewal_notice",
+   "label": "RenewalNoticePeriod",
+   "type": "provision",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/salary",
+   "kind": "docTemplateField",
+   "name": "salary",
+   "label": "Annual base salary (USD, exempt)",
+   "type": "number",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/section-ref",
+   "kind": "docTemplateField",
+   "name": "section_ref",
+   "label": "Section replaced",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/section-text",
+   "kind": "docTemplateField",
+   "name": "section_text",
+   "label": "Replacement text",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/seller",
+   "kind": "docTemplateField",
+   "name": "seller",
+   "label": "AgreementParty",
+   "type": "provision",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/separation",
+   "kind": "docTemplateField",
+   "name": "separation",
+   "label": "TerminationDate",
+   "type": "provision",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/sow-number",
+   "kind": "docTemplateField",
+   "name": "sow_number",
+   "label": "SOW number",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/supplier",
+   "kind": "docTemplateField",
+   "name": "supplier",
+   "label": "AgreementParty",
+   "type": "provision",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/supplier-address",
+   "kind": "docTemplateField",
+   "name": "supplier_address",
+   "label": "Supplier street address",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/supplier-city",
+   "kind": "docTemplateField",
+   "name": "supplier_city",
+   "label": "Supplier city",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/supplier-entity",
+   "kind": "docTemplateField",
+   "name": "supplier_entity",
+   "label": "Supplier entity type",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/supplier-postal",
+   "kind": "docTemplateField",
+   "name": "supplier_postal",
+   "label": "Supplier ZIP code",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/supplier-region",
+   "kind": "docTemplateField",
+   "name": "supplier_region",
+   "label": "Supplier state",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/tail",
+   "kind": "docTemplateField",
+   "name": "tail",
+   "label": "Post-termination tail",
+   "type": "select",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/title",
+   "kind": "docTemplateField",
+   "name": "title",
+   "label": "Job title",
+   "type": "text",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/venue",
+   "kind": "docTemplateField",
+   "name": "venue",
+   "label": "Jurisdiction",
+   "type": "provision",
+   "uses": 2
+  },
+  {
+   "key": "docTemplateField/weeks",
+   "kind": "docTemplateField",
+   "name": "weeks",
+   "label": "Rental weeks",
+   "type": "number",
+   "uses": 2
+  },
+  {
+   "key": "tab/company",
+   "kind": "tab",
+   "name": "Company",
+   "type": "company",
+   "uses": 1
+  },
+  {
+   "key": "tab/date-signed",
+   "kind": "tab",
+   "name": "Date Signed",
+   "type": "dateSigned",
+   "uses": 1
+  },
+  {
+   "key": "tab/email",
+   "kind": "tab",
+   "name": "Email",
+   "type": "email",
+   "uses": 1
+  },
+  {
+   "key": "tab/full-name",
+   "kind": "tab",
+   "name": "Full Name",
+   "type": "fullName",
+   "uses": 1
+  },
+  {
+   "key": "tab/title",
+   "kind": "tab",
+   "name": "Title",
+   "type": "title",
+   "uses": 1
+  }
+ ]
+}

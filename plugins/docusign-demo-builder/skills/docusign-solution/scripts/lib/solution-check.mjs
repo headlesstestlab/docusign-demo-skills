@@ -22,6 +22,7 @@ import { tailoringErrors, tailoringFileWarnings } from './solution-tailoring.mjs
 import { finishRunRecord, runRecordProblems, runState, staleRunRecord } from './run-record.mjs';
 import { makeZip } from './zip.mjs';
 import { regionErrors } from './region-check.mjs';
+import { newObjectErrors, reuseWarnings } from './reuse-check.mjs';
 export { regionErrors };
 export const NO_RUN_RECORD = 'no run.json in the project: write it as SKILL.md says (Run record: the prompt, your questions and the answers, your assumptions), then compile again; the bundle has no run record';
 /**
@@ -215,6 +216,13 @@ export function checkSolution(s, o) {
         r.warnings.push(w);
     if (o.strict)
         for (const e of newFieldErrors(r.bundle.solution.footprint, s.approvedNewFields))
+            r.errors.push(e);
+    // Reuse before create: a near-duplicate of a vocabulary object warns; more than 3 new account-wide objects need the user's yes.
+    const objects = (r.bundle.solution.objects ?? []);
+    for (const w of reuseWarnings(objects))
+        r.warnings.push(w);
+    if (o.strict)
+        for (const e of newObjectErrors(objects, [...(s.approvedNewObjects ?? []), ...(s.approvedNewFields ?? [])]))
             r.errors.push(e);
     for (const w of baseStoryWarnings(s.basedOnStory, o.run?.record))
         r.warnings.push(w);

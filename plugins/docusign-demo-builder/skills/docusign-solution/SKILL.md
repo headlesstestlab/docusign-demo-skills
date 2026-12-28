@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one asset (two workflows count), which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.28"
+  version: "v2026.12.28.2"
 ---
 
 # Docusign solution builder
@@ -46,7 +46,7 @@ These come from real builds. Examples: `references/build-rules.md`.
 - **Customer and country.** Ask once for both when you do not have them. The manifest always has `customer`, `tailoring` and `region`.
 - **Names.** Every name you create starts with the customer's name, once. Request statuses keep plain shared names. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
 - **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people. A signer is never a group.
-- **Custom fields.** Reuse the library's and the account's fields. Before more than 3 new ones, list them and ask. Write the yes in `approvedNewFields`.
+- **Custom fields.** Reuse before create: look up each account-wide object and field in `references/vocabulary.md` and keep its name. Before more than 3 new ones, list them and ask. Write the yes in `approvedNewObjects`.
 - **Language.** Forms and request types are in the documents' language.
 - **Run record.** Start it with `node scripts/run-record.mjs start <project>`. Add each later request with `node scripts/run-record.mjs ask <project> "<their words>"`.
 
@@ -231,5 +231,5 @@ Word each line the user reads (this block, a question, an error) as `references/
 - `references/planning.md`: the decision table, defaults and the gap rule. `references/build-rules.md`: the rules from
   real builds, with an example each, and what cannot be built.
 - `references/solution-spec.md`: every manifest key. `references/capabilities.md` (`.json`): every capability and its status.
-- `references/account-binding.md`: your account's id and Salesforce / CLM connections (set your Salesforce connection first).
+- `references/account-binding.md`: your account's id and connections.
 - `references/questions.md`, `references/specs/`, `references/library.md` (the worked examples and library specs).
