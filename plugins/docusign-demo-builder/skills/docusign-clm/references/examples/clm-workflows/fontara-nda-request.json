@@ -1,7 +1,7 @@
 {
   "id": "fontara-nda-request",
   "name": "NDA Request",
-  "description": "Launched by the Fontara Mutual NDA document generation configuration. Fontara's standard mutual NDA needs no approval (the NDA playbook's green position): the workflow files its attributes (Non-Disclosure Agreement, Legal, the Fontara entity, the counterparty; Status In Negotiation), the Deal Desk edits it for a counterparty redline or sends it, the counterparty signs and then the general counsel, and Status becomes Executed. The generated document is renamed '<counterparty> Mutual NDA.docx' and moved to Contracts/Legal. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Counterparty Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Nondisclosure Agreement, Party, Effective, Expiration = effective + 24 months − 1 day), cancel the check-out, and Update Document Keywords writes a one-line summary as the Description. A failing step goes on to naming the document.",
+  "description": "Launched by the Mutual NDA document generation configuration. Our standard mutual NDA needs no approval (the NDA playbook's green position): the workflow files its attributes (Non-Disclosure Agreement, Legal, our entity, the counterparty; Status In Negotiation), the Deal Desk edits it for a counterparty redline or sends it, the counterparty signs and then the general counsel, and Status becomes Executed. The generated document is renamed '<counterparty> Mutual NDA.docx' and moved to Contracts/Legal/<counterparty> (made if missing; Document Generation saves it in Contracts/Legal). After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Counterparty Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Nondisclosure Agreement, Party, Effective, Expiration = effective + 24 months − 1 day), cancel the check-out, and Update Document Keywords writes a one-line summary as the Description. A failing step goes on to naming the document.",
   "variables": [
     "SignerEmail",
     "SignerName",
@@ -23,7 +23,10 @@
       "name": "FillClmVersion",
       "type": "text",
       "description": "3"
-    }
+    },
+    "CounterpartyName",
+    "PartyName",
+    "OurEntity"
   ],
   "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Counterparty_Legal_Name/><Legal_Entity/><Counterparty_Signer_Name/><Counterparty_Signer_Email/></TemplateFieldData></Params>",
   "taskGroupsByName": true,
@@ -33,10 +36,23 @@
       "name": "Read the request",
       "kind": "setVariable",
       "set": {
-        "SignerEmail": "<%#XmlVariables.Params.TemplateFieldData.Counterparty_Signer_Email%>",
-        "SignerName": "<%#XmlVariables.Params.TemplateFieldData.Counterparty_Signer_Name%>",
+        "SignerEmail": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Counterparty_Signer_Email\", \"Pick_the_Counterparty_Container.Counterparty_Signer_Email\", \"New_Counterparty.Counterparty_Signer_Email\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "SignerName": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Counterparty_Signer_Name\", \"Pick_the_Counterparty_Container.Counterparty_Signer_Name\", \"New_Counterparty.Counterparty_Signer_Name\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
         "GcEmail": "fontara.elena.rodriguez@example.com",
-        "GcName": "Elena Rodriguez"
+        "GcName": "Elena Rodriguez",
+        "CounterpartyName": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Counterparty_Legal_Name\", \"Pick_the_Counterparty_Container.Counterparty_Legal_Name\", \"New_Counterparty.Counterparty_Legal_Name\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "PartyName": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Pick_the_Counterparty_Container.Counterparty_Name\", \"Counterparty_Legal_Name\", \"Pick_the_Counterparty_Container.Counterparty_Legal_Name\", \"New_Counterparty.Counterparty_Legal_Name\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "OurEntity": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Legal_Entity\", \"Pick_Our_Entity_Container.Legal_Entity\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        }
       },
       "next": "profile"
     },
@@ -59,11 +75,11 @@
         },
         {
           "attribute": "Agreement Profile.Legal Entity",
-          "value": "<%#XmlVariables.Params.TemplateFieldData.Legal_Entity%>"
+          "value": "<%#Variable.OurEntity%>"
         },
         {
           "attribute": "Agreement Profile.Counterparty",
-          "value": "<%#XmlVariables.Params.TemplateFieldData.Counterparty_Legal_Name%>"
+          "value": "<%#Variable.CounterpartyName%>"
         },
         {
           "attribute": "Contract Process.Status",
@@ -94,7 +110,7 @@
         "AgreementEnd": {
           "code": "var start = DateTime.Parse(Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.Effective_Date_unformatted\")).Substring(0, 10)); return start.AddMonths(24).AddDays(-1).ToString(\"yyyy-MM-dd\");"
         },
-        "Summary": "Mutual NDA: <%#XmlVariables.Params.TemplateFieldData.Legal_Entity%> with <%#XmlVariables.Params.TemplateFieldData.Counterparty_Legal_Name%>, for <%#XmlVariables.Params.TemplateFieldData.Purpose%>, two years from <%#XmlVariables.Params.TemplateFieldData.Effective_Date%>; confidentiality survives three years"
+        "Summary": "Mutual NDA: <%#Variable.OurEntity%> with <%#Variable.CounterpartyName%>, for <%#XmlVariables.Params.TemplateFieldData.Purpose%>, two years from <%#XmlVariables.Params.TemplateFieldData.Effective_Date%>; confidentiality survives three years"
       },
       "next": "stdParty"
     },
@@ -102,7 +118,7 @@
       "id": "stdParty",
       "name": "Find the party",
       "kind": "findParty",
-      "partyName": "<%#XmlVariables.Params.TemplateFieldData.Counterparty_Legal_Name%>",
+      "partyName": "<%#Variable.PartyName%>",
       "output": "Party",
       "on": {
         "match": "stdLock",
@@ -114,7 +130,7 @@
       "id": "stdAddParty",
       "name": "Add the party",
       "kind": "addParty",
-      "partyName": "<%#XmlVariables.Params.TemplateFieldData.Counterparty_Legal_Name%>",
+      "partyName": "<%#Variable.PartyName%>",
       "output": "Party",
       "on": {
         "success": "stdLock",
@@ -170,7 +186,7 @@
       "id": "rename",
       "name": "Name the document",
       "kind": "renameDocument",
-      "newName": "<%#XmlVariables.Params.TemplateFieldData.Counterparty_Legal_Name%> Mutual NDA.docx",
+      "newName": "<%#Variable.CounterpartyName%> Mutual NDA.docx",
       "on": {
         "success": "fileFolder",
         "failure": "logFailed"
@@ -178,11 +194,13 @@
     },
     {
       "id": "fileFolder",
-      "name": "Find the department folder",
-      "kind": "findFolder",
-      "folder": {
+      "name": "The counterparty folder",
+      "kind": "createFolder",
+      "folderName": "<%#Variable.CounterpartyName%>",
+      "parent": {
         "path": "/Contracts/Legal"
       },
+      "reuse": true,
       "output": "FilingFolder",
       "on": {
         "success": "file",
@@ -191,7 +209,7 @@
     },
     {
       "id": "file",
-      "name": "File it in the department folder",
+      "name": "File it in the counterparty folder",
       "kind": "copyOrMoveDocument",
       "action": "move",
       "folder": {
@@ -209,7 +227,7 @@
       "assignee": {
         "taskGroup": "Deal Desk"
       },
-      "displayName": "Negotiate: <%#XmlVariables.Params.TemplateFieldData.Counterparty_Legal_Name%> Mutual NDA",
+      "displayName": "Negotiate: <%#Variable.CounterpartyName%> Mutual NDA",
       "stage": "Negotiation",
       "subject": "Negotiate or send for signature",
       "instructions": "Our standard NDA needs no approval. Edit the NDA for a counterparty redline (the NDA playbook's positions), or send it for signature.",
@@ -264,7 +282,7 @@
           }
         }
       ],
-      "subject": "Please sign: <%#XmlVariables.Params.TemplateFieldData.Counterparty_Legal_Name%> Mutual NDA",
+      "subject": "Please sign: <%#Variable.CounterpartyName%> Mutual NDA",
       "message": "We have approved this agreement. Please sign it.",
       "instructions": "The counterparty signs first, then the general counsel (NDAs are signed by the general counsel, whatever their value).",
       "stage": "Signature",

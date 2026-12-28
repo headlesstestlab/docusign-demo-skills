@@ -56,10 +56,10 @@ routing order), and every tab.
   prints English law, the US one Delaware.
 - **A signer the variant leaves out is not a recipient.** When every line of a role sits in rules the variant
   does not print, the template has no such role. So one document template gives one template per signer
-  count: [`home-purchase-offer`](../assets/document-templates/specs/home-purchase-offer.json) puts the
+  count: `home-purchase-offer` puts the
   Co-Buyer's name and signature in rules on `buyers`; `home-purchase-offer-one-buyer` has Buyer and Seller,
   `home-purchase-offer-two-buyers` adds the Co-Buyer. A workflow picks one by the answer
-  ([`home-purchase-offer-send`](../assets/workflows/specs/home-purchase-offer-send.json)). Verified 2026-11-01 on
+  (`home-purchase-offer-send`). Verified 2026-11-01 on
   a second lab account: the one-buyer template read back with Buyer and Seller only, the two-buyer one with the
   Co-Buyer at routing 1 and its signature tabs placed; the workflow imported and drew clean (not run).
 - **Every other field is a text tab, named by its KEY.** It belongs to the signer `owners` names
@@ -75,8 +75,8 @@ routing order), and every tab.
   fields** (`[[initials:Role]]`, `[[check:…]]`, `[[radio:…]]`, `[[attach:…]]`, `[[text:…]]`,
   `[[email:…]]`, …) become their tabs. **Line items** become three rows of optional cells.
 - **An `image` block** (`{ "image": "<repo path>", "align"? }`, PNG or JPEG under 1 MB) prints in the PDF as the
-  image. The library's document template [`equipment-rental-agreement`](../assets/document-templates/specs/equipment-rental-agreement.json) carries the Fontara logo this way
-  (commit d7132d38; see [DOCUMENT-TEMPLATE-SPEC.md](DOCUMENT-TEMPLATE-SPEC.md)).
+  image. The library's document template `equipment-rental-agreement` carries the Fontara logo this way
+  (commit d7132d38; see DOCUMENT-TEMPLATE-SPEC.md).
 
 ## Several documents, copies, reminders, expiration, brand
 
@@ -166,7 +166,7 @@ Template keep both documents, the copy, reminders, expiration and the locked bra
 
 ## Recipient types, messages, conditional fields, more tabs (proved by `residency-affidavit`, 2026-10-30)
 
-Spec: [`residency-affidavit`](../assets/esign-templates/specs/residency-affidavit.json). It passes all seven gates on the lab account, Upload Template included.
+Spec: `residency-affidavit`. It passes all seven gates on the lab account, Upload Template included.
 
 ```json
 "inPerson": ["Affiant"],
@@ -192,20 +192,20 @@ Spec: [`residency-affidavit`](../assets/esign-templates/specs/residency-affidavi
 - The verifier compares witnesses, in-person signers, viewers, messages and conditional fields, and counts the
   tabs of every recipient that carries tabs.
 - In a workflow, the Send step addresses the template's **signers** only. Runs on a second lab account
-  (2026-10-31, [live report](../assets/workflows/live/send-envelope-viewer-run.json)):
+  (2026-10-31, live report):
   - A template with an **in-person signer or a witness** cannot be sent from a workflow. The drawer cannot name
     those roles, and the run fails to create the envelope: 400 `INVALID_USERNAME_FOR_RECIPIENT` "'name' not set
     for recipient". The compiler refuses such a template in a `sign`.
   - A **viewer** (Needs to View) is listed by the drawer and imports, but the run's envelope leaves it out (two
     runs, both the `preparedTemplates` and the builder's `unifiedDocuments` shape). The compiler refuses a viewer
     role. Re-test with the Send step redesign (2026-11-05) on
-    [`residency-declaration`](../assets/esign-templates/specs/residency-declaration.json): a resident signs
+    `residency-declaration`: a resident signs
     remotely and the Records Office views (all verify gates pass on a second lab account).
 
 ## More tab settings (proved by `supply-order-acknowledgment` and `residency-affidavit`, 2026-10-30)
 
-Specs: [`supply-order-acknowledgment`](../assets/esign-templates/specs/supply-order-acknowledgment.json) (field-token options, formula tab, signing order off, locked field)
-and [`residency-affidavit`](../assets/esign-templates/specs/residency-affidavit.json) (two witnesses). Both pass all seven gates on the lab account.
+Specs: `supply-order-acknowledgment` (field-token options, formula tab, signing order off, locked field)
+and `residency-affidavit` (two witnesses). Both pass all seven gates on the lab account.
 
 - **Options on a field token**, after its label, `;`-separated: `[[text:Customer:PO number:width=160;pattern=^PO-\d{6}$;message=Use PO-123456;tooltip=Your purchase order number]]`
   → `width`, `validationPattern`, `validationMessage`, `tooltip` (also `maxLength=N`, `conceal`, and `locked`: the
@@ -246,8 +246,8 @@ and [`residency-affidavit`](../assets/esign-templates/specs/residency-affidavit.
 
 ## Custom fields, more recipient types, approve/decline/note, checkbox groups, tab order (compiled 2026-11-02, live proof queued)
 
-Library specs [`vendor-onboarding-routing`](../assets/esign-templates/specs/vendor-onboarding-routing.json) and
-[`purchase-request-approval`](../assets/esign-templates/specs/purchase-request-approval.json) carry them; each row stays
+Library specs `vendor-onboarding-routing` and
+`purchase-request-approval` carry them; each row stays
 compiled-unproven until its verify report is committed.
 
 | Spec | Template JSON | Read back by |
@@ -321,7 +321,7 @@ Plain text printed in the top and bottom page margin of every page of every docu
 footer, `src/esign-template-pdf.ts`); `{page}` and `{pages}` print the page number and the page count. Use it for a form
 version or a consent version on every page (corpus example `hc-clinical-trial-consent`). The text is part of the PDF, so
 the stored template carries it: `esign-template-verify` reads the stored document back and checks both lines on every
-page (gate `headerFooter`; proved by [`residency-declaration`](../assets/esign-templates/specs/residency-declaration.json)
+page (gate `headerFooter`; proved by `residency-declaration`
 on a second lab account, 2026-10-31). A library document template's own Word `header` / `footer` is not used here.
 
 ## eSignature for Salesforce envelope templates (`salesforce`)
@@ -331,7 +331,7 @@ The Salesforce package (eSignature for Salesforce, namespace `dfsle`) stores an 
 `…Document__c`, `dfsle__CustomRecipient__c`). Their fields and JSON shapes were read from the org's two saved
 templates through the account's Docusign Salesforce connection (connected-data search, read-only, 2026-10-30).
 
-Spec: [`mutual-nda-salesforce`](../assets/esign-templates/specs/mutual-nda-salesforce.json). Status: **proven by sends from a record** (2026-10-31): the configuration and its related-list recipient lookup ([report](../assets/esign-templates/live/mutual-nda-salesforce-send.json)); merge fields and the custom button ([report](../assets/esign-templates/live/mutual-nda-salesforce-button-merge.json)). Recipients from a lookup field of the source object: **proven by a send from a CPQ Quote** (2026-10-31, [`mutual-nda-quote-salesforce`](../assets/esign-templates/specs/mutual-nda-quote-salesforce.json), [report](../assets/esign-templates/live/mutual-nda-quote-salesforce-send.json)).
+Spec: `mutual-nda-salesforce`. Status: **proven by sends from a record** (2026-10-31): the configuration and its related-list recipient lookup (report); merge fields and the custom button (report). Recipients from a lookup field of the source object: **proven by a send from a CPQ Quote** (2026-10-31, `mutual-nda-quote-salesforce`, report).
 
 ```json
 "salesforce": {
@@ -359,8 +359,8 @@ Spec: [`mutual-nda-salesforce`](../assets/esign-templates/specs/mutual-nda-sales
   (the account stores the path lower-cased). `writeBack: true` writes the signer's value back on completion (not run).
 - `onSent` / `onCompleted`: field updates on the source record when the envelope is sent / completed, stored in
   `Options__c` as `envelopeEventUpdates: { sent: { "Opportunity.StageName": "…" }, completed: { … } }` (the same shape as the
-  org's own configuration). **Run-proven 2026-11-04** ([`mutual-nda-salesforce-field-updates`](../assets/esign-templates/specs/mutual-nda-salesforce-field-updates.json),
-  [report](../assets/esign-templates/live/mutual-nda-salesforce-field-updates-send.json)): one approved send from a ZZ Lab
+  org's own configuration). **Run-proven 2026-11-04** (`mutual-nda-salesforce-field-updates`,
+  report): one approved send from a ZZ Lab
   Opportunity moved its Stage to Negotiation/Review about a minute after the send, and to Closed Won once both signers signed.
   The library spec now writes the Opportunity's Next Step instead ('Mutual NDA out for signature', then 'Mutual NDA signed — schedule discovery'): no sales
   team closes a deal on an NDA, so the Stage stays the sales team's (2026-11-15; the Next Step write is not re-run yet).
@@ -381,7 +381,7 @@ by REST, the tree inserted (201, configuration + 2 recipients), read back throug
 field as written, and listed under Docusign Envelope Templates; then deleted by id and the template recycled.
 **Inserted without `IsDraft__c`, a configuration is a draft** (it defaults to true); the compiler writes `false`, as
 the org's saved ones. Since then `captures/deploy-scenario.ts --solution` creates the template and inserts the tree
-(`src/salesforce-rest.ts`), and `park-scenario` deletes the records by id (2026-10-30, [UPLOAD-GUIDES.md](UPLOAD-GUIDES.md#salesforce-envelope-templates)).
+(`src/salesforce-rest.ts`), and `park-scenario` deletes the records by id (2026-10-30, UPLOAD-GUIDES.md).
 
 **Send from a record, 2026-10-31** (the lab account and the Developer Edition org; ZZ Lab Account, Opportunity and
 Contact as the primary 'Decision Maker' contact role). The eSignature for Salesforce sending page loaded the configuration:
@@ -444,10 +444,10 @@ Probe, Test 2 (a second lab account) 2026-11-05, ledgered:
 - `GET /envelopes/shared` as the sender lists envelopes shared WITH the caller, not by them. With
   `X-DocuSign-Act-On-Behalf` it answers 401 `ACT_ON_BEHALF_USER_NOT_ALLOWED`.
 
-Library spec [`mutual-nda-shared-with-legal`](../assets/esign-templates/specs/mutual-nda-shared-with-legal.json). Live gate
+Library spec `mutual-nda-shared-with-legal`. Live gate
 `share`: `DS_ACCOUNT=test2 npx tsx captures/esign-template-verify.ts <spec> --send-share --share-with=<an active zz-lab user>`
 sends one envelope to zz-lab inboxes, shares it with that user, reads the shares back, deletes them and voids the envelope.
-**Proven 2026-11-05** on Test 2 ([report](../assets/esign-templates/verify/mutual-nda-shared-with-legal.json)): every gate passed.
+**Proven 2026-11-05** on Test 2 (report): every gate passed.
 The colleague gets an email for each change: "Claude shared <subject> with you" and "Claude removed your access to <subject>".
 A user added by API must activate first (the activation email in the lab inbox ▸ Create account ▸ set a password); the lab user
 was closed after the run.
@@ -522,7 +522,7 @@ tab where it will be. The signature page is reached from the last thumbnail
   brandLock: "false" }`). Saved: `{ tabs: { <tabId>: <the editor's document> }, templateId }`. That map is what
   the step's drawer shows (a mention of the variable, or plain text).
 - **Tab positions, so the drawer shows the fills** (lab 2026-10-31,
-  [live report](../assets/workflows/live/esign-drawer-fills.json)). An import gives the template new tabIds and
+  live report). An import gives the template new tabIds and
   re-keys the step's tabs and the drawer map. It does this only for a step tab whose `pageNumber`, `xPosition` and
   `yPosition` exactly match where the account places that anchored tab. `npx tsx captures/esign-tab-positions.ts
   <id> | --all [--root <bundle>]` creates each template in the lab and reads the placed tabs. It writes
@@ -536,13 +536,13 @@ tab where it will be. The signature page is reached from the last thumbnail
 - `fill` refuses a field the variant fixed (it has no tab), a checkbox group, and a non-text agent
   output. A date fills as the respondent typed it (`.userValue`).
 - **Where a tab's value comes from.** A form answer, `start.<name>`, a text agent output, and two more
-  (commit 848b9ee4; [docs/WORKFLOW-SPEC.md](WORKFLOW-SPEC.md), the `esign` row):
+  (commit 848b9ee4; docs/WORKFLOW-SPEC.md, the `esign` row):
   - **A Read from Salesforce or lookup output**, `<as>.<field>`. The drawer's variable picker lists Read from
-    Salesforce ▸ Opportunity / Name for a text tab. Example: [`aup-from-opportunity`](../assets/workflows/specs/aup-from-opportunity.json) fills the
+    Salesforce ▸ Opportunity / Name for a text tab. Example: `aup-from-opportunity` fills the
     `acceptable-use-policy` template's `customer` from `opp.Account.Name` and `agreement` from `opp.Name`. Run
     2026-10-30: the envelope's customer tab read the value from Salesforce.
   - **A request field**, under a request start: a `C_…` field or `TicketTitle`. Example:
-    [`aup-on-sales-contract-request`](../assets/workflows/specs/aup-on-sales-contract-request.json) fills `customer` from `C_CounterpartySigner` and `agreement` from
+    `aup-on-sales-contract-request` fills `customer` from `C_CounterpartySigner` and `agreement` from
     `TicketTitle`. Run 2026-10-30: the envelope's tabs held the request field and the request title.
   - Both workflows pass verify (import, rewire, canvas, review) on the legacy account (commit e2536234).
 - **A Send step addresses the template's signers only** (`recipients.signers`). A `sign` that maps a viewer
@@ -557,7 +557,7 @@ tab where it will be. The signature page is reached from the last thumbnail
 
 ## Payment tab, PowerForms, bulk send (lab probes, the lab account, 2026-10-30)
 
-Spec keys (proved by [`camp-registration`](../assets/esign-templates/specs/camp-registration.json), all gates plus `powerForm`):
+Spec keys (proved by `camp-registration`, all gates plus `powerForm`):
 
 ```json
 "payment": { "role": "Parent or Guardian", "item": "Camp deposit", "amount": 250, "description": "…", "currency": "USD", "gatewayAccountId": "<the account's>" },
@@ -568,7 +568,7 @@ Spec keys (proved by [`camp-registration`](../assets/esign-templates/specs/camp-
   (`PaymentAmount`), the payment is a formula tab `[PaymentAmount]` with `paymentDetails`, placed by POSITION
   under "Pay here:" (page = the PDF's page count). With no `gatewayAccountId` the compiler writes a zero GUID and
   warns: the target account's gateway must be set at deploy.
-- `"amount": "per-envelope"` (proved by [`membership-dues-payment`](../assets/esign-templates/specs/membership-dues-payment.json),
+- `"amount": "per-envelope"` (proved by `membership-dues-payment`,
   2026-10-31: a draft made with 125.50 kept it on the locked tab, the payment tab read it, and the tagging view showed
   "$125.50 USD" on the payment page; no send, as the account has no payment gateway) leaves `PaymentAmount` locked and EMPTY: the sender fills it for each envelope — in the send
   flow, in the API's `templateRoles` (`numberTabs: [{ tabLabel: "PaymentAmount", value }]`), or in a bulk list's
@@ -583,7 +583,7 @@ Spec keys (proved by [`camp-registration`](../assets/esign-templates/specs/camp-
   workflow) and `transformPdfFields` / `pdfFormFields` (tabs come from anchors: Transform PDF Fields by hand).
 - `"amount": { "formula": "[Balance] / [Installments]", "decimals": 2 }` (proved by corpus answer
   `fin-collections-payment-plan`, template `payment-plan-first-payment`, 2026-10-31, report
-  [`assets/prompt-corpus/live/payment-plan-first-payment.json`](../assets/prompt-corpus/live/payment-plan-first-payment.json):
+  `assets/prompt-corpus/live/payment-plan-first-payment.json`:
   the stored template kept the formula and the payment's line item, and a draft with Balance 1234.56 and Installments 6
   kept both; the draft's `PaymentAmount` reads empty, as a formula is computed while signing; no send, no gateway)
   computes the amount while signing. `PaymentAmount` becomes a locked formula tab (a calculated field) with that
@@ -624,10 +624,10 @@ The account has **no payment gateway** (`GET /payment_gateway_accounts` returns 
 
 ## Bulk send (`bulkSend`)
 
-`"bulkSend": true` (proved by [`field-trip-permission`](../assets/esign-templates/specs/field-trip-permission.json),
+`"bulkSend": true` (proved by `field-trip-permission`,
 2026-10-31 on the lab account: two rows, two envelopes, each with its row's recipients and values, voided) makes the compile also write the bulk send list, `compiled.bulkSend` (`columns`, `csv`). A
 solution bundle carries it as `NN-esign-template-<id>.bulk-send.csv` beside the template, with a README note and
-the [Bulk send](UPLOAD-GUIDES.md#bulk-send) guide. A manifest can add it to a library template with
+the Bulk send guide. A manifest can add it to a library template with
 `"set": { "bulkSend": true }`.
 
 The format is Docusign's (help, Bulk Send for Multiple Recipients: topics cfi1718042055824, tem1718212446511,

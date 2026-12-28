@@ -20,7 +20,7 @@ A **solution manifest** (`assets/solutions/<id>.json`) names every asset one cus
 decisions that tie them together. `scripts/build-solution.ts` compiles it offline into a **bundle**,
 `dist/solutions/<id>.zip`: every uploadable file, a `README.md` with the upload order and the upload path per
 file, and a `solution.json` with what the compile found. This is phase 2 of
-[PROMPT-TO-ASSETS-PLAN.md](PROMPT-TO-ASSETS-PLAN.md). Each README upload line links to its section of [UPLOAD-GUIDES.md](UPLOAD-GUIDES.md): the click
+PROMPT-TO-ASSETS-PLAN.md. Each README upload line links to its section of UPLOAD-GUIDES.md: the click
 path, what to pick, what to check and the common errors, with screens.
 
 ```
@@ -32,7 +32,7 @@ npx tsx scripts/build-solution.ts <id> --account=<values.json>   # built for one
 The compiler is `src/solution-spec.ts`. Workflows go through `src/scenario-build.ts`, the same compile
 `captures/deploy-scenario.ts` runs, so a bundle and a deploy built from the same account values hold the same
 bytes (`test/solution-spec.test.ts`). The other kinds go through their own compilers. Every file is checked
-against [docs/schemas/](schemas/) before the bundle is written; a failure stops the build.
+against docs/schemas/ before the bundle is written; a failure stops the build.
 
 ## What the manifest says, and what it does not
 
@@ -62,7 +62,7 @@ bundle and never written twice:
 | `namedTemplates` | template spec ids | templates the workflows name instead of carrying. Their ids are the account's, so they need `--account` values. Carrying is the default: an import that only named a Salesforce template failed (500 ERR_10999, 2026-10-27). |
 | `requestTypes`, `webforms`, `documentTemplates` | refs | assets uploaded on their own, not carried by a workflow |
 | `esignTemplates` | library ids, or `{ id, set }` | standalone eSignature templates: a library id, or the project's own `esign-templates/specs/<id>.json` (`from` a library document template or an inline document), with its PDFs in `esign-templates/documents/`: printed by `npx tsx captures/esign-template-docs.ts <id> --root <project>` and committed with the manifest, or, in the skills, printed by `compile.mjs` with headless Chrome (`src/esign-template-print.ts`; same tabs, test/esign-template-print.test.ts). `set` gives a library template proven settings of its own (`reminders`, `expiration`, `carbonCopies`, `brand`): the same documents, rebuilt. |
-| `clmWorkflows` | refs | CLM Advanced Workflows ([CLM-WORKFLOW-SPEC.md](CLM-WORKFLOW-SPEC.md)) |
+| `clmWorkflows` | refs | CLM Advanced Workflows (CLM-WORKFLOW-SPEC.md) |
 | `clmDocgenForms` | refs | CLM Document Generation forms (`assets/clm-docgen-forms/specs/`, `src/clm-docgen-form.ts`). Not an upload: the bundle carries the form's configuration (`.clm-form.json`) and a build sheet with the merge tags; `deploy-scenario --solution` saves it as the form editor does (`captures/lib-clm-docgen.ts`), named `<CLM prefix><name>`; park it by hand. A form with `template` also carries its Word template (`.docx`) |
 | `clmDocgenConfigs` | `[{ form, name?, launch?, folder: { path, name?, uid? } }]` | CLM doc-gen CONFIGURATIONS: a `clmDocgenForms` form with a `template`, its Word template, the destination folder and the CLM workflow it launches (published first). Give `launch`: a configuration with none opens as "Invalid Document Generation configuration" [observed 2026-10-31], so the bundle warns. The bundle carries a build sheet; `deploy-scenario --solution` uploads the `.docx` into the folder and saves the configuration (`src/clm-docgen-config.ts`, the body `captures/clm-docgen-config-verify.ts` proved); `folder.uid` is the account's and needed only to deploy |
 | `clmEforms` | refs | CLM classic eForms (`assets/clm-eforms/specs/`, `src/clm-eform-spec.ts`): an intake or task form whose answers become attributes on a `.sxform` document (searchable, routable) or custom form answers. Not an upload and not deployed: the bundle carries the HTML to paste (`eforms/<id>.html`) and its steps (`eforms/<id>.md`: Create, paste, Save, Set Submit Folder, Set Workflow, Allow Submission). A spec's `workflow` may name one of this manifest's `clmWorkflows`. Attribute field ids come from the spec's `attributeIds` or the account values' `clmAttributeIds`; else the HTML holds `REPLACE:<Group.Field>` placeholders and a compile warning says so |
@@ -141,8 +141,8 @@ schema), each workflow's required drawer fields and export-key parity, the help 
 gap check, and every document template's `examples` (at least one; each gives every required sender field a value, a
 listed option for a dropdown and rows for each line-item table: the generate gate runs it). `compileSolution(manifest, values, { roots })` takes spec roots: folders of `<kind>/specs/<id>.json`
 (default: this repo's `assets/`); an id in two roots is refused. The corpus eval
-(`npx tsx scripts/eval-corpus.ts`, [assets/prompt-corpus/expected/](../assets/prompt-corpus/expected/README.md))
-and the `docusign-solution` skill both use it. How a prompt becomes a manifest: [SOLUTION-PLANNING.md](SOLUTION-PLANNING.md).
+(`npx tsx scripts/eval-corpus.ts`, assets/prompt-corpus/expected/)
+and the `docusign-solution` skill both use it. How a prompt becomes a manifest: SOLUTION-PLANNING.md.
 
 **Region.** With a `region`, the check refuses every field that disagrees with it, by name: a request-type or web-form
 currency field not in its currency (`currency`, provision-bound fields too), a date field not in its format
@@ -322,7 +322,7 @@ one (`src/made-up-id.ts`): a GUID with a group of 8 or 12 that is one repeated c
 
 | Manifest | Stands for | Bundle |
 |---|---|---|
-| `sales-contract-approvals` | scenario (a2), [DEMO-SCENARIOS.md](DEMO-SCENARIOS.md) | 3 workflow packages: W1 carries `Sales Contract Request`, W1F carries `Sales Contract Request from Salesforce`, W2 names both and carries the order form as `Order Form (Salesforce) · Sales Contract` |
+| `sales-contract-approvals` | scenario (a2), DEMO-SCENARIOS.md | 3 workflow packages: W1 carries `Sales Contract Request`, W1F carries `Sales Contract Request from Salesforce`, W2 names both and carries the order form as `Order Form (Salesforce) · Sales Contract` |
 | `inbound-paper-triage` | scenario (b) | the triage agent's build sheet + revision, then the workflow carrying `Third-Party Paper Review` |
 | `clm-msa-negotiation` | the CLM negotiation demo | the Import JSON of `msa-negotiation-external-review`, with the folder, document and contact as prerequisites |
 
@@ -349,12 +349,12 @@ and may target either account. `--skip-standalone` leaves the standalone uploads
 request types, web forms) to their verifiers; without it, request types, web forms, document templates and an
 eSignature template with its own `set` are refused (upload those from the bundle). Placeholders are swapped at deploy with `--user-alias`, `--group-alias`,
 `--email-alias` (lab inboxes only) and `--clm-folder`. The phase 5 live sample deployed, published, ran and parked 10
-corpus bundles this way: [LIVE-SAMPLE.md](LIVE-SAMPLE.md).
+corpus bundles this way: LIVE-SAMPLE.md.
 
 ## Limits
 
 - A bundle is compiled and checked offline. 10 corpus bundles have also been deployed, published and run live on both
-  accounts ([LIVE-SAMPLE.md](LIVE-SAMPLE.md)); every other bundle is proven only by its specs' own proofs.
+  accounts (LIVE-SAMPLE.md); every other bundle is proven only by its specs' own proofs.
 - An agent created by hand gets a key of its own: pick it again in each Execute AI Agent step after the import.
 - An eSignature template written inline in the manifest is refused: give it a spec file in the project, with its printed PDFs.
 - Imported workflows land as drafts; publishing (consent, the AI agent disclaimer) stays a person's step.

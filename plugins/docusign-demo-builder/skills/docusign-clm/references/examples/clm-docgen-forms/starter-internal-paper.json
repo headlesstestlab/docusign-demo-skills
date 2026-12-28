@@ -1,7 +1,12 @@
 {
   "id": "starter-internal-paper",
   "name": "Internal paper",
-  "description": "Company-neutral contract on our paper (CLM site starter): ONE configuration holding the five contract templates (Mutual NDA, MSA, SOW, Order Form, Amendment), each with its OWN form (the owner 12-11, option B): the template the person picks sets the Agreement Type (a hidden, read-only field, as Docusign's own forms fix Type, CLM 194506) and its form asks only that kind's fields. The shared parts are written once here and copied into every form: our entity and the counterparty from CSV files (Legal Entities.csv, Parties.csv; a new party is typed with dropdowns fed by the shared lists through the Counterparty Profile attributes), Governing Law, Contract Owner, Business Unit and Information Classification (CLM attributes). The MSA's Term Type shows the term, renewal and notice fields and picks the term clause. Launches 'Generated draft review' (files the draft in In negotiation/<counterparty>; Legal approves where the kind says so).",
+  "description": "Drafts a contract on our paper.",
+  "library": {
+    "name": "Contract parts",
+    "uid": "9d0c3d20-54ad-48f6-8458-5141cf09bb39"
+  },
+  "notes": "Company-neutral contract on our paper (CLM site starter): ONE configuration holding the five contract templates (Mutual NDA, MSA, SOW, Order Form, Amendment), each with its OWN form (the owner 12-11, option B): the template the person picks sets the Agreement Type (a hidden, read-only field, as Docusign's own forms fix Type, CLM 194506) and its form asks only that kind's fields. The shared parts are written once here and copied into every form: our entity and the counterparty from CSV files (Legal Entities.csv, Parties.csv; a new party is typed with dropdowns fed by the shared lists through the Counterparty Profile attributes), Governing Law, Contract Owner, Business Unit and Information Classification (CLM attributes). The MSA's Term Type shows the term, renewal and notice fields and picks the term clause. Launches 'Generated draft review' (files the draft in Contracts/<Business Unit, else Line of Business>/<counterparty> from v13, In negotiation/<counterparty> before; Legal approves where the kind says so).",
   "fields": [
     {
       "kind": "heading",
@@ -41,6 +46,7 @@
     {
       "kind": "dropdown",
       "label": "Governing Law",
+      "library": true,
       "options": [
         "the State of Delaware",
         "the State of New York",
@@ -268,7 +274,7 @@
           "kind": "text",
           "label": "Filing Folder",
           "hidden": true,
-          "default": "In negotiation"
+          "default": "Contracts"
         },
         {
           "kind": "text",
@@ -292,7 +298,8 @@
         {
           "kind": "text",
           "label": "Agreement Number",
-          "required": true
+          "required": true,
+          "default": "MSA-DEMO-001"
         },
         {
           "kind": "date",
@@ -321,7 +328,8 @@
               "op": "notEquals",
               "value": "Evergreen"
             }
-          ]
+          ],
+          "default": "36"
         },
         {
           "kind": "number",
@@ -370,12 +378,6 @@
           "required": true
         },
         {
-          "kind": "number",
-          "label": "Total Contract Value",
-          "required": true,
-          "help": "Over 1,000,000 goes to the VP of Sales and the CFO."
-        },
-        {
           "kind": "dropdown",
           "label": "Currency",
           "options": [
@@ -383,7 +385,8 @@
             "GBP",
             "EUR"
           ],
-          "required": true
+          "required": true,
+          "default": "USD"
         },
         {
           "kind": "dropdown",
@@ -395,7 +398,8 @@
             "90"
           ],
           "required": true,
-          "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director."
+          "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director.",
+          "default": "30"
         },
         {
           "kind": "radio",
@@ -404,7 +408,8 @@
             "Yes",
             "No"
           ],
-          "required": true
+          "required": true,
+          "default": "No"
         },
         {
           "kind": "text",
@@ -422,7 +427,7 @@
           "kind": "text",
           "label": "Filing Folder",
           "hidden": true,
-          "default": "In negotiation"
+          "default": "Contracts"
         },
         {
           "kind": "text",
@@ -483,7 +488,8 @@
             "GBP",
             "EUR"
           ],
-          "required": true
+          "required": true,
+          "default": "USD"
         },
         {
           "kind": "radio",
@@ -539,7 +545,8 @@
             "90"
           ],
           "required": true,
-          "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director."
+          "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director.",
+          "default": "30"
         },
         {
           "kind": "dropdown",
@@ -568,7 +575,7 @@
           "kind": "text",
           "label": "Filing Folder",
           "hidden": true,
-          "default": "In negotiation"
+          "default": "Contracts"
         },
         {
           "kind": "text",
@@ -614,13 +621,8 @@
         {
           "kind": "number",
           "label": "Term in Months",
-          "required": true
-        },
-        {
-          "kind": "number",
-          "label": "Total Order Value",
           "required": true,
-          "help": "Users x price x term. Over 1,000,000 goes to the VP of Sales and the CFO."
+          "default": "36"
         },
         {
           "kind": "dropdown",
@@ -630,7 +632,8 @@
             "GBP",
             "EUR"
           ],
-          "required": true
+          "required": true,
+          "default": "USD"
         },
         {
           "kind": "dropdown",
@@ -642,7 +645,8 @@
             "90"
           ],
           "required": true,
-          "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director."
+          "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director.",
+          "default": "30"
         },
         {
           "kind": "date",
@@ -658,7 +662,8 @@
             "Yes",
             "No"
           ],
-          "required": true
+          "required": true,
+          "default": "No"
         },
         {
           "kind": "radio",
@@ -718,7 +723,7 @@
           "kind": "text",
           "label": "Filing Folder",
           "hidden": true,
-          "default": "In negotiation"
+          "default": "Contracts"
         },
         {
           "kind": "text",
@@ -790,7 +795,8 @@
               "op": "equals",
               "value": "true"
             }
-          ]
+          ],
+          "default": "USD"
         },
         {
           "kind": "currency",
@@ -832,7 +838,7 @@
           "kind": "text",
           "label": "Filing Folder",
           "hidden": true,
-          "default": "In negotiation"
+          "default": "Contracts"
         },
         {
           "kind": "text",
@@ -878,29 +884,34 @@
   ],
   "templates": [
     {
-      "name": "Standard Mutual NDA Template",
+      "name": "Mutual NDA Template",
       "paper": "starter-nda",
-      "type": "Non-Disclosure Agreement"
+      "type": "Non-Disclosure Agreement",
+      "description": "Drafts a mutual NDA on our paper."
     },
     {
-      "name": "Standard MSA Template",
+      "name": "MSA Template",
       "paper": "starter-msa",
-      "type": "Master Service Agreement"
+      "type": "Master Service Agreement",
+      "description": "Drafts a master services agreement on our paper."
     },
     {
-      "name": "Standard SOW Template",
+      "name": "SOW Template",
       "paper": "starter-sow",
-      "type": "Statement Of Work"
+      "type": "Statement Of Work",
+      "description": "Drafts a statement of work under a master agreement."
     },
     {
-      "name": "Standard Order Form Template",
+      "name": "Order Form Template",
       "paper": "starter-order-form",
-      "type": "Order Form"
+      "type": "Order Form",
+      "description": "Drafts an order form under a master agreement."
     },
     {
-      "name": "Standard Amendment Template",
+      "name": "Amendment Template",
       "paper": "starter-amendment",
-      "type": "Amendment"
+      "type": "Amendment",
+      "description": "Drafts an amendment that changes an existing agreement."
     }
   ],
   "typeField": "Agreement Type",

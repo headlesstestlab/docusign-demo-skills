@@ -1,7 +1,7 @@
 {
   "id": "fontara-contract-request-to-execution",
   "name": "Contract Request to Execution",
-  "description": "Fontara's contract lifecycle on its CLM account: the contract is marked In Review, then Escalation matrix approvals (a child workflow, shared with the other Fontara approval workflows) routes it by the Escalation matrix (every matching rule adds an approver, each a task group): a red triage verdict to Legal, a yellow one to Legal Operations; sell side over $1M to Sales Leadership and payment terms beyond Net 60 to Finance; buy side to Procurement; no existing DPA to Privacy; a vendor that touches Fontara systems or data to IT and Security. The parent hands the deal's facts and the document to the child and reads back Approved or Rejected (Update Parent Variable). Once approved, the Deal Desk negotiates (edits for counterparty redlines) and sends it for signature; when it is signed the workflow sets Contract Process ▸ Status to Executed. A rejection sets Approval Status to Rejected and the Status back to Draft. When a counterparty redline changes a term the matrix routes on, the Deal Desk picks the term (Terms changed: route again), one step applies it to the deal's facts, and the contract goes back to In Review and through the matrix again. A step that fails ends the run as Failed and CLM emails the person who started it.",
+  "description": "The contract lifecycle on our CLM account: the contract is marked In Review, then Escalation matrix approvals (a child workflow, shared with the other approval workflows) routes it by the Escalation matrix (every matching rule adds an approver, each a task group): a red triage verdict to Legal, a yellow one to Legal Operations; sell side over $1M to Sales Leadership and payment terms beyond Net 60 to Finance; buy side to Procurement; no existing DPA to Privacy; a vendor that touches our systems or data to IT and Security. The parent hands the deal's facts and the document to the child and reads back Approved or Rejected (Update Parent Variable). Once approved, the Deal Desk negotiates (edits for counterparty redlines) and sends it for signature; when it is signed the workflow sets Contract Process ▸ Status to Executed. A rejection sets Approval Status to Rejected and the Status back to Draft. When a counterparty redline changes a term the matrix routes on, the Deal Desk picks the term (Terms changed: route again), one step applies it to the deal's facts, and the contract goes back to In Review and through the matrix again. A step that fails ends the run as Failed and CLM emails the person who started it.",
   "variables": [
     {
       "name": "DealValue",
@@ -192,7 +192,7 @@
         "Value now over $1M",
         "Payment terms now Net 90",
         "New personal data no DPA covers",
-        "Vendor will now touch Fontara systems or data"
+        "Vendor will now touch our systems or data"
       ],
       "output": "Changed",
       "displayName": "Route again: <%#XmlVariables.Params.Documents.Document.Name%>",
@@ -237,7 +237,7 @@
         "TouchesData": {
           "map": "Changed",
           "cases": {
-            "Vendor will now touch Fontara systems or data": "Yes"
+            "Vendor will now touch our systems or data": "Yes"
           }
         }
       },

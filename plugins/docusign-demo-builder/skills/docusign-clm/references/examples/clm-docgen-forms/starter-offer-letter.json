@@ -1,7 +1,8 @@
 {
   "id": "starter-offer-letter",
-  "name": "Standard Offer Letter",
-  "description": "Company-neutral at-will offer letter (US, exempt role), the same wording as the loaded HR pack's offer letters. Every company name is a merge field. Files to Contracts/Human Resources/<candidate> (HR-only folder security, like the loaded HR files); no approval.",
+  "name": "Offer Letter",
+  "description": "Drafts an at-will offer letter for a new hire.",
+  "notes": "Company-neutral at-will offer letter (US, exempt role), the same wording as the loaded HR pack's offer letters. Every company name is a merge field. Files to Contracts/Human Resources/<candidate> (HR-only folder security, like the loaded HR files); no approval.",
   "fields": [
     {
       "kind": "heading",

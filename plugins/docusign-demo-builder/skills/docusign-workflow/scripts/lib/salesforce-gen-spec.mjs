@@ -56,15 +56,25 @@ const BLOCK_NEEDS = {
     title: [], h: [], p: [], bullets: [], fields: [], pageBreak: [], if: [], image: ['url', 'width', 'height'],
     table: ['rows', 'columns'], repeat: ['rows', 'body'], signature: ['signer', 'label', 'fields'],
 };
+/** The full shape, shown when a block misses a key. */
+const BLOCK_SHAPE = {
+    table: '{ "table": { "rows": "<related list>", "columns": [{ "header": "Product", "value": "{{Product2.Name}}" }] } }',
+    repeat: '{ "repeat": { "rows": "<related list>", "body": [ … ] } }',
+    signature: '{ "signature": { "signer": 1, "label": "Customer", "fields": ["s", "n", "t", "d"] } }',
+    image: '{ "image": { "url": "https://…", "width": 2, "height": 1 } }',
+};
 /** A block the format has, with what it needs; Group, TableColumn and RichText have no block (the limits in docs/SALESFORCE-GEN.md). */
 function blockShape(b) {
     const o = (b && typeof b === 'object' && !Array.isArray(b) ? b : {});
     const k = Object.keys(BLOCK_NEEDS).find((x) => x in o);
+    // The other skills' words for the same blocks (plugin-review 2026-12-28: { "sign": "Customer" } as in a document template).
+    if (!k && 'sign' in o)
+        throw new Error(`{"sign": …} is a document-template block; here a signature block is { "signature": { "signer": 1, "label": "${String(o.sign).replace(/"/g, '')}", "fields": ["s", "n", "t", "d"] } } (signer: the envelope's routing order)`);
     if (!k)
         throw new Error(`${JSON.stringify(b).slice(0, 60)} is not a block: use ${Object.keys(BLOCK_NEEDS).join(', ')}. Group, TableColumn and RichText have no spec block (write those tags in Word by hand and lint the file)`);
     const missing = BLOCK_NEEDS[k].filter((x) => o[k]?.[x] === undefined);
     if (missing.length)
-        throw new Error(`${k} block: needs ${missing.join(', ')}`);
+        throw new Error(`${k} block: needs ${missing.join(', ')}${BLOCK_SHAPE[k] ? `, as ${BLOCK_SHAPE[k]}` : ''}`);
     if (k === 'if' && !Array.isArray(o.then))
         throw new Error('if block: needs then (a list of blocks)');
     for (const x of ['bullets', 'fields'])

@@ -1,0 +1,222 @@
+{
+ "id": "deal-master-services-agreement",
+ "name": "Master Services Agreement",
+ "description": "Drafts a master services agreement on our paper.",
+ "notes": "The deal build's master services agreement on our paper (sell side), for any company's CLM site: our entity, its address and signer from Legal Entities.csv (Prepare CLM writes the account's company there), the governing law picked; the playbook's Standard positions. The routing answers (total value, payment terms, DPA) feed the approvals.",
+ "fields": [
+  {
+   "kind": "heading",
+   "label": "Customer"
+  },
+  {
+   "kind": "radio",
+   "label": "Counterparty Source",
+   "options": [
+    "From the party list",
+    "New party"
+   ],
+   "required": true
+  },
+  {
+   "kind": "csvDropdown",
+   "label": "Pick the Customer",
+   "csv": "Parties.csv",
+   "show": "Customer Legal Name",
+   "required": true,
+   "columns": [
+    {
+     "label": "Customer Name",
+     "column": "Counterparty_Name",
+     "hidden": true
+    },
+    {
+     "label": "Customer Legal Name",
+     "column": "Counterparty_Legal_Name"
+    },
+    {
+     "label": "Customer Address",
+     "column": "Counterparty_Address"
+    },
+    {
+     "label": "Customer Signer Name",
+     "column": "Counterparty_Signer_Name"
+    },
+    {
+     "label": "Customer Signer Email",
+     "column": "Counterparty_Signer_Email"
+    }
+   ],
+   "help": "From Parties.csv in CLM (_Custom_/System Files): picking a party fills its legal name, address and signer.",
+   "mergeIf": [
+    {
+     "field": "Counterparty Source",
+     "op": "equals",
+     "value": "From the party list"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "label": "New Customer",
+   "fields": [
+    {
+     "kind": "text",
+     "label": "Customer Legal Name",
+     "required": true
+    },
+    {
+     "kind": "text",
+     "label": "Customer Address",
+     "required": true
+    },
+    {
+     "kind": "text",
+     "label": "Customer Signer Name",
+     "required": true
+    },
+    {
+     "kind": "text",
+     "label": "Customer Signer Email",
+     "required": true
+    }
+   ],
+   "mergeIf": [
+    {
+     "field": "Counterparty Source",
+     "op": "equals",
+     "value": "New party"
+    }
+   ]
+  },
+  {
+   "kind": "csvDropdown",
+   "label": "Pick Our Entity",
+   "csv": "Legal Entities.csv",
+   "show": "Legal Entity",
+   "required": true,
+   "help": "From Legal Entities.csv in CLM (_Custom_/System Files): our contracting entity, its address and signer.",
+   "columns": [
+    {
+     "label": "Legal Entity",
+     "column": "Legal_Entity"
+    },
+    {
+     "label": "Company Address",
+     "column": "Company_Address"
+    },
+    {
+     "label": "Company Signer Name",
+     "column": "Company_Signer_Name"
+    },
+    {
+     "label": "Company Signer Title",
+     "column": "Company_Signer_Title",
+     "hidden": true
+    },
+    {
+     "label": "Company Signer Email",
+     "column": "Company_Signer_Email"
+    }
+   ]
+  },
+  {
+   "kind": "dropdown",
+   "label": "Governing Law",
+   "options": [
+    "the State of Delaware",
+    "the State of New York",
+    "the State of California",
+    "England and Wales",
+    "Ireland",
+    "the Federal Republic of Germany"
+   ],
+   "required": true,
+   "default": "the State of Delaware"
+  },
+  {
+   "kind": "heading",
+   "label": "Agreement"
+  },
+  {
+   "kind": "text",
+   "label": "Agreement Number",
+   "required": true,
+   "default": "MSA-DEMO-001"
+  },
+  {
+   "kind": "date",
+   "label": "Effective Date",
+   "format": "MMMM d, yyyy",
+   "required": true,
+   "today": true
+  },
+  {
+   "kind": "number",
+   "label": "Initial Term in Months",
+   "required": true,
+   "default": "36"
+  },
+  {
+   "kind": "currency",
+   "label": "Annual Fee",
+   "decimals": 2,
+   "required": true
+  },
+  {
+   "kind": "dropdown",
+   "label": "Currency",
+   "options": [
+    "USD",
+    "GBP",
+    "EUR"
+   ],
+   "required": true,
+   "default": "USD"
+  },
+  {
+   "kind": "dropdown",
+   "label": "Payment Terms Days",
+   "options": [
+    "30",
+    "45",
+    "60",
+    "90"
+   ],
+   "required": true,
+   "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director.",
+   "default": "30"
+  },
+  {
+   "kind": "radio",
+   "label": "Covered by an Existing DPA",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "required": true,
+   "default": "No"
+  },
+  {
+   "kind": "text",
+   "label": "Triage Verdict",
+   "hidden": true,
+   "default": "Green"
+  },
+  {
+   "kind": "text",
+   "label": "Side",
+   "hidden": true,
+   "default": "Sell"
+  }
+ ],
+ "paper": "deal-master-services-agreement",
+ "sample": {
+  "Agreement Number": "MSA-0201",
+  "Effective Date": "12/18/2026",
+  "Initial Term in Months": "36",
+  "Annual Fee": "960,000.00",
+  "Currency": "USD",
+  "Payment Terms Days": "45",
+  "Covered by an Existing DPA": "Yes"
+ }
+}

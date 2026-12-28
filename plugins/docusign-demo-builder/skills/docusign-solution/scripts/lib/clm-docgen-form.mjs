@@ -89,8 +89,10 @@ export function validateDocgenForm(spec) {
             if ((f.kind === 'dropdown' || f.kind === 'radio') && (!f.options.length || f.options.length > 50))
                 errs.push(`${f.label}: 1–50 options`);
             const c = f;
-            if (c.default !== undefined && !['text', 'textBox', 'number', 'currency', 'date'].includes(f.kind))
-                errs.push(`${f.label}: a default fits a text, text box, number, currency or date field`);
+            if (c.default !== undefined && !['text', 'textBox', 'number', 'currency', 'date', 'dropdown', 'radio'].includes(f.kind))
+                errs.push(`${f.label}: a default fits a text, text box, number, currency, date, dropdown or radio field`);
+            if (c.default !== undefined && (f.kind === 'dropdown' || f.kind === 'radio') && !f.options.includes(c.default))
+                errs.push(`${f.label}: a default is one of its options`);
             // An input-XML source is not compiled: ExtractionSourceId XMLExtractor + an XPath showed the XPath text itself on the launcher (lab 2026-11-01).
             if (f.xpath !== undefined)
                 errs.push(`${f.label}: a value from the input XML by XPath is not compiled (the stored shape tried showed the XPath as text, lab 2026-11-01); fill the field by its merge tag in the input XML instead`);
@@ -206,10 +208,13 @@ export function compileDocgenForm(spec, opts = {}) {
     let n = 0;
     const built = new Map();
     const track = () => parseInt(crypto.createHash('sha1').update(`${spec.id}/${n++}`).digest('hex').slice(0, 8), 16) % 9_000_000_000 + 1_000_000_000;
+    // A library field's trackId is the same in the library and in each form's copy: the Library Field points at it.
+    const libTrack = (key) => parseInt(crypto.createHash('sha1').update(`library/${key}`).digest('hex').slice(0, 8), 16) % 9_000_000_000 + 1_000_000_000;
     const base = (f, inTable) => {
         const t = structuredClone(TPL.fields[TEMPLATE_ID[f.kind]]);
+        const n0 = track();
         // Hidden: Visible off (`visible`, as the account's hidden-but-merged CSV fields store it) and isHidden [inferred: which one the Doc Launcher reads].
-        Object.assign(t, { displayName: f.label, trackId: track(), required: !!f.required, visible: !f.hidden, isHidden: !!f.hidden, readOnly: !!f.readOnly, TargetIdentifier: f.tag ?? defaultTag(f.label) });
+        Object.assign(t, { displayName: f.label, trackId: f.library ? libTrack(f.label) : n0, required: !!f.required, visible: !f.hidden, isHidden: !!f.hidden, readOnly: !!f.readOnly, TargetIdentifier: f.tag ?? defaultTag(f.label) });
         if (f.default !== undefined)
             t.SourceIdentifier = f.default;
         if (f.help)
@@ -304,14 +309,23 @@ export function compileDocgenForm(spec, opts = {}) {
         if (f.kind === 'date' && f.format)
             t.formatString = f.format;
         if (f.kind === 'date' && f.today)
-            t.type = 'ADEXS.Etl.CalculatedFields.AccountCurrentDateTimeCalculatedField, ADEXS.Etl';
+            t.type = TODAY_TYPE;
         if (f.kind === 'dropdown' || f.kind === 'radio')
             t.Items = f.options.map((o) => ({ displayName: o, SourceIdentifier: o, TargetIdentifier: o, ContainerType: 'Field', objectType: 'Option' }));
         if (!inTable)
             built.set(f.label, t);
         return t;
     };
-    const items = spec.fields.map((f) => field(f));
+    // Add Field ▸ Library Field, as the editor saves one (connector-alternatives probe, Test 8 2026-12-28): the library's
+    // field by its trackId and merge tag, and a copy of it in `data`.
+    const fromLibrary = (f) => {
+        const t = field(f);
+        if (!f.library || !spec.library)
+            return t;
+        return { width: 'ExtraWide', templateId: 'library-file', ContainerType: 'External', trackId: libTrack(`field/${f.label}`), ExternalTrackId: String(t.trackId),
+            ExternalTargetIdentifier: t.TargetIdentifier, ExternalConfigUid: spec.library.uid, configName: spec.library.name, configFieldName: t.displayName, data: [t] };
+    };
+    const items = spec.fields.map(fromLibrary);
     // Conditions name their source by its trackId and merge tag, so they are filled in once every field exists.
     const resolve = (fs_) => {
         for (const f of fs_) {
@@ -360,6 +374,8 @@ export function docgenMergeTags(config) {
             }
             else if (it.templateId === 'section')
                 walk(it.Items, rel);
+            else if (it.templateId === 'library-file')
+                walk(it.data, rel);
             // A CSV dropdown merges its column fields; a term its option text as rich text (the Merge Tags tab, B4-C2 2026-11-02).
             else if (it.objectType === 'CsvRowChooser')
                 walk(it.Items[1].Items, rel);
@@ -386,7 +402,7 @@ export function docgenSheet(f, tags) {
         const extra = [('required' in x && x.required) ? 'required' : '', ('hidden' in x && x.hidden) ? 'hidden' : '', ('readOnly' in x && x.readOnly) ? 'read only' : '', 'tag' in x && x.tag ? `merge tag \`${x.tag}\`` : '', 'options' in x && x.options ? `options: ${x.options.join(', ')}` : ''].filter(Boolean);
         return [`${pad}- ${x.kind} "${x.label}"${extra.length ? ` — ${extra.join('; ')}` : ''}`];
     };
-    return [`# CLM doc-gen form: ${f.name}`, '', ...(f.description ? [f.description, ''] : []), '## Fields, in order', '', ...f.fields.flatMap((x) => line(x, 0)), '', '## Merge tags (the Merge Tags tab)', '', ...tags.map((t) => `- \`${t}\``), ''].join('\n');
+    return [`# CLM doc-gen form: ${f.name}`, '', ...[f.description, f.notes].filter(Boolean).flatMap((x) => [x, '']), '## Fields, in order', '', ...f.fields.flatMap((x) => line(x, 0)), '', '## Merge tags (the Merge Tags tab)', '', ...tags.map((t) => `- \`${t}\``), ''].join('\n');
 }
 /**
  * A Word (.docx) template for the form: a title, then each field as "Label: <its merge tag>", sections as bold
@@ -396,6 +412,52 @@ export function docgenSheet(f, tags) {
  * (PAPER): its document is kept whole, each {{Label}} becomes the field's tag and each `[when <Label> = <value>] `
  * paragraph is wrapped in a Conditional / EndConditional pair on that dropdown, radio or checkbox.
  */
+/**
+ * One `{{…}}` of a template: `{{Label}}` merges that field; `{{= <XPath 1.0 expression>}}` prints a calculation, each
+ * `[Label]` in it a field's number (thousands commas dropped), e.g. `{{= round([Annual Fee] * [Initial Term in Months] div 12)}}`
+ * (a Content tag's Select takes XPath arithmetic: the CLM Doc Gen reference, the owner 12-26).
+ */
+/**
+ * `{{date: Label}}`: a date field written day first, "4 December 2026", as the loaded agreements write dates (CLM merges a
+ * date month first, "December 4, 2026"). Built from the field's `<tag>_unformatted` value ("2026-12-04T00:00:00.0000000",
+ * TemplateFieldData) with XPath 1.0 string functions: the month's name follows its number in MONTHS.
+ */
+const MONTHS = '01January|02February|03March|04April|05May|06June|07July|08August|09September|10October|11November|12December|';
+export const dayFirstDate = (t) => {
+    const v = `//${t}_unformatted`;
+    return `concat(number(substring(${v}, 9, 2)), ' ', substring-before(substring-after('${MONTHS}', substring(${v}, 6, 2)), '|'), ' ', substring(${v}, 1, 4))`;
+};
+/**
+ * `{{money= <calculation>}}`: a calculation written as an amount, "405,000.00" (a plain calculation prints 405000). CLM's
+ * XPath has no format-number (an XSLT function: "XsltContext needed", Test 8 2026-12-27), so the groups are put together
+ * from the cents with XPath 1.0 arithmetic and string functions, up to 999,999,999.99. No '<' in it: the tag is XML.
+ */
+export const moneyOf = (e) => {
+    const n = `round((${e}) * 100)`;
+    const i = `floor(${n} div 100)`;
+    const m = `floor(${i} div 1000000)`;
+    const t = `(floor(${i} div 1000) mod 1000)`;
+    const u = `(${i} mod 1000)`;
+    const c = `(${n} mod 100)`;
+    const pad = (x, w) => `substring(string(${10 ** w} + ${x}), 2)`;
+    const when = (cond, s) => `substring(${s}, 1, number(${cond}) * 99)`;
+    return `concat(${when(`${m} > 0`, `concat(${m}, ',', ${pad(t, 3)}, ',')`)}, ${when(`${m} = 0 and ${t} > 0`, `concat(${t}, ',')`)}, `
+        + `${when(`${i} >= 1000`, pad(u, 3))}, ${when(`1000 > ${i}`, `string(${u})`)}, '.', ${pad(c, 2)})`;
+};
+const mergeField = (l, tag, content) => {
+    const money = /^\s*money=\s*(.+)$/.exec(l);
+    if (money)
+        return `<# <Content Select="${moneyOf(money[1].trim().replace(/\[([^\]]+)\]/g, (_m, f) => `number(translate(//${tag(f)}, ',', ''))`))}" Optional="true"/> #>`;
+    const date = /^\s*date:\s*(.+)$/.exec(l);
+    if (date)
+        return `<# <Content Select="${dayFirstDate(tag(date[1].trim()))}" Optional="true"/> #>`;
+    if (!l.trim().startsWith('='))
+        return content(tag(l));
+    const expr = l.trim().slice(1).trim().replace(/\[([^\]]+)\]/g, (_m, f) => `number(translate(//${tag(f)}, ',', ''))`);
+    return `<# <Content Select="${expr}" Optional="true"/> #>`;
+};
+/** A date field whose value is the day the form opens (CLM's own calculated field). */
+export const TODAY_TYPE = 'ADEXS.Etl.CalculatedFields.AccountCurrentDateTimeCalculatedField, ADEXS.Etl';
 /**
  * The forms of a spec with `typeField`: one per template, named `<spec name> - <its part's label>`, the type field hidden
  * at the template's `type`, a part shown only for one type kept (without that condition) on its type's form alone.
@@ -422,14 +484,16 @@ export function templateForms(spec) {
             throw new Error(`${spec.id}: no part for ${by} = ${t.type}`);
         const { templates: _t, typeField: _b, ...rest } = spec;
         return { template: t, form: { ...rest, id: `${spec.id}-${defaultTag(part.label).toLowerCase()}`, name: `${spec.name} - ${part.label}`,
-                description: `${spec.name}, ${part.label}: ${by} is ${t.type}. Its other parts are the same on every ${spec.name} form.`, fields } };
+                description: t.description ?? spec.description, fields } };
     });
 }
 /**
  * The spec's shared parts as ONE CLM Forms Library (Admin ▸ Document Generation ▸ Forms Library, a form saved with
  * LibraryForm on): a section per heading, holding the fields up to the next heading; the heading group with the type
  * field (the per-type parts) is left out. An admin adds a whole section to a new form with Add Field ▸ Library Field
- * (CLM inserts a copy: help alr1674677850687); the starter's own forms are compiled from the spec, not from the library.
+ * (CLM inserts a copy: help alr1674677850687); the starter's own forms are compiled from the spec, not from the library,
+ * except the fields marked `library`: those sit at the library's top level and each form holds them as Library Fields,
+ * so a package of the forms carries the library (`DocgenFormSpec.library`).
  */
 export function libraryForm(spec, name) {
     const groups = [];
@@ -439,10 +503,12 @@ export function libraryForm(spec, name) {
         else if (groups.length)
             groups.at(-1).fields.push(f);
     }
-    const fields = groups.filter((g) => g.fields.length && !g.fields.some((f) => f.label === spec.typeField))
-        .map((g) => ({ kind: 'section', label: g.label, fields: g.fields }));
-    const { templates: _t, typeField: _b, paper: _p, template: _x, ...rest } = spec;
-    return { ...rest, id: `${spec.id}-library`, name, description: `The parts every ${spec.name} form shares (${fields.map((f) => f.label).join(', ')}), to add to a new form as Library Fields.`, fields };
+    // A field the forms take as a Library Field sits at the library's top level (as the proven probe's), not in its section.
+    const lib = (f) => Boolean(f.library);
+    const fields = [...spec.fields.filter(lib), ...groups.filter((g) => g.fields.some((f) => !lib(f)) && !g.fields.some((f) => f.label === spec.typeField))
+            .map((g) => ({ kind: 'section', label: g.label, fields: g.fields.filter((f) => !lib(f)) }))];
+    const { templates: _t, typeField: _b, paper: _p, template: _x, notes: _n, library: _l, ...rest } = spec;
+    return { ...rest, id: `${spec.id}-library`, name, description: `The fields every ${spec.name} form shares.`, fields };
 }
 export function docgenTemplateDocx(spec, body = []) {
     const config = compileDocgenForm(spec);
@@ -451,6 +517,8 @@ export function docgenTemplateDocx(spec, body = []) {
         for (const it of items ?? []) {
             if (it.templateId === 'section')
                 index(it.Items);
+            else if (it.templateId === 'library-file')
+                index(it.data);
             else if (it.objectType === 'CsvRowChooser')
                 index(it.Items[1].Items);
             else if (it.templateId === 'sxterm') {
@@ -470,7 +538,7 @@ export function docgenTemplateDocx(spec, body = []) {
     if (typeof body === 'string')
         return paperDocx(spec, body, tag, content);
     for (const line of body) {
-        const text = (typeof line === 'string' ? line : line.text).replace(/\{\{([^}]+)\}\}/g, (_m, l) => content(tag(l)));
+        const text = (typeof line === 'string' ? line : line.text).replace(/\{\{([^}]+)\}\}/g, (_m, l) => mergeField(l, tag, content));
         if (typeof line === 'string') {
             out.push(para(text));
             continue;
@@ -486,6 +554,10 @@ export function docgenTemplateDocx(spec, body = []) {
             if (it.templateId === 'section') {
                 out.push(para(it.displayName, true));
                 walk(it.Items);
+                continue;
+            }
+            if (it.templateId === 'library-file') {
+                walk(it.data);
                 continue;
             }
             if (it.objectType === 'Heading') {
@@ -539,7 +611,7 @@ function paperDocx(spec, id, tag, content) {
             throw new Error(`paper ${id}: [when ${label} = ${value}] needs a dropdown, radio or checkbox "${label}" with that value`);
         return `<# <Conditional Select="//${tag(label)}" Match="${value}"/> #>`;
     };
-    const fields = (xml) => xml.replace(/(<w:t(?: [^>]*)?>)([^<]*)(<\/w:t>)/g, (_m, open, text, close) => open + xmlEsc(xmlText(text).replace(/\{\{([^}]+)\}\}/g, (_x, l) => content(tag(l)))) + close);
+    const fields = (xml) => xml.replace(/(<w:t(?: [^>]*)?>)([^<]*)(<\/w:t>)/g, (_m, open, text, close) => open + xmlEsc(xmlText(text).replace(/\{\{([^}]+)\}\}/g, (_x, l) => mergeField(l, tag, content))) + close);
     const doc = String(docEntry.data).replace(/<w:p>[\s\S]*?<\/w:p>/g, (p) => {
         const first = /(<w:t(?: [^>]*)?>)([^<]*)(<\/w:t>)/.exec(p);
         const m = first && WHEN.exec(xmlText(first[2]));

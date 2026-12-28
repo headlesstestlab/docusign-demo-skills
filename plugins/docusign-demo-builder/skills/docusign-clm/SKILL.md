@@ -2,7 +2,7 @@
 name: docusign-clm
 description: Builds Docusign CLM (Contract Lifecycle Management, formerly SpringCM) assets as files - Advanced Workflows as the designer's Import JSON (approvals, decisions, external review, signature, doc generation, child workflows, XPath on Params, attribute updates, folder moves), Doc Gen forms with their Word template, and classic eForms as HTML with attributes, show-if rules and the workflow each submit starts. Use it for anything that runs inside CLM - a CLM workflow, CLM intake or eForm, Doc Launcher or doc-gen form, a contract request, filing or metadata update in CLM - even if they only describe the process. Not for Workflow Builder (IAM) or Agreement Desk - use docusign-solution, docusign-workflow or docusign-request-type.
 metadata:
-  version: "v2026.12.22.2"
+  version: "v2026.12.28"
 ---
 
 # Docusign CLM builder
@@ -20,11 +20,12 @@ hand.** Write a **spec**, and let `scripts/compile.mjs` build and check it.
 
 ## Before you build (always the first step)
 
-Before you plan, read references or write a file, send the user this message, word for word:
+Before you plan, read references or write a file, send the user this message, word for word, unless they already
+said the customer runs CLM:
 
 > "Demo Hydrator can't load CLM workflows. What I make here you'd import and set up by hand in CLM (Advanced Workflow import, re-pick assignees, publish). Continue, or switch to the IAM version (docusign-solution) that Demo Hydrator loads?"
 
-Then stop and wait for the answer. Do not ask other questions in the same message.
+Then stop and wait for the answer. Ask nothing else in it.
 
 - **Continue:** do the steps below.
 - **Switch:** build nothing here. Use the docusign-solution skill. Give it the same customer details: the company, the
@@ -40,11 +41,13 @@ Do this before you plan or write a file. Details: `references/tailoring.md`.
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
 3. **Else ask.** Ask the rest in one numbered message, each with its default.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
+   Default country: the one the prompt implies, else the United States. Never invent a real company's name.
+   Chat in the user's language. Documents, forms and emails are in the customer's.
 4. **Warnings.** Say each warning that applies.
 5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
 6. **Concept check: stop and wait.** Only when the bundle writes the customer's OWN paper with law or entity terms. Outside the United States, start from the concept map in
    `references/location-packs/<pack>.md`. Add the legal warning.
-   Then stop. Build nothing until the user approves or edits the rows.
+   Then stop. Build nothing until the user approves or edits the rows. "Use my defaults" never approves them.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
 8. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
 
@@ -54,8 +57,8 @@ These come from real builds. Examples: `references/build-rules.md`.
 
 - **Right skill.** This skill builds CLM assets. Stop when the process runs in Workflow Builder or Agreement Desk. Say so, and build it with docusign-solution.
 - **Customer and country.** Ask once for both when you do not have them.
-- **Names.** Every name you create starts with the customer's name. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
-- **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people.
+- **Names.** Every name you create starts with the customer's name, once. Request statuses keep plain shared names. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
+- **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people. A signer is never a group.
 - **Custom fields.** Reuse the library's and the account's fields. Before more than 3 new ones, list them and ask.
 - **Language.** Forms and request types are in the documents' language.
 - **Run record.** Start it with `node scripts/run-record.mjs start <project>`. Add each later request with `node scripts/run-record.mjs ask <project> "<their words>"`. Pass `--run <project>/run.json` to the hand-off.
@@ -195,10 +198,9 @@ node <skill-dir>/scripts/compile.mjs <spec.json> [more …] [--out-dir <dir>] [-
 - **ERROR** means nothing was written for that spec. Pass every **WARNING** to the user.
 
 ### 6. Deliver
-Put the files and the specs in the hand-off .zip (below), and give a short summary: what starts it, each step and outcome, the
-attributes and folders it needs, and anything not built. Give them each workflow's `<id>.setup.md` (the compile writes
-it): it is their checklist of task groups, people, attribute values and CLM settings, so copy from it, not from memory. Then the upload steps, in this order
-(`references/upload.md` has the screens, the checks after and the common errors):
+Put the files and the specs in the hand-off .zip (below). Summarise what starts it, each step and outcome, the attributes
+and folders it needs, and anything not built. Each workflow's `<id>.setup.md` is the user's checklist: copy from it. Then
+the upload steps, in this order (`references/upload.md` has the screens and the common errors):
 1. **CLM workflow:** Automation Tools ▸ Workflows ▸ New Workflow ▸ Advanced Workflow ▸ "start without
    content" ▸ Create ▸ **Import** the `.json` ▸ **Save**. Re-pick every assignee, then publish from the
    Versions panel. A form or configuration that starts it needs it published.
@@ -229,7 +231,7 @@ item; a run can send email and envelopes.
 ## Hand-off (always the last step)
 
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
-Write each line the user reads (this block, a question, an error) to `references/writing.md`.
+Word each line the user reads (this block, a question, an error) as `references/writing.md` says.
 
 1. **Name it** `<customer>-<process>-clm.zip` (lowercase words and hyphens, for example `acme-contract-intake-clm.zip`). Never a bare name such as `bundle.zip`.
 2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-clm.zip --customer '{"name":"Acme"}' --run <project>/run.json <files>` with the folder the compile wrote (--out-dir). In Cowork,
@@ -241,18 +243,15 @@ Write each line the user reads (this block, a question, an error) to `references
      file only in your workspace (`/home/claude/…`) cannot be downloaded;
    - Cowork: it is in the folder the user selected. Claude Code: print its absolute path.
    Never say a file is shared or saved where you did not put it.
-4. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
+4. **End your reply with this block**, filled in, in the user's language. Keep the file name and the link. Keep all three places unless you are sure which surface you are on:
 
    **Your CLM files:** `<customer>-<process>-clm.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
    **Next:** CLM, in the order of the Deliver steps above (each workflow's `<id>.setup.md` is the checklist).
 
 ## Files
 - `scripts/compile.mjs`: specs → workflow JSON, Doc Gen form files, eForm HTML, or site setup (custom action steps, CSV files, attribute group sheets), with checks.
-- `scripts/lib/`, `scripts/assets/`, `scripts/docs/`: the compilers and their data, generated from the
-  gallery repo. Don't edit them.
 - `references/choosing.md`: which form for which need.
-- `references/workflow-format.md`, `references/docgen-format.md`, `references/eform-format.md`,
-  `references/eforms-guide.md`: the spec references and the product facts.
+- `references/*-format.md`, `references/eforms-guide.md`: the spec references and the product facts.
 - `references/capabilities.md`: what is proven, compiled-unproven, refused or not modelled.
-- `references/examples/`: every library spec, by kind; `expected.json` is the selftest's answer key.
+- `references/examples/`: every library spec, by kind.
 - `references/upload.md`: the upload screens, the checks after and the common errors.

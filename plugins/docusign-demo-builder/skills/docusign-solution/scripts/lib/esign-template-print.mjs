@@ -10,6 +10,7 @@
  * then `<id>-2.pdf` … (esignPdfPath). Only missing PDFs are printed; the HTML is written beside each one.
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -37,6 +38,14 @@ export function findBrowser() {
     return [process.env.CHROME, ...BROWSERS].filter((b) => !!b).find((b) => spawnSync(b, ['--version'], { encoding: 'utf8' }).status === 0);
 }
 /**
+ * Chrome's arguments to print one page. A throwaway profile, a mock keychain and basic password storage keep the
+ * user's own Chrome profile and macOS keychain out of it (plugin-review 2026-12-28: a print under a fresh HOME raised
+ * "Keychain Not Found", and without `--user-data-dir` it shares the profile of a Chrome the user has open).
+ */
+export const chromePrintArgs = (pdf, url, profile) => ['--headless', '--disable-gpu',
+    `--user-data-dir=${profile}`, '--use-mock-keychain', '--password-store=basic', '--no-first-run', '--no-default-browser-check',
+    '--no-pdf-header-footer', `--print-to-pdf=${pdf}`, url];
+/**
  * Print every missing PDF of the project's eSignature templates (or of `ids`). `browser: null` writes the HTML only.
  * Returns the PDFs printed and the ones still missing (with their HTML beside them, to print by hand).
  */
@@ -63,8 +72,15 @@ export function printEsignPdfs(project, o = {}) {
                 missing.push(pdf);
                 continue;
             }
-            if (browser)
-                spawnSync(browser, ['--headless', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${pdf}`, pathToFileURL(html).href], { encoding: 'utf8' });
+            if (browser) {
+                const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'esign-print-profile-'));
+                try {
+                    spawnSync(browser, chromePrintArgs(pdf, pathToFileURL(html).href, profile), { encoding: 'utf8' });
+                }
+                finally {
+                    fs.rmSync(profile, { recursive: true, force: true });
+                }
+            }
             (fs.existsSync(pdf) ? printed : missing).push(pdf);
         }
     }

@@ -708,7 +708,7 @@ Every product capability and whether the compilers build it: **proven** (a live 
 | `doc-template.content.link` | Hyperlink | not-modelled | `"[text](https://…)"` |
 | `doc-template.content.styled-run` | Styled run: colour, size, highlight | proven | `"[text]{color:#c00; font-size:18pt; background-color:#ff0}"` |
 | `doc-template.content.font-family` | Font family on a run | proven | `"[text]{font-family:Georgia}"` |
-| `doc-template.content.word-inline-styles` | Italic/underline/links/styles in the Word format | proven | `format word + *italic*, ++underline++, [text]{css}, [text](url)` |
+| `doc-template.content.word-inline-styles` | Italic/underline/links/styles in the Word format | proven | `format word + *italic*, ++underline++, [text]{css}, text` |
 | `doc-template.content.images` | Images in the body | proven | `body[]: { "image": "<repo path .png/.jpg>", "align"? }` |
 | `doc-template.content.header-footer` | Headers and footers (incl. images, page numbers) | proven | `header: "<text>", footer: "<text with {page} / {pages}>" (format: "word")` |
 | `doc-template.content.template-fonts-stylesheet` | Template-wide fonts / stylesheet changes | not-modelled |  |

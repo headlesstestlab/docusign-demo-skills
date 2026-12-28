@@ -34,7 +34,7 @@ Each is a real prompt's answer in `references/examples/<id>/` (`prompt.json` is 
 
 ## The library
 
-The library specs the examples compile from, in `references/library/<kind>/specs/<id>.json` (eSignature templates in `scripts/assets/esign-templates/`, with their PDFs). A manifest can name any of them by id. Start from the closest one; a changed copy, or a new spec, gets an id of its own in the project (an id in both the project and the library is refused). "Proven" means a committed live verify report. The gallery repo holds more library specs the gallery repo: copy one into the project under a new id to start from it.
+The library specs the examples compile from, in `references/library/<kind>/specs/<id>.json` (eSignature templates in `scripts/assets/esign-templates/`, with their PDFs). A manifest can name any of them by id. Start from the closest one; a changed copy, or a new spec, gets an id of its own in the project (an id in both the project and the library is refused). "Proven" means a committed live verify report.
 
 ## workflows
 

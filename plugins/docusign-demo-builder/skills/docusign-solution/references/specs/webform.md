@@ -18,7 +18,7 @@
 How to write `assets/webforms/specs/<id>.json`, the short file that `src/webform-spec.ts` compiles
 into the configuration **Start ▸ Web Forms ▸ Upload Configuration** (the help's *Upload Web Form*) takes. This page lists every key
 the compiler reads. It says what each key compiles to, and whether that output was proven live.
-[WEB_FORMS-CONFIG.md](WEB_FORMS-CONFIG.md) is the reference for the *configuration* and for the
+WEB_FORMS-CONFIG.md is the reference for the *configuration* and for the
 evidence behind it. This page covers the *spec*.
 
 ```bash
@@ -135,7 +135,7 @@ defaults to `optionValue(label)`, the builder's own rule: punctuation removed, s
 a leading digit gets a `_` prefix. A value is an identifier. Rules name an option by label or by value,
 and the compiler writes the value.
 
-**A region** (a solution manifest's `region`, [SOLUTION-SPEC.md](SOLUTION-SPEC.md) *Region*): every `currency` field takes its currency (`"currency": "eur"`), every `date` its `dateFormat` (`dd_MM_yyyy`), every `number` its `numberFormat` (`commaSeparatedNumber` for 1.234,56); the solution check refuses a field that disagrees. The form's own controls (Select, Submit, the date hint) follow each respondent's Docusign language, not `locale`.
+**A region** (a solution manifest's `region`, SOLUTION-SPEC.md *Region*): every `currency` field takes its currency (`"currency": "eur"`), every `date` its `dateFormat` (`dd_MM_yyyy`), every `number` its `numberFormat` (`commaSeparatedNumber` for 1.234,56); the solution check refuses a field that disagrees. The form's own controls (Select, Submit, the date hint) follow each respondent's Docusign language, not `locale`.
 
 ## Rules
 

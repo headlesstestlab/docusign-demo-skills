@@ -332,7 +332,7 @@ example matches. In JSON, double each backslash.
 | `url` | `^https?://[^\s/$.?#][^\s]*$` | Enter a full web address starting with https:// | `https://example.com` |
 | `uei` | `^[A-Z0-9]{12}$` | A SAM.gov UEI is 12 capital letters and digits | `J7M9HPTGJ1S9` |
 | `npi` | `^\d{10}$` | An NPI is ten digits | `1234567893` |
-| `icd10` | `^[A-TV-Z]\d[0-9A-Z](\.[0-9A-Z]{1,4})?$` | Enter an ICD-10-CM code in capital letters, for example S93.401A | `S93.401A` |
+| `icd10` | `^[A-TV-Z]\d0-9A-Z?$` | Enter an ICD-10-CM code in capital letters, for example S93.401A | `S93.401A` |
 | `cpt` | `^\d{4}[0-9A-Z]$` | A CPT code is five characters, for example 99213 | `99213` |
 | `aNumber` | `^A?\d{7,9}$` | Enter the A-Number as A followed by 7 to 9 digits | `A123456789` |
 | `uscis` | `^\d{9}$` | A USCIS number is nine digits | `123456789` |
@@ -341,6 +341,6 @@ example matches. In JSON, double each backslash.
 | `last4` | `^\d{4}$` | Enter four digits | `6789` |
 | `serial` | `^[A-Za-z0-9-]{6,24}$` | Enter the serial as printed on the label: 6 to 24 letters, digits or hyphens | `FT-POS-7A1B2C3D` |
 | `sku` | `^[A-Z]{2,4}-[A-Z0-9]{3,10}$` | Enter the SKU as printed on the packing slip, for example POS-T200 | `POS-T200` |
-| `gpa4` | `^[0-4](\.\d{1,2})?$` | Enter a GPA from 0.00 to 4.00 | `3.65` |
+| `gpa4` | `^0-4?$` | Enter a GPA from 0.00 to 4.00 | `3.65` |
 | `hba1c` | `^\d{1,2}(\.\d)?$` | Enter the HbA1c as a percentage, for example 7.2 | `7.2` |
 | `ukDrivingLicence` | `^[A-Z9]{5}\d{6}[A-Z9]{2}\d[A-Z]{2}$` | Enter the 16-character licence number in capital letters | `MORGA753116SM9IJ` |

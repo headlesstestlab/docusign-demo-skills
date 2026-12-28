@@ -207,6 +207,8 @@ export const JAPANESE_TEXT = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
 /** Japanese serif fonts on a Mac, Windows and Linux (Noto CJK). */
 export const JAPANESE_FONTS = '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", "IPAexMincho"';
 const NO_RECURRING_PAYMENT = 'a payment tab collects one charge, with no recurring or mandate option: for a plan, send one envelope per installment (Bulk Send), or have a mandate form signed and debit it outside Docusign';
+/** The signer-field tokens a document's text takes, as [[<kind>:<role>:<label>]] (the compile names them in its error). */
+const SIGNER_FIELDS = ["address", "approve", "attach", "calc", "check", "company", "date", "decline", "email", "initials", "list", "note", "number", "phone", "radio", "ssn", "stamp", "text", "zip"];
 export function buildEsignTemplate(spec, o = {}) {
     const err = (m) => { throw new Error(`${spec.id}: ${m}`); };
     for (const k of Object.keys(spec))
@@ -364,7 +366,10 @@ export function buildEsignTemplate(spec, o = {}) {
                     const opts = (args[1] ?? '').split('|').filter(Boolean);
                     return opts.map((op) => `<div class="radio"><span class="box">${mint({ kind: 'radio', role: role, label: op, group, required, options: opts })}</span> ${esc(op)}</div>`).join('');
                 }
-                default: return err(`unknown signer field [[${type}…]]`);
+                default: {
+                    const known = SIGNER_FIELDS.filter((k) => k.startsWith(String(type).slice(0, 3)));
+                    return err(`unknown signer field [[${type}…]]${known.length ? `: did you mean [[${known.join('…]] or [[')}…]]?` : ''} The signer fields are ${SIGNER_FIELDS.map((k) => `[[${k}:…]]`).join(', ')}`);
+                }
             }
         };
         // Locked text (spec lockedText, and a variant dropdown that prints a house entity's description: the house as a party).

@@ -7,20 +7,22 @@
  * docusign-solution skill both run it; neither imports anything.
  */
 import { BUNDLE_AT, compileSolution, libraryCompany, libraryNames, libraryRequestTypes, NEW_FIELD_ASK, paperPath } from './solution-spec.mjs';
-import { buildRequestType, dropdownLists, PROVISIONS } from './request-type-spec.mjs';
+import { buildRequestType, dropdownLists } from './request-type-spec.mjs';
 import { CURRENCY_CODES } from './webform-spec.mjs';
-import { resolve } from './document-template-spec.mjs';
-import { helpChecks, hiddenEsignFills, parityErrors, requiredFieldErrors, undeclaredFormReferences, unbranchedApprovals, UNBRANCHED, workflowSize } from './workflow-checks.mjs';
+import { helpChecks, hiddenEsignFills, parityErrors, placeholderApprovers, requiredFieldErrors, undeclaredFormReferences, unbranchedApprovals, UNBRANCHED, workflowSize } from './workflow-checks.mjs';
+export { placeholderApprovers };
 import { readZip } from './zip.mjs';
 import { checkPaper, paperKind } from './paper-check.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SPEC_DIRS, capabilitiesUsedBy } from './capabilities.mjs';
 import { documentLanguageProblems, languageErrors } from './languages.mjs';
-import { baseStoryWarnings, copyNameErrors, customerAddressWarnings, customerNameErrors, signPaperGapErrors } from './skill-rules.mjs';
+import { baseStoryWarnings, copyNameErrors, customerAddressWarnings, customerNameErrors, doublePrefixErrors, signPaperGapErrors } from './skill-rules.mjs';
 import { tailoringErrors, tailoringFileWarnings } from './solution-tailoring.mjs';
 import { finishRunRecord, runRecordProblems, runState, staleRunRecord } from './run-record.mjs';
 import { makeZip } from './zip.mjs';
+import { regionErrors } from './region-check.mjs';
+export { regionErrors };
 export const NO_RUN_RECORD = 'no run.json in the project: write it as SKILL.md says (Run record: the prompt, your questions and the answers, your assumptions), then compile again; the bundle has no run record';
 /**
  * The demo papers (src/paper-check.ts): each `papers` entry and every other paper in `<project>/papers/`, checked
@@ -204,6 +206,8 @@ export function checkSolution(s, o) {
     const created = createdNames(r.bundle.solution);
     for (const e of copyNameErrors(created))
         r.errors.push(e);
+    for (const e of doublePrefixErrors(created, s.namePrefix))
+        r.errors.push(e);
     if (o.strict)
         for (const e of customerNameErrors(s.customer, created, libraryCompany().name))
             r.errors.push(e);
@@ -260,100 +264,6 @@ function addRunRecord(r, run) {
     for (const p of problems)
         r.warnings.push(`run.json: ${p}`);
     r.bundle = withRunRecord(r.bundle, finishRunRecord(run.record, { skill: run.skill, skillVersion: run.skillVersion, plugin: run.plugin, built: r.bundle.steps, warnings: [...r.warnings], problems, now: run.now ?? new Date() }));
-}
-/** A region's formats as each compiler writes them. */
-const WEBFORM_DATE = { 'MM/dd/yyyy': 'MM_dd_yyyy', 'dd/MM/yyyy': 'dd_MM_yyyy', 'yyyy/MM/dd': 'yyyy_MM_dd' };
-const WEBFORM_NUMBER = { '1,234.56': 'periodSeparatedNumber', '1.234,56': 'commaSeparatedNumber' };
-/** What a currency is written as in a label: its code, or its sign where the sign is its own. */
-const CURRENCY_SIGNS = { eur: /€/, gbp: /£/, inr: /₹/, krw: /₩/, vnd: /₫/ };
-/** Every field of a web form or request type, depth first, with its type (a request type's provision gives one). */
-function formFields(pages = []) {
-    const out = [];
-    const walk = (fs = []) => { for (const f of fs) {
-        const p = f.bind?.provision ? PROVISIONS[f.bind.provision] : undefined;
-        out.push({ f, type: String(f.type ?? p?.type ?? '') });
-        walk(f.fields);
-    } };
-    for (const p of pages)
-        walk(p.fields);
-    return out;
-}
-/**
- * The bundle's fields against its region (customize-localization 2026-11-30: a German bundle's form defaulted to USD and every
- * date was MM/DD/YYYY; Claude set neither without a check). Each currency field takes the region's currency, each date field
- * its date format, each number field its number format; a document template's money prints 1,234.56 only (its de-DE
- * format was never proven), so a 1.234,56 region takes a number field with numberFormat "1.234,56" instead.
- * Without a region, a currency field whose label names another currency than its own is refused too.
- */
-export function regionErrors(region, used) {
-    const out = [];
-    const cur = region?.currency.toLowerCase();
-    const say = region ? `the region (${region.country}, ${region.currency}, dates ${region.dateFormat}${region.numberFormat ? `, numbers ${region.numberFormat}` : ''})` : '';
-    for (const u of used) {
-        const spec = u.spec;
-        if (u.dir === SPEC_DIRS.webform || u.dir === SPEC_DIRS['request-type']) {
-            const fix = u.dir === SPEC_DIRS['request-type'] ? ' (a request type takes it on the field, provision-bound ones too)' : '';
-            for (const { f, type } of formFields([...(spec.pages ?? []), { fields: spec.hidden ?? [] }])) {
-                const at = `${u.dir}/${u.id}: field "${f.key}"${f.label ? ` ("${f.label}")` : ''}`;
-                if (type === 'currency') {
-                    const own = String(f.currency ?? 'usd').toLowerCase();
-                    if (cur && own !== cur)
-                        out.push(`${at} is in ${own.toUpperCase()}, and ${say} is ${region.currency}: set "currency": "${cur}"${fix}`);
-                    const text = `${f.label ?? ''} ${f.description ?? ''}`;
-                    // One currency named, not the field's own ("Total value in EUR" on a USD field); a label naming several is a choice.
-                    const named = CURRENCY_CODES.filter((c) => new RegExp(`\\b${c.toUpperCase()}\\b`).test(text) || CURRENCY_SIGNS[c]?.test(text));
-                    if (!cur && !f.currencyEditable && named.length === 1 && named[0] !== own)
-                        out.push(`${at} says ${named[0].toUpperCase()} but the field is in ${own.toUpperCase()} (Docusign shows its own currency): set "currency": "${named[0]}", and the manifest's "region"`);
-                }
-                if (!region)
-                    continue;
-                if (type === 'date' && (f.dateFormat ?? 'MM_dd_yyyy') !== WEBFORM_DATE[region.dateFormat])
-                    out.push(`${at} is a date in ${String(f.dateFormat ?? 'MM_dd_yyyy').replace(/_/g, '/')}, and ${say} writes ${region.dateFormat}: set "dateFormat": "${WEBFORM_DATE[region.dateFormat]}"${fix}`);
-                if (type === 'number' && region.numberFormat && (f.numberFormat ?? 'periodSeparatedNumber') !== WEBFORM_NUMBER[region.numberFormat])
-                    out.push(`${at} is a number in ${f.numberFormat ?? 'periodSeparatedNumber'}, and ${say} writes ${region.numberFormat}: set "numberFormat": "${WEBFORM_NUMBER[region.numberFormat]}"`);
-            }
-        }
-        if (u.dir === SPEC_DIRS['doc-template'] && region) {
-            for (const r of resolve(spec).values()) {
-                if (r.salesforce || spec.fields?.[r.key]?.formula)
-                    continue;
-                const at = `document-templates/${u.id}: field "${r.key}"`;
-                if (r.type === 'date' && (r.dateFormat ?? 'MM/dd/yyyy') !== region.dateFormat)
-                    out.push(`${at} prints its date ${r.dateFormat ? `as ${r.dateFormat}` : 'with no format'}, and ${say} writes ${region.dateFormat}: set "dateFormat": "${region.dateFormat}"`);
-                if (r.type !== 'number' || !region.numberFormat || region.numberFormat === '1,234.56')
-                    continue;
-                if (r.money)
-                    out.push(`${at} is money, which prints 1,234.56 only (a ${region.numberFormat} money format is not proven), and ${say} writes ${region.numberFormat}: drop "money" and set "numberFormat": "${region.numberFormat}" (grouping, up to two decimals)${spec.format === 'word' ? '; in the Word format, a plain number' : ''}`);
-                else if (r.numberFormat && r.numberFormat !== region.numberFormat)
-                    out.push(`${at} prints ${r.numberFormat}, and ${say} writes ${region.numberFormat}: set "numberFormat": "${region.numberFormat}"`);
-            }
-        }
-    }
-    return out;
-}
-/**
- * An approval waits on its approvers: a placeholder (`@example.com`) is nobody on the account, so a loaded bundle's approval
- * had no approver at all ("Approvers: .", customize-localization 2026-11-30). An approver is a real user of the account, a
- * group, or `presenter` (whoever loads the bundle: the SC approves live).
- */
-export function placeholderApprovers(spec) {
-    const out = [];
-    const walk = (n) => {
-        if (Array.isArray(n)) {
-            n.forEach(walk);
-            return;
-        }
-        if (!n || typeof n !== 'object')
-            return;
-        const a = n.approval;
-        for (const w of (a?.approvers ?? []))
-            if (typeof w?.user === 'string' && /@example\.(?:com|org|net)$/i.test(w.user))
-                out.push(`approval "${a.title ?? ''}": the approver ${w.user} is a placeholder, so the approval would wait on nobody. Use the person's real address (ask the user), { "user": "presenter" } (whoever loads the bundle approves live: the default for a demo) or a { "group": "<team>" }`);
-        for (const v of Object.values(n))
-            walk(v);
-    };
-    walk(spec.steps);
-    return [...new Set(out)];
 }
 /**
  * A Dropdown custom field's option list is fixed once an account has the field: an import that changes it fails whole

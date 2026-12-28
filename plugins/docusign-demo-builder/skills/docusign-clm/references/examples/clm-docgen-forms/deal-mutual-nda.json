@@ -1,0 +1,164 @@
+{
+ "id": "deal-mutual-nda",
+ "name": "Mutual NDA",
+ "description": "Drafts a mutual NDA on our paper.",
+ "notes": "The deal build's standard mutual NDA (the green position of the NDA playbook), for any company's CLM site: our entity and its address from Legal Entities.csv, the governing law picked. Signed by the general counsel.",
+ "fields": [
+  {
+   "kind": "radio",
+   "label": "Counterparty Source",
+   "options": [
+    "From the party list",
+    "New party"
+   ],
+   "required": true
+  },
+  {
+   "kind": "csvDropdown",
+   "label": "Pick the Counterparty",
+   "csv": "Parties.csv",
+   "show": "Counterparty Legal Name",
+   "required": true,
+   "columns": [
+    {
+     "label": "Counterparty Name",
+     "column": "Counterparty_Name",
+     "hidden": true
+    },
+    {
+     "label": "Counterparty Legal Name",
+     "column": "Counterparty_Legal_Name"
+    },
+    {
+     "label": "Counterparty Address",
+     "column": "Counterparty_Address"
+    },
+    {
+     "label": "Counterparty Signer Name",
+     "column": "Counterparty_Signer_Name"
+    },
+    {
+     "label": "Counterparty Signer Email",
+     "column": "Counterparty_Signer_Email"
+    }
+   ],
+   "help": "From Parties.csv in CLM (_Custom_/System Files): picking a party fills its legal name, address and signer.",
+   "mergeIf": [
+    {
+     "field": "Counterparty Source",
+     "op": "equals",
+     "value": "From the party list"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "label": "New Counterparty",
+   "fields": [
+    {
+     "kind": "text",
+     "label": "Counterparty Legal Name",
+     "required": true
+    },
+    {
+     "kind": "text",
+     "label": "Counterparty Address",
+     "required": true
+    },
+    {
+     "kind": "text",
+     "label": "Counterparty Signer Name",
+     "required": true
+    },
+    {
+     "kind": "text",
+     "label": "Counterparty Signer Email",
+     "required": true
+    }
+   ],
+   "mergeIf": [
+    {
+     "field": "Counterparty Source",
+     "op": "equals",
+     "value": "New party"
+    }
+   ]
+  },
+  {
+   "kind": "csvDropdown",
+   "label": "Pick Our Entity",
+   "csv": "Legal Entities.csv",
+   "show": "Legal Entity",
+   "required": true,
+   "help": "From Legal Entities.csv in CLM (_Custom_/System Files): our contracting entity, its address and signer.",
+   "columns": [
+    {
+     "label": "Legal Entity",
+     "column": "Legal_Entity"
+    },
+    {
+     "label": "Company Address",
+     "column": "Company_Address"
+    },
+    {
+     "label": "Company Signer Name",
+     "column": "Company_Signer_Name"
+    },
+    {
+     "label": "Company Signer Title",
+     "column": "Company_Signer_Title",
+     "hidden": true
+    },
+    {
+     "label": "Company Signer Email",
+     "column": "Company_Signer_Email"
+    }
+   ]
+  },
+  {
+   "kind": "dropdown",
+   "label": "Governing Law",
+   "options": [
+    "the State of Delaware",
+    "the State of New York",
+    "the State of California",
+    "England and Wales",
+    "Ireland",
+    "the Federal Republic of Germany"
+   ],
+   "required": true,
+   "default": "the State of Delaware"
+  },
+  {
+   "kind": "text",
+   "label": "Purpose",
+   "required": true,
+   "help": "The relationship the information is shared for, e.g. evaluating a platform subscription."
+  },
+  {
+   "kind": "date",
+   "label": "Effective Date",
+   "format": "MMMM d, yyyy",
+   "required": true,
+   "today": true
+  },
+  {
+   "kind": "text",
+   "label": "Triage Verdict",
+   "hidden": true,
+   "default": "Green"
+  },
+  {
+   "kind": "text",
+   "label": "Side",
+   "hidden": true,
+   "default": "None"
+  }
+ ],
+ "paper": "deal-mutual-nda",
+ "sample": {
+  "Purpose": "scoping a second research program",
+  "Effective Date": "11/09/2026"
+ },
+ "templateOnly": true
+}

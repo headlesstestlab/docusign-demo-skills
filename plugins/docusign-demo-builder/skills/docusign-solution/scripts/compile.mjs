@@ -52,8 +52,9 @@ const fail = (lines) => { for (const l of lines) console.error(`ERROR   ${l}`); 
 const readJson = (f, what) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { fail([`cannot read ${what} ${f}: ${e.message}`]); } };
 
 const manifest0 = readJson(file, 'the manifest');
-// The lab prefix goes before the manifest's own prefix, so the names still carry the customer's name.
-const manifest = labPrefix !== undefined ? { ...manifest0, namePrefix: `${labPrefix}${manifest0.namePrefix ?? ''}` } : manifest0;
+// The lab prefix goes before the manifest's own prefix (labPrefix), so the names still carry the customer's name, and
+// the request statuses get it too (a customer's own prefix leaves them plain and shared).
+const manifest = labPrefix !== undefined ? { ...manifest0, labPrefix } : manifest0;
 const project = path.dirname(path.resolve(file));
 const accountFile = accountArg ?? (fs.existsSync(path.join(project, 'account.json')) ? path.join(project, 'account.json') : undefined);
 const values = accountFile ? readJson(accountFile, 'the account values') : undefined;

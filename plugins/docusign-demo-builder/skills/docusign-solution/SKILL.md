@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one asset (two workflows count), which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.22.2"
+  version: "v2026.12.28"
 ---
 
 # Docusign solution builder
@@ -28,11 +28,13 @@ Do this before you plan or write a file. Details: `references/tailoring.md`.
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
 3. **Else ask.** Ask the rest in one numbered message, each with its default.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
+   Default country: the one the prompt implies, else the United States. Never invent a real company's name.
+   Chat in the user's language. Documents, forms and emails are in the customer's.
 4. **Warnings.** Say each warning that applies.
 5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
 6. **Concept check: stop and wait.** Only when the bundle writes the customer's OWN paper with law or entity terms. Outside the United States, start from the concept map in
    `references/location-packs/<pack>.md`. Add the legal warning.
-   Then stop. Build nothing until the user approves or edits the rows.
+   Then stop. Build nothing until the user approves or edits the rows. "Use my defaults" never approves them.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
 8. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
 
@@ -42,8 +44,8 @@ These come from real builds. Examples: `references/build-rules.md`.
 
 - **Right skill.** One process is one bundle, never several single-asset hand-offs.
 - **Customer and country.** Ask once for both when you do not have them. The manifest always has `customer`, `tailoring` and `region`.
-- **Names.** Every name you create starts with the customer's name. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
-- **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people.
+- **Names.** Every name you create starts with the customer's name, once. Request statuses keep plain shared names. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
+- **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people. A signer is never a group.
 - **Custom fields.** Reuse the library's and the account's fields. Before more than 3 new ones, list them and ask. Write the yes in `approvedNewFields`.
 - **Language.** Forms and request types are in the documents' language.
 - **Run record.** Start it with `node scripts/run-record.mjs start <project>`. Add each later request with `node scripts/run-record.mjs ask <project> "<their words>"`.
@@ -51,10 +53,8 @@ These come from real builds. Examples: `references/build-rules.md`.
 ## Workflow
 
 **Run record.** Start it first: `node scripts/run-record.mjs start <project> --surface desktop|web|code|cowork|unknown`.
-It writes `<project>/run.json` with the clock's time. Write the first request into `prompt`, verbatim. As the run goes,
-append each question with its answer to `questions` (`{ "question", "answer" }`), fill `assumptions` (`customer`,
-`industry`, `region`, `baseStory`, `notes`), and add each workaround. A later request: `run-record.mjs ask` (Rules).
-The compile adds the rest, puts it in the bundle, and warns when the bundle changed and the record did not.
+It writes `<project>/run.json`. Write the first request into `prompt`, verbatim. As you go, add each question and answer
+to `questions`, fill `assumptions` (`customer`, `industry`, `region`, `baseStory`, `notes`) and each workaround.
 
 ### 1. Read the prompt
 Pin down: how it starts, who fills in what, which documents, who approves and in what order, who signs, where AI
@@ -152,7 +152,7 @@ The rules that break solutions most often (the compiler refuses most of them):
   placeholder personas: on the account they become the account's users (the README lists each to pick).
 - Every document template needs at least one `examples` entry: a value for each sender field from the prompt's own
   data (placeholder people), a listed option for each dropdown, rows for each line-item table, and 2–3 `expect`
-  strings. The check refuses a template without one (the generate gate runs it).
+  strings. The check refuses a template without one; only Demo Hydrator's live check reads the `expect` strings.
 
 ### 5. Compile and check until clean
 ```bash
@@ -209,7 +209,7 @@ Never upload, publish or run anything for them unless they ask and confirm, file
 ## Hand-off (always the last step)
 
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
-Write each line the user reads (this block, a question, an error) to `references/writing.md`.
+Word each line the user reads (this block, a question, an error) as `references/writing.md` says.
 
 1. **Say the story.** If the user gave you a demo story's files (a `<id>-story-files` folder or .zip from Demo Hydrator), set `"basedOnStory": "<id>"` in the manifest before you compile. The id is the `id` in its `story.json`. solution.json and the README then carry it, and Load what Claude made shows the story. Set it also when a library story was only your pattern. The ids are in `references/stories.md`. Give every item a name for the customer, for example "Cascadia Third Party Paper Triage" (not "Third Party Paper Triage"). An account with the story set up already has the story's names, and a second item of one arrives as "<name> (2)". The customer must not read the story's company (Fontara) anywhere. A question whose options name it is a shared account field with a fixed list: leave it out.
 2. **Name it** `<customer>-<process>-bundle.zip` (lowercase words and hyphens, for example `john-deere-vendor-onboarding-bundle.zip`). Never a bare name such as `bundle.zip`.
@@ -221,17 +221,15 @@ Write each line the user reads (this block, a question, an error) to `references
    - Cowork: it is in the folder the user selected. Claude Code: print its absolute path.
    Never say a file is shared or saved where you did not put it.
 5. **Say the run record.** Tell the user that the bundle includes its run record: their prompt and what you did. Tell them that Demo Hydrator's owner can see it.
-6. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
+6. **End your reply with this block**, filled in, in the user's language. Keep the file name and the link. Keep all three places unless you are sure which surface you are on:
 
    **Your bundle:** `<customer>-<process>-bundle.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
    **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there.
 
 ## Files
-- `scripts/compile.mjs`: manifest + project folder → bundle `.zip`, with every check. `scripts/lib/`, `scripts/docs/`
-  and `scripts/assets/` are generated from the gallery repo: don't edit them.
+- `scripts/compile.mjs`: manifest + project folder → bundle `.zip`, with every check. Don't edit `scripts/lib/`.
 - `references/planning.md`: the decision table, defaults and the gap rule. `references/build-rules.md`: the rules from
   real builds, with an example each, and what cannot be built.
 - `references/solution-spec.md`: every manifest key. `references/capabilities.md` (`.json`): every capability and its status.
 - `references/account-binding.md`: your account's id and Salesforce / CLM connections (set your Salesforce connection first).
 - `references/questions.md`, `references/specs/`, `references/library.md` (the worked examples and library specs).
-- `references/examples/`: worked answers (`evals/selftest.mjs` checks them).

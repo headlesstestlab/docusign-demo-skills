@@ -19,7 +19,7 @@
 
 How to write a spec in `assets/document-templates/specs/` (or a lab spec) that `buildDocumentTemplate()`
 (`src/document-template-spec.ts`) compiles into a template Create New imports. The import format, the ADF
-body and the evidence behind each rule are in [DOCUMENT_TEMPLATES-CONFIG.md](DOCUMENT_TEMPLATES-CONFIG.md).
+body and the evidence behind each rule are in DOCUMENT_TEMPLATES-CONFIG.md.
 The library's specs are GENERATED (`captures/document-template-library.ts`); edit the generator, not a spec.
 CI's `npm run doclib:check` fails when a committed spec differs from the generator's output.
 
@@ -37,7 +37,7 @@ compiles but has not been run.
 | `description` | no | Documentation only; never compiled. |
 | `agreementType` | no | The platform type's name (`Msa`, `Nda`, `OrderForm`…). Checked against the platform list: the Agreement Type enum the Workflow Builder shows (`NAVIGATOR_PROPS` in `src/workflow-navigator.ts`, harvested 2026-10-23); an unknown name is refused. Default `Other`, which that enum labels "Miscellaneous", the documented default (https://support.docusign.com/s/document-item?language=en_US&bundleId=map332c3ebc-8fca-4fac-9b9f-c7206adc3985&topicId=tskb006a75f-cb87-4d43-b47d-704e2d03f476.html&_LANG=enus). |
 | `format` | no | `builder` (default) or `word`. |
-| `header`, `footer` | no | Word format only: text printed at the top and bottom of every page; `{page}` and `{pages}` print the page number and the page count (`"Confidential · Page {page} of {pages}"`). Plain text, no field merges. Stored as the template's Word file stores them (`word/header1.xml`, `word/footer1.xml`), the shape a Word upload has (harvest 2026-10-31). Proved: library `purchase-agreement` generated with both ([verify](../assets/document-templates/verify/purchase-agreement.json)). The builder format has no header or footer and refuses them. |
+| `header`, `footer` | no | Word format only: text printed at the top and bottom of every page; `{page}` and `{pages}` print the page number and the page count (`"Confidential · Page {page} of {pages}"`). Plain text, no field merges. Stored as the template's Word file stores them (`word/header1.xml`, `word/footer1.xml`), the shape a Word upload has (harvest 2026-10-31). Proved: library `purchase-agreement` generated with both (verify). The builder format has no header or footer and refuses them. |
 | `fields` | yes | Sender fields, by key (below). Every declared field must be used. |
 | `signers` | yes | Role names, in order, at least one, no repeats. Every role is "Needs to Sign" — the only recipient type a document template takes. A document template has **no signing order**: the builder's Edit Recipients holds role names only (lab 2026-10-30), so `routingOrder` is refused; the order is set in the workflow's Send step or an eSignature template. |
 | `signerLabels` | no | The word printed over a signer's block, by role (`{ "Fontara": "Company" }`); default the role name, which stays the binding. |
@@ -79,7 +79,7 @@ Agreement Manager record a workflow start carries): `Term` (Docusign's label "In
 `RenewalNoticePeriod`, `RenewalExtensionPeriod`, `ConvenienceNoticePeriod`, `CauseNoticePeriod` (text: a period prints
 what the sender typed, such as `60 days`; Agreement Manager keeps periods as ISO 8601 durations, `P60D`),
 `LatePaymentFeePercent` and `PriceCapIncrease` (numbers). Library spec
-[`key-terms-schedule`](../assets/document-templates/specs/key-terms-schedule.json) binds all eight.
+`key-terms-schedule` binds all eight.
 
 **Refused by import on a second lab account** (400 `FieldNotFound`, "not supported in your current account", on
 an Msa template, 2026-10-25): Total Contract Value (`financial/TotalValue`), Annual Contract Value (`financial/AnnualValue`)
@@ -92,7 +92,7 @@ made in the editor, perhaps under another type; not reproduced.)
 written-out format. It may stand in a sentence ("effective as of {{effective}}"), in the country's field order. The rule
 "write a date out in full in a sentence" is for dates written as fixed text in the template, not for a date field.
 
-**A region** (a solution manifest's `region`, [SOLUTION-SPEC.md](SOLUTION-SPEC.md) *Region*): every date field takes its `dateFormat` (`dd/MM/yyyy`; a date with none prints the default format, not the region's) and every number its `numberFormat`; the solution check refuses a field that disagrees. `money` prints 1,234.56 only (a de-DE money format is not proven): in a 1.234,56 region an amount is a number with `"numberFormat": "1.234,56"`. Write the currency in the text ("600.000 €", "£480,000"): a template has no currency of its own.
+**A region** (a solution manifest's `region`, SOLUTION-SPEC.md *Region*): every date field takes its `dateFormat` (`dd/MM/yyyy`; a date with none prints the default format, not the region's) and every number its `numberFormat`; the solution check refuses a field that disagrees. `money` prints 1,234.56 only (a de-DE money format is not proven): in a 1.234,56 region an amount is a number with `"numberFormat": "1.234,56"`. Write the currency in the text ("600.000 €", "£480,000"): a template has no currency of its own.
 
 ## Blocks (`body`)
 
@@ -223,7 +223,7 @@ screenshot, 2026-10-25). A `font-family` must be one of the editor's 23 menu fon
 Helvetica, Tahoma, Times New Roman, Verdana…; no Georgia, which is why Georgia did not render); it is stored as the editor
 stores it, `times new roman, serif` (lab DT-H1, 2026-11-02). **A builder link is not kept by generation**: the template
 stores the link node, but the generated PDF prints only its text, with no link annotation (library `engagement-letter`,
-the lab account 2026-11-02, [report](../assets/document-templates/live/engagement-letter-link-2026-11-02.json)). Write the
+the lab account 2026-11-02, report). Write the
 URL in the text when the reader needs it. A Word-format link is kept (library `statement-of-work`, 2026-11-02).
 
 ## Salesforce fields and tables (Word format)
@@ -300,8 +300,8 @@ A spec that names a connection reads fields from the Salesforce record a workflo
 
 ## Bulk send (`bulkSend`)
 
-Proved by the corpus spec [`legal-hold-notice-bulk`](../assets/prompt-corpus/expected/legal-hold-notice/document-templates/specs/legal-hold-notice-bulk.json)
-on the lab account, 2026-10-31 ([live report](../assets/prompt-corpus/live/legal-hold-notice.json)): a list of two
+Proved by the corpus spec `legal-hold-notice-bulk`
+on the lab account, 2026-10-31 (live report): a list of two
 zz-lab rows made two envelopes, and each generated document held its row's values. The columns (help
 nan1681853631175, and the dialog's own sample list):
 

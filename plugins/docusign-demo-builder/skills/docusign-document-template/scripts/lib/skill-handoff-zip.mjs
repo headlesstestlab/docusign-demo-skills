@@ -27,6 +27,7 @@ import { makeZip, readZip } from './zip.mjs';
 import { customerProblems } from './customer.mjs';
 import { finishRunRecord, runRecordProblems } from './run-record.mjs';
 import { carriesCustomer } from './skill-rules.mjs';
+import { HANDOFF, LOAD_URL } from './skill-handoff.mjs';
 /** claude.ai and the Claude app: the folder whose files the chat can show as file cards. */
 export const OUTPUTS = '/mnt/user-data/outputs';
 /** The name rule of every hand-off: lowercase words and hyphens, at least two, ending .zip. */
@@ -45,6 +46,18 @@ export function isSolutionBundle(files) {
     catch {
         return false;
     }
+}
+/**
+ * The README's "How to load it": the skill's own load steps (src/skill-handoff.ts HANDOFF), so the .zip says where it
+ * goes after the chat is gone (plugin-review 2026-12-28: a Gen hand-off's README listed its files only, and the reply
+ * pointed at the skill's references/deploy.md, which the user does not have).
+ */
+export function loadSteps(skill) {
+    const h = skill ? HANDOFF[skill] : undefined;
+    if (!h)
+        return '';
+    const where = [h.here ? `Demo Hydrator: Build with Claude ▸ Load what Claude made (${LOAD_URL}), drop this .zip.` : '', h.screen ? `${h.screen}${h.inside ? ` (the ${h.inside} in this .zip)` : ''}:` : ''].filter(Boolean);
+    return `\n## How to load it\n\n${where.map((w) => `- ${w}`).join('\n')}\n${h.load.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n`;
 }
 /** The .zip's bytes from the files given (paths as they go in the zip). */
 export function handoffZip(files, o = {}) {
@@ -87,7 +100,7 @@ export function handoffZip(files, o = {}) {
         entries.push({ path: 'run.json', data: `${JSON.stringify(o.run(built), null, 2)}\n` });
     }
     if (!entries.some((e) => e.path === 'README.md'))
-        entries.unshift({ path: 'README.md', data: `# ${o.name ?? 'Hand-off'}\n\nThe files Claude made:\n\n${entries.map((e) => `- \`${e.path}\``).join('\n')}\n` });
+        entries.unshift({ path: 'README.md', data: `# ${o.name ?? 'Hand-off'}\n\nThe files Claude made:\n\n${entries.map((e) => `- \`${e.path}\``).join('\n')}\n${loadSteps(o.skill)}` });
     const seen = new Set();
     for (const e of entries) {
         if (seen.has(e.path))
@@ -156,6 +169,59 @@ export function nameWarnings(files, customer) {
     const names = files.filter((f) => /\.zip$/i.test(f.path)).flatMap((f) => packageNames(f.data));
     return [...new Set(names)].filter((n) => !carriesCustomer(n, customer)).map((n) => `"${n}" does not carry the customer's name (${customer.name}): name it for the customer, compile again and hand over again`);
 }
+/**
+ * Names a skill's worked examples use (their parties, and the library's company "Fontara") that a hand-off for another
+ * customer still carries (plugin-review 2026-12-28: an agent built from nda-quick-check for Meridian Pharma kept "Can
+ * Fontara UK sign the Kilbride Engineering NDA…" and "Tamberlin Medical Center" in its tests).
+ */
+export function exampleLeftovers(files, customer, skillDir) {
+    if (!customer)
+        return [];
+    const names = new Set(['Fontara']);
+    const exDir = skillDir ? path.join(skillDir, 'references', 'examples') : '';
+    const walk = (v) => {
+        if (Array.isArray(v)) {
+            v.forEach(walk);
+            return;
+        }
+        if (!v || typeof v !== 'object')
+            return;
+        for (const [k, x] of Object.entries(v)) {
+            if (/^(party|counterparty)$/i.test(k) && typeof x === 'string' && x.trim().length > 3)
+                names.add(x.trim());
+            walk(x);
+        }
+    };
+    const read = (p) => {
+        for (const e of fs.readdirSync(p, { withFileTypes: true })) {
+            const f = path.join(p, e.name);
+            if (e.isDirectory())
+                read(f);
+            else if (e.name.endsWith('.json')) {
+                try {
+                    walk(JSON.parse(fs.readFileSync(f, 'utf8')));
+                }
+                catch { /* not JSON */ }
+            }
+        }
+    };
+    if (exDir && fs.existsSync(exDir))
+        read(exDir);
+    for (const n of [customer.name, ...(customer.shortNames ?? [])])
+        for (const x of [...names])
+            if (n.toLowerCase().includes(x.toLowerCase()) || x.toLowerCase().includes(n.toLowerCase()))
+                names.delete(x);
+    const out = [];
+    for (const f of files) {
+        if (!/\.(json|md|txt|html)$/i.test(f.path))
+            continue;
+        const text = Buffer.from(f.data).toString('utf8');
+        const hits = [...names].filter((n) => text.includes(n));
+        if (hits.length)
+            out.push(`${f.path}: ${hits.map((h) => `"${h}"`).join(', ')} come${hits.length === 1 ? 's' : ''} from a worked example, not from ${customer.name}: replace ${hits.length === 1 ? 'it' : 'them'} (prompts, tests, outputs, text), compile again and hand over again`);
+    }
+    return out;
+}
 /** The skill this script is in: its name and version from SKILL.md, and the plugin's, as the solution compile reads them. */
 function skillFacts(skillDir) {
     const out = { skill: 'unknown', skillVersion: null, plugin: null };
@@ -179,6 +245,9 @@ export function main(argv, o = {}) {
     const to = flag('--to');
     const customerArg = flag('--customer');
     const runArg = flag('--run');
+    const country = flag('--country');
+    const language = flag('--language');
+    const approvedFields = flag('--approved-fields');
     const problem = nameProblem(name) ?? (args.length ? null : 'give the files or folders to hand over');
     const missing = args.filter((p) => !fs.existsSync(p));
     const files = problem || missing.length ? [] : readInputs(args);
@@ -186,7 +255,16 @@ export function main(argv, o = {}) {
     if (problems.length) {
         for (const p of problems)
             console.error(`ERROR   ${p}`);
-        console.error('usage: node handoff.mjs --name <customer>-<what>.zip --customer \'{"name":"Acme"}\' [--run <project>/run.json] [--to <folder>] <file or folder> …');
+        console.error('usage: node handoff.mjs --name <customer>-<what>.zip --customer \'{"name":"Acme"}\' [--run <project>/run.json] [--country <ISO>] [--language <name>] [--to <folder>] <file or folder> …');
+        return 1;
+    }
+    const skill = skillFacts(o.skillDir).skill;
+    const checked = o.check && !isSolutionBundle(files) ? o.check(skill, files, { ...(country ? { country } : {}), ...(language ? { language } : {}), ...(approvedFields ? { approvedFields: approvedFields.split(',').map((x) => x.trim()).filter(Boolean) } : {}), ...(o.skillDir ? { skillDir: o.skillDir } : {}) }) : { errors: [], warnings: [] };
+    const refused = [...checked.errors, ...(isSolutionBundle(files) ? [] : exampleLeftovers(files, customerArg ? JSON.parse(customerArg) : undefined, o.skillDir))];
+    if (refused.length) {
+        for (const p of refused)
+            console.error(`ERROR   ${p}`);
+        console.error('nothing handed over: fix the spec, compile again, then run handoff.mjs again');
         return 1;
     }
     const dir = outputsDir(to);
@@ -194,7 +272,7 @@ export function main(argv, o = {}) {
     const out = path.join(dir, name);
     const bundle = isSolutionBundle(files);
     const customer = customerArg ? JSON.parse(customerArg) : undefined;
-    const warnings = bundle ? [] : nameWarnings(files, customer);
+    const warnings = bundle ? [] : [...nameWarnings(files, customer), ...checked.warnings];
     // The run record of a single-asset hand-off (a bundle carries its own): --run <project>/run.json, finished here.
     let run;
     if (!bundle) {
@@ -217,7 +295,7 @@ export function main(argv, o = {}) {
             run = (built) => finishRunRecord(record, { ...facts, built, warnings: final, problems, now: new Date() });
         }
     }
-    const zip = handoffZip(files, { agentRevision: o.agentRevision, name, ...(customer ? { customer } : {}), ...(run ? { run } : {}) });
+    const zip = handoffZip(files, { agentRevision: o.agentRevision, name, skill, ...(customer ? { customer } : {}), ...(run ? { run } : {}) });
     fs.writeFileSync(out, zip);
     for (const w of warnings)
         console.log(`WARNING ${w}`);

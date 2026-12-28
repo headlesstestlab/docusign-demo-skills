@@ -1,0 +1,266 @@
+{
+ "id": "deal-platform-order-form",
+ "name": "Platform Order Form",
+ "description": "Drafts an order form for platform seats under a master agreement.",
+ "notes": "The deal build's order form for platform seats under an existing master agreement (sell side), for any company's CLM site: our entity, its address and signer from Legal Entities.csv; it is governed by the master agreement's law. The routing answers feed the approvals.",
+ "fields": [
+  {
+   "kind": "heading",
+   "label": "Customer"
+  },
+  {
+   "kind": "radio",
+   "label": "Counterparty Source",
+   "options": [
+    "From the party list",
+    "New party"
+   ],
+   "required": true
+  },
+  {
+   "kind": "csvDropdown",
+   "label": "Pick the Customer",
+   "csv": "Parties.csv",
+   "show": "Customer Legal Name",
+   "required": true,
+   "columns": [
+    {
+     "label": "Customer Name",
+     "column": "Counterparty_Name",
+     "hidden": true
+    },
+    {
+     "label": "Customer Legal Name",
+     "column": "Counterparty_Legal_Name"
+    },
+    {
+     "label": "Customer Address",
+     "column": "Counterparty_Address"
+    },
+    {
+     "label": "Customer Signer Name",
+     "column": "Counterparty_Signer_Name"
+    },
+    {
+     "label": "Customer Signer Email",
+     "column": "Counterparty_Signer_Email"
+    }
+   ],
+   "help": "From Parties.csv in CLM (_Custom_/System Files): picking a party fills its legal name, address and signer.",
+   "mergeIf": [
+    {
+     "field": "Counterparty Source",
+     "op": "equals",
+     "value": "From the party list"
+    }
+   ]
+  },
+  {
+   "kind": "section",
+   "label": "New Customer",
+   "fields": [
+    {
+     "kind": "text",
+     "label": "Customer Legal Name",
+     "required": true
+    },
+    {
+     "kind": "text",
+     "label": "Customer Address",
+     "required": true
+    },
+    {
+     "kind": "text",
+     "label": "Customer Signer Name",
+     "required": true
+    },
+    {
+     "kind": "text",
+     "label": "Customer Signer Email",
+     "required": true
+    }
+   ],
+   "mergeIf": [
+    {
+     "field": "Counterparty Source",
+     "op": "equals",
+     "value": "New party"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "label": "Master Agreement",
+   "required": true,
+   "help": "The master agreement this order is placed under, with its date, e.g. Platform MSA dated 14 March 2023."
+  },
+  {
+   "kind": "csvDropdown",
+   "label": "Pick Our Entity",
+   "csv": "Legal Entities.csv",
+   "show": "Legal Entity",
+   "required": true,
+   "help": "From Legal Entities.csv in CLM (_Custom_/System Files): our contracting entity, its address and signer.",
+   "columns": [
+    {
+     "label": "Legal Entity",
+     "column": "Legal_Entity"
+    },
+    {
+     "label": "Company Address",
+     "column": "Company_Address"
+    },
+    {
+     "label": "Company Signer Name",
+     "column": "Company_Signer_Name"
+    },
+    {
+     "label": "Company Signer Title",
+     "column": "Company_Signer_Title",
+     "hidden": true
+    },
+    {
+     "label": "Company Signer Email",
+     "column": "Company_Signer_Email"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "label": "Order"
+  },
+  {
+   "kind": "text",
+   "label": "Order Number",
+   "required": true
+  },
+  {
+   "kind": "number",
+   "label": "Users",
+   "required": true
+  },
+  {
+   "kind": "currency",
+   "label": "Price per User per Month",
+   "required": true,
+   "decimals": 2
+  },
+  {
+   "kind": "number",
+   "label": "Term in Months",
+   "required": true,
+   "default": "36"
+  },
+  {
+   "kind": "dropdown",
+   "label": "Currency",
+   "options": [
+    "USD",
+    "GBP",
+    "EUR"
+   ],
+   "required": true,
+   "default": "USD"
+  },
+  {
+   "kind": "dropdown",
+   "label": "Payment Terms Days",
+   "options": [
+    "30",
+    "45",
+    "60",
+    "90"
+   ],
+   "required": true,
+   "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director.",
+   "default": "30"
+  },
+  {
+   "kind": "date",
+   "label": "Order Effective Date",
+   "format": "MMMM d, yyyy",
+   "required": true
+  },
+  {
+   "kind": "radio",
+   "label": "Covered by an Existing DPA",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "required": true,
+   "default": "No"
+  },
+  {
+   "kind": "text",
+   "label": "Triage Verdict",
+   "hidden": true,
+   "default": "Green"
+  },
+  {
+   "kind": "text",
+   "label": "Side",
+   "hidden": true,
+   "default": "Sell"
+  },
+  {
+   "kind": "heading",
+   "label": "Additional terms"
+  },
+  {
+   "kind": "radio",
+   "label": "One-Time Implementation Fee",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "help": "Yes adds a dated one-time fee for onboarding the users above (Agreement Manager's AI tracks it as a one-time payment obligation)."
+  },
+  {
+   "kind": "number",
+   "label": "Implementation Fee",
+   "mergeIf": [
+    {
+     "field": "One-Time Implementation Fee",
+     "op": "equals",
+     "value": "Yes"
+    }
+   ]
+  },
+  {
+   "kind": "date",
+   "label": "Implementation Fee Due Date",
+   "format": "MMMM d, yyyy",
+   "mergeIf": [
+    {
+     "field": "One-Time Implementation Fee",
+     "op": "equals",
+     "value": "Yes"
+    }
+   ],
+   "help": "A business day; with Net 90, 90 days after the Order Effective Date."
+  },
+  {
+   "kind": "radio",
+   "label": "Customer Termination for Convenience",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "help": "Yes lets the customer end this order on 90 days' written notice."
+  }
+ ],
+ "paper": "deal-platform-order-form",
+ "sample": {
+  "Master Agreement": "ClimbTech Financial Platform MSA",
+  "Order Number": "OF-0301",
+  "Users": "1380",
+  "Price per User per Month": "12.50",
+  "Term in Months": "12",
+  "Currency": "USD",
+  "Payment Terms Days": "45",
+  "Order Effective Date": "12/04/2026",
+  "Covered by an Existing DPA": "Yes"
+ },
+ "templateOnly": true
+}

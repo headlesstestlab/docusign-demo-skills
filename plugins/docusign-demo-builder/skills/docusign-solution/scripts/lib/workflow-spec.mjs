@@ -541,7 +541,8 @@ export function buildWorkflow(spec, o = {}) {
     checkSpecKeys(spec);
     spec = withDoneScreens(spec);
     /** A status's name in the account: an existing one's live name, else the compiled (prefixed, suffixed) one. */
-    const statusNameOf = (s) => o.existingStatuses?.[s]?.name ?? `${o.namePrefix ?? ''}${s}${o.statusNameSuffix ?? ''}`;
+    // Request statuses are shared by name across the account: a customer's namePrefix leaves them plain (statusPrefix '').
+    const statusNameOf = (s) => o.existingStatuses?.[s]?.name ?? `${o.statusPrefix ?? o.namePrefix ?? ''}${s}${o.statusNameSuffix ?? ''}`;
     // "A total of up to 15 documents in a single workflow" (help tsk039d4cc5): generated, prepared and
     // collected documents together.
     {
@@ -734,6 +735,8 @@ export function buildWorkflow(spec, o = {}) {
     // ---- request types the package carries: the trigger's, and any a Create a Request step makes ----
     const TRIGGER = CANVAS_TRIGGER_ID;
     const bundled = new Map();
+    /** A request spec field's key → C_<custom> or its provision (rules may name a field by its key). */
+    const requestNameByKey = new Map();
     /** The Dropdown custom fields (C_…) of every request type bundled: a run reads them as `_selected`, like a provision. */
     const dropdownFields = new Set();
     const bundleRequestType = (id, via) => {
@@ -741,6 +744,15 @@ export function buildWorkflow(spec, o = {}) {
         if (had)
             return had;
         const rs = loadSpec('request-types', id);
+        // Each intake field's spec key → the name a rule reads it by (C_<custom> or the provision), so `if: { field: "<key>" }` works.
+        const walkKeys = (fs = []) => { for (const f of fs) {
+            const b = f.bind;
+            if (f.key && b)
+                requestNameByKey.set(String(f.key), b.custom ? `C_${b.custom}` : String(b.provision));
+            walkKeys(f.fields);
+        } };
+        for (const p of (rs.pages ?? []))
+            walkKeys(p.fields);
         // A type that already EXISTS in the target account (o.existingRequestTypes): named by its ids, NOT
         // carried, so a second workflow on the same type (one creates the request, another starts on it)
         // does not import a second copy. Its intake is the library spec's, compiled for the field keys.
@@ -1261,11 +1273,13 @@ export function buildWorkflow(spec, o = {}) {
             return { left, label, options, origin: { moduleName: 'WebForms', stepName: fm.name } };
         }
         needRequest(where);
-        const hit = [...requestProps.entries()].find(([cn]) => cn === field || cn.startsWith(`${field}_`));
+        // By its componentName (C_Tier, TotalValue) or by the request spec's own field key (plugin-review 2026-12-28: `phi` was refused).
+        const byKey = requestNameByKey.get(field);
+        const hit = [...requestProps.entries()].find(([cn]) => cn === field || cn.startsWith(`${field}_`) || (!!byKey && (cn === byKey || cn.startsWith(`${byKey}_`))));
         if (!hit && kind === 'status' && !tr?.request)
             throw new Error(`${spec.id}: ${where}: ${field} — a status-changed start declares a request type's intake fields only when narrowed to that type: add "request": "<type id>" to the trigger`);
         if (!hit)
-            throw new Error(`${spec.id}: ${where}: the request form has no such field (${[...requestProps.keys()].join(', ')})`);
+            throw new Error(`${spec.id}: ${where}: the request form has no field "${field}". Name it by its key in the request type spec (${[...requestNameByKey.keys()].join(', ')}) or by its field name (${[...new Set([...requestProps.keys()].map((cn) => cn.replace(/_[A-Za-z0-9]{8}$/, '').replace(/\.currencyCode$/, '')))].join(', ')})`);
         // A request PROVISION: a dropdown one (PaymentTerms) is ruled on by its "(Option text)" like a custom
         // dropdown, but stored with NO caseSensitive (harvested 2026-10-28, lab 079ad69e). A currency one (TotalValue)
         // takes a number rule on its amount (below); as text it is refused.
@@ -4220,7 +4234,7 @@ export function buildWorkflow(spec, o = {}) {
  * bytes; the package id is derived from the spec for the same reason. A lab import passes neither.
  */
 export function buildWorkflowSpecPackage(spec, o) {
-    const compiled = buildWorkflow(spec, { agentKeys: o.agentKeys, namePrefix: o.namePrefix, accountId: o.accountId, statusSalt: o.statusSalt, statusNameSuffix: o.statusNameSuffix, typeSalt: o.typeSalt, servicesHost: o.servicesHost, ...(o.serviceAccount ? { serviceAccount: o.serviceAccount } : {}), ...(o.idv ? { idv: o.idv } : {}), ...(o.existingTemplates ? { existingTemplates: o.existingTemplates } : {}), ...(o.directory ? { directory: o.directory } : {}), ...(o.existingRequestTypes ? { existingRequestTypes: o.existingRequestTypes } : {}), ...(o.existingStatuses ? { existingStatuses: o.existingStatuses } : {}), ...(o.bundleStatuses?.length ? { bundleStatuses: o.bundleStatuses } : {}), ...(o.templateNames ? { templateNames: o.templateNames } : {}), ...(o.accountEsignTemplates ? { accountEsignTemplates: o.accountEsignTemplates } : {}), ...(o.lookupDocuments ? { lookupDocuments: o.lookupDocuments } : {}), ...(o.esignTemplateIds ? { esignTemplateIds: o.esignTemplateIds } : {}), ...(o.webRequestConnection ? { webRequestConnection: o.webRequestConnection } : {}) });
+    const compiled = buildWorkflow(spec, { agentKeys: o.agentKeys, namePrefix: o.namePrefix, ...(o.statusPrefix !== undefined ? { statusPrefix: o.statusPrefix } : {}), accountId: o.accountId, statusSalt: o.statusSalt, statusNameSuffix: o.statusNameSuffix, typeSalt: o.typeSalt, servicesHost: o.servicesHost, ...(o.serviceAccount ? { serviceAccount: o.serviceAccount } : {}), ...(o.idv ? { idv: o.idv } : {}), ...(o.existingTemplates ? { existingTemplates: o.existingTemplates } : {}), ...(o.directory ? { directory: o.directory } : {}), ...(o.existingRequestTypes ? { existingRequestTypes: o.existingRequestTypes } : {}), ...(o.existingStatuses ? { existingStatuses: o.existingStatuses } : {}), ...(o.bundleStatuses?.length ? { bundleStatuses: o.bundleStatuses } : {}), ...(o.templateNames ? { templateNames: o.templateNames } : {}), ...(o.accountEsignTemplates ? { accountEsignTemplates: o.accountEsignTemplates } : {}), ...(o.lookupDocuments ? { lookupDocuments: o.lookupDocuments } : {}), ...(o.esignTemplateIds ? { esignTemplateIds: o.esignTemplateIds } : {}), ...(o.webRequestConnection ? { webRequestConnection: o.webRequestConnection } : {}) });
     const size = workflowSize(compiled.definition);
     if (size >= SIZE_BUDGET)
         throw new Error(`${spec.id}: size ${size} of ${SIZE_BUDGET} — over the workflow step limit: the builder shows "You have reached the step limit" and publish refuses it (LogicAppDefinitionActionLimitExceeded, lab 2026-11-01); move the later steps into a second workflow that starts when this one completes`);

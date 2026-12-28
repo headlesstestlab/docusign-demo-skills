@@ -650,7 +650,7 @@ export function validateWebformConfig(cfg) {
         if (['Select', 'RadioButtonGroup', 'CheckboxGroup'].includes(t)) {
             const opts = (c.options ?? []);
             if (!opts.length)
-                p.push(`${k}: needs at least one option`);
+                p.push(`${k}${c.componentName ? ` ("${String(c.componentName)}"` : ''}${c.label ? `${c.componentName ? ', ' : ' ('}labelled "${String(c.label).slice(0, 60)}"` : ''}${c.componentName || c.label ? ')' : ''}: needs at least one option${t === 'CheckboxGroup' ? ' (a single "I agree" box: "options": ["I agree"])' : ''}`);
             for (const o of opts)
                 if (!o.label || !o.value)
                     p.push(`${k}: every option needs a non-empty label and value — an empty one is what flags the builder's own default with an error icon`);

@@ -1,14 +1,19 @@
 {
   "id": "starter-third-party-paper-intake",
   "name": "Third-party paper intake",
-  "description": "CLM site starter (company-neutral). Started by the eForm 'Third-party paper intake' (Routing > Set Workflow; submit folder /Intake/Inbound paper): reads the form's answers (counterparty, agreement type, line of business), finds the attached paper (the eForm's attachment), files it in /In negotiation/<counterparty> (made if missing), sets Agreement Profile (Agreement Type, Line of Business, Counterparty) and Contract Process Status 'In Review' (never Executed, so on a CLM with IAM site it stays In progress), then Legal reviews it: approved -> In Negotiation, rejected -> Draft. The vendor-paper story's 'Vendor paper review' is not reused: it needs the site's Docusign AI mapping, the buy-side clause library, DPA Status / Approval Status fields the starter lacks, five task groups and a smart rule that arrives Invalid. Task groups by name (portable).",
+  "description": "CLM site starter (company-neutral). Started by the eForm 'Third-party paper intake' (Routing > Set Workflow; submit folder /Intake/Inbound paper): reads the form's answers (counterparty, agreement type, line of business), finds the attached paper (the eForm's attachment), files it in /Contracts/<line of business>/<counterparty> (v13; each made if missing, /Contracts/<counterparty> without a line of business; before v13 /In negotiation/<counterparty>), sets Agreement Profile (Agreement Type, Line of Business, Counterparty) and Contract Process Status 'In Review' (never Executed, so on a CLM with IAM site it stays In progress), then Legal reviews it: approved -> In Negotiation, rejected -> Draft. The vendor-paper story's 'Vendor paper review' is not reused: it needs the site's Docusign AI mapping, the buy-side clause library, DPA Status / Approval Status fields the starter lacks, five task groups and a smart rule that arrives Invalid. Task groups by name (portable).",
   "paramsSchema": "<Params><Documents><Document><Id/><Name/><CustomFormFields><Counterparty/><AgreementType/><LineOfBusiness/><Notes/></CustomFormFields></Document></Documents></Params>",
   "taskGroupsByName": true,
   "variables": [
     "Counterparty",
+    "Area",
     {
       "name": "Paper",
       "type": "document"
+    },
+    {
+      "name": "AreaFolder",
+      "type": "folder"
     },
     {
       "name": "Filed",
@@ -17,7 +22,7 @@
     {
       "name": "FillClmVersion",
       "type": "text",
-      "description": "7"
+      "description": "13"
     }
   ],
   "steps": [
@@ -26,7 +31,8 @@
       "name": "Read the form",
       "kind": "setVariable",
       "set": {
-        "Counterparty": "<%#XmlVariables.Params.Documents.Document.CustomFormFields.Counterparty%>"
+        "Counterparty": "<%#XmlVariables.Params.Documents.Document.CustomFormFields.Counterparty%>",
+        "Area": "<%#XmlVariables.Params.Documents.Document.CustomFormFields.LineOfBusiness%>"
       },
       "next": "name"
     },
@@ -47,18 +53,48 @@
       "documents": "params",
       "output": "Paper",
       "on": {
-        "hasAttachments": "folder",
+        "hasAttachments": "area",
         "noAttachments": "logNoPaper",
         "failure": "logFailed"
       }
     },
     {
+      "id": "area",
+      "name": "Department folder",
+      "kind": "createFolder",
+      "folderName": "<%#Variable.Area%>",
+      "parent": {
+        "path": "/Contracts"
+      },
+      "reuse": true,
+      "output": "AreaFolder",
+      "on": {
+        "success": "folder",
+        "failure": "folderTop"
+      }
+    },
+    {
       "id": "folder",
-      "name": "Counterparty folder",
+      "name": "Counterparty folder in the department",
       "kind": "createFolder",
       "folderName": "<%#Variable.Counterparty%>",
       "parent": {
-        "path": "/In negotiation"
+        "var": "AreaFolder"
+      },
+      "reuse": true,
+      "output": "Filed",
+      "on": {
+        "success": "file",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "folderTop",
+      "name": "Counterparty folder under Contracts",
+      "kind": "createFolder",
+      "folderName": "<%#Variable.Counterparty%>",
+      "parent": {
+        "path": "/Contracts"
       },
       "reuse": true,
       "output": "Filed",

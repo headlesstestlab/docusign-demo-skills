@@ -2,7 +2,7 @@
 name: docusign-workflow
 description: Builds one Docusign Workflow Builder (formerly Maestro) workflow as an Import Workflow .zip - steps, approvals, parallel reviews, branches, identity checks and the start (link, Salesforce Flow, API call, envelope event or schedule), with optional upload in the user's signed-in browser. Use it when the request is only the automation and every document already exists or is uploaded at send time - notify people when an envelope completes or is declined, route a contract through a chain of approvers (any number, in order or in parallel), send a PDF a system already produced, have someone upload a file for another to acknowledge, a scheduled reminder or report. Not when the process needs more than one workflow (stages chained by request status), or a document, agreement, form, request type or AI agent built as well (a policy to acknowledge, an agreement with deal data, an intake form) - use docusign-solution.
 metadata:
-  version: "v2026.12.22.2"
+  version: "v2026.12.28.2"
 ---
 
 # Docusign workflow builder
@@ -58,11 +58,13 @@ Do this before you plan or write a file. Details: `references/tailoring.md`.
    "Building for Nordbank (Financial services ▸ Bank) in Germany. Language: English with local formats and concepts. Reply with a change, or I go on."
 3. **Else ask.** Ask the rest in one numbered message, each with its default.
    Add: "Reply 'use my defaults' to take every default." From scratch, ask the use case and name the closest story in `references/stories.md`.
+   Default country: the one the prompt implies, else the United States. Never invent a real company's name.
+   Chat in the user's language. Documents, forms and emails are in the customer's.
 4. **Warnings.** Say each warning that applies.
 5. **Feasibility.** Per product: go, fallback or skip with the reason (`references/feasibility.md`). It only warns.
 6. **Concept check: stop and wait.** Only when the bundle writes the customer's OWN paper with law or entity terms. Outside the United States, start from the concept map in
    `references/location-packs/<pack>.md`. Add the legal warning.
-   Then stop. Build nothing until the user approves or edits the rows.
+   Then stop. Build nothing until the user approves or edits the rows. "Use my defaults" never approves them.
 7. **Blockers.** A concept with no local equivalent, or a story "not for" that country: explain it and offer another story (`references/tailoring.md`).
 8. **Summary.** Show the choices on one screen. Then build, and hand over the one named .zip (Hand-off).
 
@@ -72,8 +74,8 @@ These come from real builds. Examples: `references/build-rules.md`.
 
 - **Right skill.** This skill builds ONE workflow whose documents and forms exist already. Stop when the request needs a second workflow, a new document or form, a new request type or an agent. Say so, and build it all with docusign-solution.
 - **Customer and country.** Ask once for both when you do not have them.
-- **Names.** Every name you create starts with the customer's name. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
-- **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people.
+- **Names.** Every name you create starts with the customer's name, once. Request statuses keep plain shared names. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.
+- **People.** No real customer address and no real person's name, in recipients or sample data. Use roles, `presenter`, groups and the demo people. A signer is never a group.
 - **Custom fields.** Reuse the library's and the account's fields. Before more than 3 new ones, list them and ask.
 - **Language.** Forms and request types are in the documents' language.
 - **Run record.** Start it with `node scripts/run-record.mjs start <project>`. Add each later request with `node scripts/run-record.mjs ask <project> "<their words>"`. Pass `--run <project>/run.json` to the hand-off.
@@ -170,7 +172,7 @@ inspect only. **Never publish or run the workflow**; those stay the user's.
 ## Hand-off (always the last step)
 
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
-Write each line the user reads (this block, a question, an error) to `references/writing.md`.
+Word each line the user reads (this block, a question, an error) as `references/writing.md` says.
 
 1. **Name it** `<customer>-<process>-workflow.zip` (lowercase words and hyphens, for example `acme-contract-approval-workflow.zip`). Never a bare name such as `bundle.zip`.
 2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<process>-workflow.zip --customer '{"name":"Acme"}' --run <project>/run.json <files>` with the workflow .zip the compile wrote. In Cowork,
@@ -182,7 +184,7 @@ Write each line the user reads (this block, a question, an error) to `references
      file only in your workspace (`/home/claude/…`) cannot be downloaded;
    - Cowork: it is in the folder the user selected. Claude Code: print its absolute path.
    Never say a file is shared or saved where you did not put it.
-4. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
+4. **End your reply with this block**, filled in, in the user's language. Keep the file name and the link. Keep all three places unless you are sure which surface you are on:
 
    **Your workflow:** `<customer>-<process>-workflow.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
    **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there (or in Docusign: Automations ▸ Workflows ▸ Create Workflow ▸ Import Workflow, select the 01-….zip in it).

@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { buildWorkflowSpecPackage, setSpecRoot } from './lib/workflow-spec.mjs';
 import { validateDefinition } from './lib/workflow-build.mjs';
 import { PORTABLE_ACCOUNT } from './lib/request-type-spec.mjs';
-import { unbranchedApprovals } from './lib/workflow-checks.mjs';
+import { placeholderApprovers, unbranchedApprovals } from './lib/workflow-checks.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -60,6 +60,11 @@ if (unsupported.length) fail(unsupported);
 // An approval whose outcome no rule reads: a rejection stops the run (references/build-rules.md, Approvals).
 const unbranched = unbranchedApprovals(spec);
 if (unbranched.length) fail(unbranched);
+// An approver at @example.com is nobody on the account: the approval would wait on nobody (as docusign-solution refuses).
+// The skill's own examples use the library's placeholder personas, which an account replaces (their README says how).
+const ownExample = abs.startsWith(path.join(HERE, '..', 'references', 'examples') + path.sep);
+const placeholders = ownExample ? [] : placeholderApprovers(spec);
+if (placeholders.length) fail(placeholders);
 
 setSpecRoot(project);
 let pkg;
@@ -94,5 +99,5 @@ list('request type(s)', c.requestTypes);
 list('request status(es)', c.statuses);
 if (c.requestTypes.length) console.log('WARNING a request type\'s custom fields are account-wide and permanent once imported; deleting the type later leaves them');
 // One workflow that carries a request type is this skill's limit: a second workflow, a new document or an agent is a solution.
-if (c.requestTypes.length || c.documentTemplates.length) console.log('WARNING this package carries more than the workflow. A process with a second workflow is a solution. Build that with the docusign-solution skill (references/build-rules.md, The right skill)');
+if (c.documentTemplates.length) console.log('WARNING this package carries a new document template as well: a workflow with its own document is a solution. Build that with the docusign-solution skill (references/build-rules.md, The right skill)');
 if (!c.webforms.length && !c.documentTemplates.length && !c.requestTypes.length && !c.statuses.length) console.log('  carries nothing else: the workflow alone');

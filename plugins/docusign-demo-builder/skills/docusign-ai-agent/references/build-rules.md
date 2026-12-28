@@ -52,7 +52,10 @@ Without these keys, Demo Hydrator cannot check the documents for the wrong compa
 ## 3. Names
 
 - Every name you create starts with the customer's name: workflows, request types, web forms, templates, agents.
-  "Alderbrook Vendor MSA Review", not "Vendor MSA Review". In a manifest, `"namePrefix": "Alderbrook "` does it for all.
+  "Alderbrook Vendor MSA Review", not "Vendor MSA Review". In a manifest, `"namePrefix": "Alderbrook "` does it for all:
+  then write each name without it ("Vendor MSA Review"), or the item arrives as "Alderbrook Alderbrook …".
+- Request statuses are the exception. They are shared by the whole account (at most 30) and reused by name: use plain
+  names ("Legal Review", "Approved", "Not Approved"), never the customer's name. A status the account has is reused.
 - Before you build, show the names and ask: "I will name the workflow 'Alderbrook Vendor MSA Review' and the request
   type 'Alderbrook MSA Request'. Reply with other names, or I go on."
 - A rebuild in the same chat keeps every name and the same file name. Docusign adds "(2)" to a second item of

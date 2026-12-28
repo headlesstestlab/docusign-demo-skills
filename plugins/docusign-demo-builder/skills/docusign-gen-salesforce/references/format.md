@@ -201,7 +201,7 @@ describe before it writes.
 |---|---|
 | `sending` | `edit` (Default: the sender reviews, `Action__c` Prepare), `tag` (Place Fields) or `send` (Send Now: nobody in the loop). Quick Send is not modelled. |
 | `documents[]` | `{ "gen": "<Gen spec id>", "sendAfterGenerate"? }`: the Gen template links to this envelope template (`GenTemplate.EnvelopeConfiguration__c`), and with `sendAfterGenerate` (`HasLaunchAutomatically__c`) generating also sends (Send Now only); or `{ "file": "<repo path>", "name"? }` (uploaded to the template). `{ "recordFiles": … }` (the record's own Files) is refused until the wizard's stored filter is harvested: a guessed one made the send fail. |
-| `recipients[]` | `role`, `type` (Signer, CarbonCopy, …), `routingOrder` (default: in order), and `from`: a related list with `filter`/`orderBy`/`max`, a person `lookup` on the record (`Owner`), a `fixed` name and email, or the `sender`. `signNow: true` is "Initiate Signing After Sending (Sign Now)": on an `InPersonSigner`, or on the `sender` as the first Signer; the first recipient must have it (help sjz1629349704101; compiled 2026-11-09, unproven: [nda-in-person-sign-now](../assets/salesforce-envelope-templates/specs/nda-in-person-sign-now.json)). At most four signers: AutoPlace anchors serve signers 1–4. |
+| `recipients[]` | `role`, `type` (Signer, CarbonCopy, …), `routingOrder` (default: in order), and `from`: a related list with `filter`/`orderBy`/`max`, a person `lookup` on the record (`Owner`), a `fixed` name and email, or the `sender`. `signNow: true` is "Initiate Signing After Sending (Sign Now)": on an `InPersonSigner`, or on the `sender` as the first Signer; the first recipient must have it (help sjz1629349704101; compiled 2026-11-09, unproven: nda-in-person-sign-now). At most four signers: AutoPlace anchors serve signers 1–4. |
 | `onEvents` | Field updates on the source record per envelope event (`sent`, `delivered`, `completed`, `declined`, `voided`), at most 5 per event and 25 in all; values are checked against the org's picklists. |
 | `writeBack` | Save the completed documents to the record (`nameFormat`, certificate, combine). |
 | `button` | A custom button (WebLink) on the source object that opens sending with this template; deployed with the Metadata API; a person adds it to the layout. |
@@ -288,4 +288,4 @@ files and both envelopes were removed or voided after the run (`captures/sf-gen/
 - Lookups two levels deep from a table row (one level is proven, from a first- and a second-level list).
 
 Vault notes: *Docusign Gen for Salesforce*, *Docusign Apps Launcher for Salesforce*. Lab rules for Salesforce
-writes: [LAB-RULES.md](LAB-RULES.md).
+writes: LAB-RULES.md.

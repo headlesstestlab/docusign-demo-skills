@@ -3,4 +3,5 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { main } from './lib/skill-handoff-zip.mjs';
-process.exitCode = main(process.argv.slice(2), { skillDir: path.dirname(path.dirname(fileURLToPath(import.meta.url))) });
+import { assetChecks } from './lib/asset-checks.mjs';
+process.exitCode = main(process.argv.slice(2), { skillDir: path.dirname(path.dirname(fileURLToPath(import.meta.url))), check: assetChecks });

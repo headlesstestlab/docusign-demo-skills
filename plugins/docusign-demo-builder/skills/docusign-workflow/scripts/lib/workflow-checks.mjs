@@ -243,3 +243,27 @@ export function hiddenEsignFills(def) {
     }
     return out;
 }
+/**
+ * An approval waits on its approvers: a placeholder (`@example.com`) is nobody on the account, so a loaded bundle's approval
+ * had no approver at all ("Approvers: .", customize-localization 2026-11-30). An approver is a real user of the account, a
+ * group, or `presenter` (whoever loads the bundle: the SC approves live).
+ */
+export function placeholderApprovers(spec) {
+    const out = [];
+    const walk = (n) => {
+        if (Array.isArray(n)) {
+            n.forEach(walk);
+            return;
+        }
+        if (!n || typeof n !== 'object')
+            return;
+        const a = n.approval;
+        for (const w of (a?.approvers ?? []))
+            if (typeof w?.user === 'string' && /@example\.(?:com|org|net)$/i.test(w.user))
+                out.push(`approval "${a.title ?? ''}": the approver ${w.user} is a placeholder, so the approval would wait on nobody. Use the person's real address (ask the user), { "user": "presenter" } (whoever loads the bundle approves live: the default for a demo) or a { "group": "<team>" }`);
+        for (const v of Object.values(n))
+            walk(v);
+    };
+    walk(spec.steps);
+    return [...new Set(out)];
+}

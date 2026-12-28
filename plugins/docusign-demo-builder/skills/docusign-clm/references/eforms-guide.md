@@ -56,15 +56,15 @@ Combine them: an eForm captures the request and a workflow starts a Doc Gen form
 - The designer: a name, the attribute picker (only attributes that are in an attribute group), **Generate Sample Form**, **Append Selected Fields**, **Append Attachment Control**, an HTML text box and **Preview** (a dialog).
 - Submitting: the form's page is `/clm/Forms/UpdateFormDoc.aspx?FormUid=…`. It makes `<form name>.sxform`; the next submissions are `(1)`, `(2)`… A submitted form opens as **View Form** (read only) or, with Allow Updates, as **Update Form**, which saves over the same `.sxform`.
 
-![Create New Form: the attribute picker](clm/64-clm-eforms-create-attribute-picker.png)
+!Create New Form: the attribute picker
 
-![Generate Sample Form](clm/64a-clm-eforms-generated-html.png)
+!Generate Sample Form
 
-![Edit, with Save As](clm/64c-clm-eforms-edit-form-html.png)
+!Edit, with Save As
 
-![The Access menu](clm/64d-clm-eforms-access-menu.png)
+!The Access menu
 
-![Routing ▸ Set Workflow](clm/64f-clm-eforms-set-workflow.png)
+!Routing ▸ Set Workflow
 
 ## 4. The Fontara examples (kept in the account)
 
@@ -81,17 +81,17 @@ All forms submit to `eForms/<Process>/Submitted`. Each was submitted with zz-lab
 
 Custom values cannot drive search, reports or attribute-based routing. A workflow can still read them from Params (section 5). Promote an answer to an attribute when it must be searched or reported [doc].
 
-![Contract Request](clm/67a-clm-eform-contract-request-filled.png)
+!Contract Request
 
-![Save blocked by a check before submit](clm/67c-clm-eform-contract-request-validation.png)
+!Save blocked by a check before submit
 
-![NDA Request](clm/68a-clm-eform-nda-request-filled.png)
+!NDA Request
 
-![Vendor Onboarding](clm/69a-clm-eform-vendor-onboarding-filled.png)
+!Vendor Onboarding
 
-![Third-Party Paper Review](clm/70-clm-eform-third-party-paper-preview.png)
+!Third-Party Paper Review
 
-![Agreement Metadata Update, reopened as Update Form](clm/71b-clm-eform-metadata-update-update-form.png)
+!Agreement Metadata Update, reopened as Update Form
 
 ## 5. What a submission stores [observed]
 
@@ -100,9 +100,9 @@ Custom values cannot drive search, reports or attribute-based routing. A workflo
 - **In a workflow** started by the form (Routing ▸ Set Workflow), `Params ▸ Documents ▸ Document` holds the attributes as `<ExternalParty><BusinessName …>` and in `Metadata` / `MetadataGroup` lists, and the custom data twice: `CustomFormData` (exact `FieldId`, `SetName`, `SetNumber`) and `CustomFormFields/<id>`. In `CustomFormFields` the element name drops every character that is not a letter or digit (`under_score_id` → `underscoreid`). The run's Params is visible in the process monitor ▸ Params; `GET /v2/{account}/workflows/{id}` does not return it.
 - **Attachments** (the attachment control or a custom file input) are separate documents in the submit folder, linked as attached and related documents. They do not get the form's attributes.
 
-![Custom inputs with ids, reopened](clm/65a-clm-eform-custom-inputs-restored.png)
+!Custom inputs with ids, reopened
 
-![A workflow started by the form: Params with CustomFormFields](clm/65b-clm-eform-params-customformfields.png)
+!A workflow started by the form: Params with CustomFormFields
 
 ## 6. Styling eForms
 
@@ -119,11 +119,11 @@ the owner's three examples in the account (read only here) and the five Fontara 
 | Attachment-first card | Fontara Third-Party Paper Review | CSS from a file in CLM (get handler), CSS grid, a dashed drop zone | Upload-led intake | Version the CSS URL (`?v=2`): a browser keeps the old file |
 | Compact table | Fontara Agreement Metadata Update | A `<table>` with group rows, zebra and notes | Admin and update forms | — |
 
-![Approval Matrix (lab)](clm/66-clm-eform-style-bootstrap-matrix.png)
+!Approval Matrix (lab)
 
-![Table (lab)](clm/66a-clm-eform-style-summary-table.png)
+!Table (lab)
 
-![Boostrap (lab), on the submit page](clm/66b-clm-eform-style-bootstrap-floating-labels.png)
+!Boostrap (lab), on the submit page
 
 the owner's **Amendment** form is a launcher, not an intake: it reads the document it was opened from (`ru` URL parameter), reads its attributes with `SpringCM.API.get`, builds Doc Gen XML and posts `/v2/{account}/doclaunchertasks`, then redirects to the generated form. Its ids are hard-coded for another account, so it does not run here [observed: HTML only].
 
@@ -149,11 +149,11 @@ For a real run the workflow would write one JSON per request and pass its path; 
 | Rules | None; Submit always saves | A reason is required when overriding the agent; Submit is blocked (`SCM_FORM_BEFORE_DATA_PROCESS` returns false) until every clause is decided and explained |
 | Access | Buttons | `role="radiogroup"`, `aria-checked`, arrow keys, focus rings, live status, contrast, stacks on narrow screens |
 
-![Classic, all decided](clm/72b-clm-eform-redline-classic-decided.png)
+!Classic, all decided
 
-![Improved: overrides need a reason](clm/73b-clm-eform-redline-improved-overrides.png)
+!Improved: overrides need a reason
 
-![Improved: all decided](clm/73c-clm-eform-redline-improved-decided.png)
+!Improved: all decided
 
 ## 8. Kept objects and the lab
 

@@ -340,6 +340,12 @@ export function validateClmSpec(spec) {
         if (!(st.kind in LOOK) && !(st.kind in TEMPLATED))
             errs.push(`${st.id}: unknown kind "${st.kind}" (compiled: ${[...Object.keys(LOOK).filter((k) => k !== 'start'), ...Object.keys(TEMPLATED)].join(', ')})`);
     }
+    // A Who is "submitter" or { "user": "<email>" } (plugin-review 2026-12-28: "to": ["submitter"] crashed the compile with a TypeError).
+    const isWho = (w) => w === 'submitter' || (!!w && typeof w === 'object' && !Array.isArray(w) && typeof w.user === 'string');
+    for (const st of spec.steps.filter((x) => x.kind === 'email' || x.kind === 'emailDocument'))
+        for (const k of ['to', 'from'])
+            if (st[k] !== undefined && !isWho(st[k]))
+                errs.push(`${st.id}: "${k}" takes one person: "submitter" or { "user": "<email>" }${Array.isArray(st[k]) ? ' (not a list: send one email step per person)' : ''}`);
     for (const st of spec.steps)
         if ((st.name ?? '').length > 200)
             errs.push(`${st.id}: a step name is at most 200 characters (the designer's Step Name maxlength)`);

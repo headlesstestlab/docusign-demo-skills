@@ -1,16 +1,16 @@
 # Upload guides: putting a bundle's files into an account
 
-A bundle (`scripts/build-solution.ts`, [SOLUTION-SPEC.md](SOLUTION-SPEC.md)) holds one file or build sheet per
+A bundle (`scripts/build-solution.ts`, SOLUTION-SPEC.md) holds one file or build sheet per
 asset, and its `README.md` gives the upload order. For each asset kind, this page gives the path to the upload and
 what the upload asks you to select. It also gives what to check after and the errors to expect. Each `Upload:` line of a bundle
 README links to its section here.
 
 The screens are from 2026-10-30, on the lab account. They show the files of one ZZ Lab bundle (one asset of
 each kind from the library).
-[`captures/capture-upload-guides.ts`](../captures/capture-upload-guides.ts) uploaded them through the product's own screens. Everything the uploads created was
+`captures/capture-upload-guides.ts` uploaded them through the product's own screens. Everything the uploads created was
 ledgered and then deleted by id (`captures/park-scenario.ts --scenario=upload-guides`). The Salesforce screens
 follow a `deploy-scenario --solution` of one eSignature template with a Salesforce block (scenario `upload-guides-sf`, parked too). The error lists come from the
-[error index](ASSET-FORMATS.md#error-index) of ASSET-FORMATS.md.
+error index of ASSET-FORMATS.md.
 
 | Asset kind | File in the bundle | How it gets in |
 |---|---|---|
@@ -32,7 +32,7 @@ follow a `deploy-scenario --solution` of one eSignature template with a Salesfor
 | [Agreement Manager: Track obligations](#agreement-manager-track-obligations) | none: an account setting (a prerequisite) | Agreements ▸ Completed ▸ Track obligations |
 
 Most of the kinds without an upload can also be put in by `captures/deploy-scenario.ts --solution=<manifest>`
-([SOLUTION-SPEC.md](SOLUTION-SPEC.md)), which uses the product's own API calls.
+(SOLUTION-SPEC.md), which uses the product's own API calls.
 
 ## Workflow Builder package
 
@@ -326,7 +326,7 @@ at the names the workflow uses.
 
 **There is no upload:** CLM has no eForm import, and the deploy does not build eForms. The bundle carries the
 form's HTML (`eforms/<id>.html`) and its steps (`eforms/<id>.md`). The facts behind each step are in
-[CLM-EFORMS-GUIDE.md](CLM-EFORMS-GUIDE.md).
+CLM-EFORMS-GUIDE.md.
 
 **Path:** CLM ▸ **Admin** ▸ Automation Tools ▸ **eForms** (the page is `/clm/Forms/BrowseForms.aspx`) ▸
 **Form** ▸ **Create** ▸ the name ▸ paste the whole `.html` into the HTML box ▸ **Save**. Then, with the form

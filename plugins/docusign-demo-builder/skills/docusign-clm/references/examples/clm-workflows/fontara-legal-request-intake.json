@@ -202,7 +202,7 @@
         "Value now over $1M",
         "Payment terms now Net 90",
         "New personal data no DPA covers",
-        "Vendor will now touch Fontara systems or data"
+        "Vendor will now touch our systems or data"
       ],
       "output": "Changed",
       "displayName": "Route again: <%#XmlVariables.Params.Documents.Document.Name%>",
@@ -247,7 +247,7 @@
         "TouchesData": {
           "map": "Changed",
           "cases": {
-            "Vendor will now touch Fontara systems or data": "Yes"
+            "Vendor will now touch our systems or data": "Yes"
           }
         }
       },

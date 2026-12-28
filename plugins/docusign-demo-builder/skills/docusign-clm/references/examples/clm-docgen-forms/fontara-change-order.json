@@ -2,7 +2,6 @@
   "id": "fontara-change-order",
   "name": "Change Order",
   "description": "A change order to a Fontara statement of work (sell side): the change, its fee and schedule effect; the fee paragraph prints only for the chosen effect (increase, decrease, no change).",
-  "templateOnly": true,
   "fields": [
     {
       "kind": "heading",
@@ -190,36 +189,7 @@
       "default": "Sales"
     }
   ],
-  "template": [
-    "CHANGE ORDER {{Change Order Number}} TO {{Statement of Work}}",
-    "This Change Order is made on {{Change Order Date}} between {{Legal Entity}} (\"Vendor\") and {{Customer Legal Name}}, {{Customer Address}} (\"Customer\"), under {{Statement of Work}} (the \"SOW\").",
-    "1. Change. {{Description of the Change}}",
-    {
-      "text": "2. Fees. The SOW's fees increase by {{Currency}} {{Fee Change}}, invoiced with the SOW's next invoice.",
-      "when": {
-        "field": "Fee Effect",
-        "is": "Increase"
-      }
-    },
-    {
-      "text": "2. Fees. The SOW's fees decrease by {{Currency}} {{Fee Change}}, credited on the SOW's next invoice.",
-      "when": {
-        "field": "Fee Effect",
-        "is": "Decrease"
-      }
-    },
-    {
-      "text": "2. Fees. The SOW's fees do not change.",
-      "when": {
-        "field": "Fee Effect",
-        "is": "No change"
-      }
-    },
-    "3. Schedule. The SOW's schedule moves by {{Schedule Change in Weeks}} weeks.",
-    "4. Everything else in the SOW stays in force.",
-    "Signed for {{Customer Legal Name}}: {{Customer Signer Name}}",
-    "Signed for {{Legal Entity}}: {{Company Signer Name}}"
-  ],
+  "paper": "fontara-change-order",
   "sample": {
     "Legal Entity": "Fontara, Inc.",
     "Statement of Work": "SOW-0401",

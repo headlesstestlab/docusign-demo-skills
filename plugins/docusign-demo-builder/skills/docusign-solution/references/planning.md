@@ -29,7 +29,7 @@ compilers build; "Proven" levels and limits are in each asset's spec reference. 
 
 | The prompt says | Build |
 |---|---|
-| CLM, Advanced Workflow, CLM doc-gen form, external review in CLM | `clmWorkflows` ([CLM-WORKFLOW-SPEC.md](CLM-WORKFLOW-SPEC.md)); a CLM doc-gen form `clmDocgenForms`; a CLM intake or task form ("eForm", "a form in CLM") `clmEforms` (§3b) |
+| CLM, Advanced Workflow, CLM doc-gen form, external review in CLM | `clmWorkflows` (CLM-WORKFLOW-SPEC.md); a CLM doc-gen form `clmDocgenForms`; a CLM intake or task form ("eForm", "a form in CLM") `clmEforms` (§3b) |
 | Workflow Builder, requests, web forms, eSignature, Salesforce, nothing specific | Workflow Builder (IAM): `workflows` and what they carry |
 | Both ("draft in CLM, approve in Workflow Builder") | both, each its own asset; the hand-off between them is a gap unless a row below covers it |
 | "without CLM", "on IAM", or the account has no CLM site, for a process (or a demo story's files) told in CLM | Workflow Builder (IAM), each CLM part as its IAM equivalent (table below); never a CLM asset |
@@ -271,7 +271,7 @@ Named users and groups resolve against the target account: build with account va
 Without a request: one decision web form (Approve / Decline radio) per approver, each invited and branched on.
 After conditional approvals in parallel lanes there is no merged "all approved" outcome (an approval inside a branch
 cannot be read after the merge): each lane messages its outcome, and the owner closes the request, or the approvals
-run one after another so a final step can follow. A k-of-n quorum vote is a product limit (the compiler refuses `mode` other than any/all): one approval per approver, then a branch on their results (`workflow.step-setting.ad-approval-quorum`). Loops, loop backs and calculation steps are refused the same way, with their workarounds (docs/WORKFLOW-SPEC.md, "Refused as product limits"); the not-buildable rows are listed at the end of [GAP-BACKLOG.md](GAP-BACKLOG.md#product-limits-and-out-of-scope).
+run one after another so a final step can follow. A k-of-n quorum vote is a product limit (the compiler refuses `mode` other than any/all): one approval per approver, then a branch on their results (`workflow.step-setting.ad-approval-quorum`). Loops, loop backs and calculation steps are refused the same way, with their workarounds (docs/WORKFLOW-SPEC.md, "Refused as product limits"); the not-buildable rows are listed at the end of GAP-BACKLOG.md.
 
 **Branch operators worth knowing:** an agent Boolean output takes `is: true` / `is: false`; a request choice takes
 `is` / `isNot` with an option text; a Read from Salesforce text output takes the text operators (a number from it

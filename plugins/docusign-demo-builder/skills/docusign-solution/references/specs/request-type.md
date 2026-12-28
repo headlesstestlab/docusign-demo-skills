@@ -17,7 +17,7 @@
 - Custom fields kept to a minimum (2026-10-28)
 - Account-wide desk settings (`assets/desk-settings`)
 
-This page is the reference for writing an Agreement Desk request type as a spec. It covers every key, binding, provision and limit. The compiler (`src/request-type-spec.ts`) turns a spec into the ZIP that **Requests ▸ Settings ▸ Request types ▸ Import** takes. The evidence for each rule is in [REQUEST_TYPES-CONFIG.md](REQUEST_TYPES-CONFIG.md). The form inside the package is a web form, so field properties follow [WEB_FORMS-CONFIG.md](WEB_FORMS-CONFIG.md) §4–5.
+This page is the reference for writing an Agreement Desk request type as a spec. It covers every key, binding, provision and limit. The compiler (`src/request-type-spec.ts`) turns a spec into the ZIP that **Requests ▸ Settings ▸ Request types ▸ Import** takes. The evidence for each rule is in REQUEST_TYPES-CONFIG.md. The form inside the package is a web form, so field properties follow WEB_FORMS-CONFIG.md §4–5.
 
 ```bash
 npx tsx captures/request-type-build.ts my-type.json --out out/                 # compile (offline); refuses a bad spec
@@ -176,7 +176,7 @@ The paths are written at `@1.5.0`. The account's older forms bind `@1.1.0`/`@1.3
 - **Within one form, a field appears once.** Two inputs bound to the same custom field or provision are refused. Docusign's release note of 17 Oct 2025 says "A field can appear only once on a request form". `ContractValue` and `TotalValue` count as one field. The three Renewal properties count as three.
 - **Currency custom fields** are supported and proven. Fields Manager offers the type: the app's Agreement Desk bundle lists `Currency` among the components a request form can bind, and legacy holds one such field, `C_TotalFees_dHeqcK` ("Total fees"). Bind it with `{ "custom": "<Name>", "type": "Currency", "label": "<label in the account>" }` on a `currency` field. The compiler writes the live model's exact declaration: it was diffed byte-for-byte against the field read with `captures/recon-field-types.ts --dump`. Lab `zz-currency-cf` (legacy, 2026-10-25) passed all gates, including `--submit`: the answer was stored in the field. A currency answer in a Text field is still refused, because it fails at Submit.
 
-**A region** (a solution manifest's `region`, [SOLUTION-SPEC.md](SOLUTION-SPEC.md) *Region*): every currency field takes its currency, provision-bound ones too (`"bind": { "provision": "ContractValue" }, "currency": "eur"`), and every date its format (`"dateFormat": "dd_MM_yyyy"`); the solution check refuses a field that disagrees. Without one, a field shows USD and MM/DD/YYYY whatever its label says (the German bundle of 2026-11-30 showed "$1,800,000.00" under "Gesamtauftragswert in EUR"). Dropdown options of a shared custom field stay as the account has them (English); Create Request's own controls follow each person's Docusign language.
+**A region** (a solution manifest's `region`, SOLUTION-SPEC.md *Region*): every currency field takes its currency, provision-bound ones too (`"bind": { "provision": "ContractValue" }, "currency": "eur"`), and every date its format (`"dateFormat": "dd_MM_yyyy"`); the solution check refuses a field that disagrees. Without one, a field shows USD and MM/DD/YYYY whatever its label says (the German bundle of 2026-11-30 showed "$1,800,000.00" under "Gesamtauftragswert in EUR"). Dropdown options of a shared custom field stay as the account has them (English); Create Request's own controls follow each person's Docusign language.
 
 ## Rules
 

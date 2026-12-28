@@ -20,6 +20,13 @@ export function customerNameErrors(c, created, house) {
     const short = customerNames(c).at(-1);
     return [...new Set(bare.map((x) => `${x.kind} "${x.name}": the name does not carry the customer's name. Name it "${short} ${x.name}", or set "namePrefix": "${short} " in the manifest (it starts every name the bundle creates)`))];
 }
+/** A name the manifest's namePrefix starts twice ("Acme Freight Acme Freight Vendor Onboarding"): the spec's own name carried it already (plugin-review 2026-12-28). */
+export function doublePrefixErrors(created, namePrefix) {
+    const p = fold(namePrefix ?? '').trim();
+    if (!p)
+        return [];
+    return [...new Set(created.filter((x) => fold(x.name).startsWith(`${p} ${p}`) || fold(x.name).startsWith(`${p}${p}`)).map((x) => `${x.kind} "${x.name}": the name carries the prefix "${namePrefix.trim()}" twice. With "namePrefix", write the spec's name without it`))];
+}
 /** A name that ends as a copy does ("Vendor Review (2)", "… v2", "… - copy"): a rebuild keeps the name and replaces the earlier load. */
 export function copyNameErrors(created) {
     return [...new Set(created.filter((x) => /(?:\(\d+\)|[-–(]\s*copy\)?|\bcopy \d+|\bv\d+)\s*$/i.test(x.name.trim())).map((x) => `${x.kind} "${x.name}": the name ends like a copy. A rebuild keeps the same name. Tell the user that it replaces the earlier load: press Undo on that load in Demo Hydrator first`))];
@@ -134,8 +141,8 @@ export function rulesSection(skill) {
     const lines = [
         `- **Right skill.** ${right}`,
         `- **Customer and country.** Ask once for both when you do not have them.${solution ? ' The manifest always has `customer`, `tailoring` and `region`.' : ''}`,
-        '- **Names.** Every name you create starts with the customer\'s name. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.',
-        '- **People.** No real customer address and no real person\'s name, in recipients or sample data. Use roles, `presenter`, groups and the demo people.',
+        '- **Names.** Every name you create starts with the customer\'s name, once. Request statuses keep plain shared names. Ask for the names before you build, each with a default. A rebuild keeps the names and replaces the earlier load.',
+        '- **People.** No real customer address and no real person\'s name, in recipients or sample data. Use roles, `presenter`, groups and the demo people. A signer is never a group.',
         `- **Custom fields.** Reuse the library's and the account's fields. Before more than 3 new ones, list them and ask.${solution ? ' Write the yes in `approvedNewFields`.' : ''}`,
         '- **Language.** Forms and request types are in the documents\' language.',
         `- **Run record.** Start it with \`node scripts/run-record.mjs start <project>\`. Add each later request with \`node scripts/run-record.mjs ask <project> "<their words>"\`.${HANDOFF_RECORD(skill) ? ' Pass `--run <project>/run.json` to the hand-off.' : ''}`,
@@ -223,7 +230,10 @@ Without these keys, Demo Hydrator cannot check the documents for the wrong compa
 ## 3. Names
 
 - Every name you create starts with the customer's name: workflows, request types, web forms, templates, agents.
-  "Alderbrook Vendor MSA Review", not "Vendor MSA Review". In a manifest, \`"namePrefix": "Alderbrook "\` does it for all.
+  "Alderbrook Vendor MSA Review", not "Vendor MSA Review". In a manifest, \`"namePrefix": "Alderbrook "\` does it for all:
+  then write each name without it ("Vendor MSA Review"), or the item arrives as "Alderbrook Alderbrook …".
+- Request statuses are the exception. They are shared by the whole account (at most 30) and reused by name: use plain
+  names ("Legal Review", "Approved", "Not Approved"), never the customer's name. A status the account has is reused.
 - Before you build, show the names and ask: "I will name the workflow 'Alderbrook Vendor MSA Review' and the request
   type 'Alderbrook MSA Request'. Reply with other names, or I go on."
 - A rebuild in the same chat keeps every name and the same file name. Docusign adds "(2)" to a second item of

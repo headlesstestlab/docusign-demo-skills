@@ -130,7 +130,7 @@ export const nonUsRegion = (r) => !!r && (r.currency !== 'USD' || r.dateFormat !
 export const BUNDLE_AT = new Date('2026-10-21T00:00:00Z');
 const OWNER = { userId: '00000000-0000-0000-0000-000000000000', userName: 'Docusign screen gallery' };
 const APPS = { [SF_CONNECTOR]: 'Salesforce' };
-const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'approvedNewFields', 'integration', 'notBuildable', 'basedOnStory', 'customer', 'region', 'tailoring', 'language', 'papers'];
+const KEYS = ['id', 'name', 'description', 'namePrefix', 'labPrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'approvedNewFields', 'integration', 'notBuildable', 'basedOnStory', 'customer', 'region', 'tailoring', 'language', 'papers'];
 export const HOW = {
     agent: 'Agent Studio ▸ Create agent: fill it in from the build sheet (.md), then press Publish. A hand-made agent gets a new key. So after the workflow import, select it again in each Execute AI Agent step.',
     workflow: 'Agreements ▸ Workflows ▸ Create Workflow ▸ Import Workflow, then select the .zip. For each connected app it asks about, select the account\'s connection, then press Next. It lands as a draft: review every step, then press Review & Publish.',
@@ -337,7 +337,7 @@ function afterImportChecklist(def) {
 const allCompiled = (xs) => xs.flatMap((x) => [x, ...allCompiled([...(x.ifSteps ?? []), ...(x.elseSteps ?? []), ...(x.cases ?? []).flatMap((c) => c.steps ?? []), ...(x.defaultCase?.steps ?? []), ...(x.lanes ?? []).flatMap((l) => l.steps ?? [])])]);
 /** How a workflow is started and what a test run costs, by its start (acceptance runs 1 and 2: bugs 8, 9). */
 const RUN_NOTE = {
-    link: 'Started from its link (Workflows list ▸ Copy workflow URL), or by **Run Workflow** while signed in. Each open starts a run. The form can show a "real person" check (a puzzle) before its first page, from the link or from Run Workflow. An automated browser got it (acceptance 8), so you cannot script runs. Cancel test runs in the workflow\'s View Workflow Runs.',
+    link: 'Started from its link (Workflows list ▸ Copy workflow URL), or by **Run Workflow** while signed in. Each open starts a run. The form can show a "real person" check (a puzzle) before its first page, from the link or from Run Workflow. An automated browser gets it, so you cannot script runs. Cancel test runs in the workflow\'s View Workflow Runs.',
     manual: 'Started by **Run Workflow** in Docusign. Each start is a run; cancel test runs in the workflow\'s View Workflow Runs.',
     api: 'Started by the call under Integration notes; each call is a run. Cancel test runs in the workflow\'s View Workflow Runs.',
     request: 'Started when someone submits a request of its type in Agreement Desk (Requests ▸ Create Request ▸ the type). The run starts within about half a minute: check it in the workflow\'s View Workflow Runs.',
@@ -649,7 +649,9 @@ function compile(s, v, root, builtBy, caps = []) {
         used.set(`${kind}/${id}`, { dir: kind, id, spec });
         return spec;
     };
-    const pre = s.namePrefix ?? '';
+    const pre = `${s.labPrefix ?? ''}${s.namePrefix ?? ''}`;
+    // A skill build (it names its customer) keeps request statuses plain and shared; the library's own bundles and lab copies prefix them.
+    const statusPre = s.labPrefix ?? (s.customer && !/^ZZ\b/i.test(s.namePrefix ?? '') ? '' : s.namePrefix ?? '');
     const agentPre = agentPrefixOf(pre);
     const plan = planOf(s);
     const files = [];
@@ -758,7 +760,7 @@ function compile(s, v, root, builtBy, caps = []) {
         if (!v.templates?.[t])
             throw new Error(`${s.id}: the named template ${t} needs its account ids (account values "templates") — or carry it`);
     const values = {
-        agentKeys, owner: v.owner ?? OWNER, namePrefix: pre, servicesHost: s.environment === 'production' ? 'us.services.docusign.net' : DEMO_SERVICES_HOST,
+        agentKeys, owner: v.owner ?? OWNER, namePrefix: pre, statusPrefix: statusPre, servicesHost: s.environment === 'production' ? 'us.services.docusign.net' : DEMO_SERVICES_HOST,
         sharedTypes: Object.fromEntries((plan.sharedTypes ?? []).map((rt) => [rt, { typeId: `pending-${rt}`, formId: `pending-${rt}`, name: `${pre}${read('request-types', rt).name}` }])),
         existingStatuses: Object.fromEntries(Object.entries(v.statuses ?? {}).map(([name, id]) => [name, { id, name }])),
         ...(v.templates ? { existingTemplates: v.templates } : {}), ...(v.directory ? { directory: v.directory } : {}),
@@ -869,7 +871,7 @@ function compile(s, v, root, builtBy, caps = []) {
         const name = c.name ?? `${fs_.name} Config`;
         // A launch that names one of this bundle's clmWorkflows is that workflow (the bundle brings and publishes it).
         const own = c.launch && (s.clmWorkflows ?? []).map(refId).includes(c.launch) ? read('clm-workflows', c.launch) : undefined;
-        const launchName = own ? `${(s.namePrefix ?? '').replace(/·/g, '-')}${own.name}` : c.launch;
+        const launchName = own ? `${pre.replace(/·/g, '-')}${own.name}` : c.launch;
         add('CLM doc-gen configuration', name, HOW.clmDocgenConfig, [[`clm-docgen-config-${c.form}.md`, Buffer.from([`# CLM doc-gen configuration: ${name}`, '',
                     `- **Form:** ${fs_.name} (step before: CLM doc-gen form)`, `- **Template:** clm-docgen-form-${c.form}.docx, uploaded into the destination folder first`,
                     `- **Destination folder:** ${c.folder.path}`, `- **Launches:** ${launchName ? `the CLM workflow "${launchName}" (published)${own ? ' — this bundle\'s CLM workflow' : ''}` : 'nothing'}`, ''].join('\n'))]], [...(c.launch && !own ? [`The CLM workflow "${c.launch}" exists and is published before the configuration is saved.`] : []),
@@ -900,7 +902,7 @@ function compile(s, v, root, builtBy, caps = []) {
     for (const r of s.clmEforms ?? []) {
         const es = read('clm-eforms', refId(r));
         const own = es.workflow && (s.clmWorkflows ?? []).map(refId).includes(es.workflow) ? read('clm-workflows', es.workflow) : undefined;
-        const workflowName = own ? `${(s.namePrefix ?? '').replace(/·/g, '-')}${own.name}` : es.workflow;
+        const workflowName = own ? `${pre.replace(/·/g, '-')}${own.name}` : es.workflow;
         const c = compileEform(es, { ids: v.clmAttributeIds ?? {} });
         const html = `eforms/${es.id}.html`;
         const sheet = `eforms/${es.id}.md`;
@@ -1125,7 +1127,7 @@ function resolved(s, steps, wfs, specs, files, accountBound, { agreementSearch, 
         prerequisites,
         gaps: s.gaps ?? [],
         ...(compileWarnings.length ? { warnings: compileWarnings } : {}),
-        ...(() => { const all = [...integrationNotes(specs, s.namePrefix ?? ''), ...(s.integration ?? [])]; return all.length ? { integration: all } : {}; })(),
+        ...(() => { const all = [...integrationNotes(specs, `${s.labPrefix ?? ''}${s.namePrefix ?? ''}`), ...(s.integration ?? [])]; return all.length ? { integration: all } : {}; })(),
         ...(s.notBuildable ? { notBuildable: s.notBuildable } : {}),
     };
 }
@@ -1297,7 +1299,7 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
         L.push(`### ${st.n}. ${st.kind}: ${st.name}`, '', `- **File:** ${st.files.map((f) => `\`${f}\``).join(', ')}`, `- **Upload:** ${st.how} [Upload guide, with screens](${UPLOAD_GUIDES}#${GUIDE_ANCHOR[st.kind]})`, ...st.notes.map((x) => `- ${x}`), '');
         const mine = placeholders.filter((c) => c.text.includes(`the workflow "${st.name}"`));
         if (st.after?.length || mine.length) {
-            L.push('**Then, in the imported draft (before publishing), in this order.** Do these after an import by hand. Demo Hydrator\'s Load what Claude made does them itself (Test 5, 2026-12-04).', '');
+            L.push('**Then, in the imported draft (before publishing), in this order.** Do these after an import by hand. Demo Hydrator\'s Load what Claude made does them itself.', '');
             st.after?.forEach((x, k) => L.push(`${k + 1}. ${x}`));
             mine.forEach((c, k) => L.push(`${(st.after?.length ?? 0) + k + 1}. ${stop(c.text)}. ${stop(c.how).replace(/^./, (x) => x.toUpperCase())}.`));
             L.push('');

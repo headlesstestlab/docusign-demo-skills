@@ -1,7 +1,7 @@
 {
   "id": "fontara-generated-msa-approval",
   "name": "Generated MSA Approval",
-  "description": "Launched by the Fontara Master Services Agreement document generation configuration: files the attributes (Agreement Profile: Master Service Agreement, Sales, the Fontara entity, the customer, the currency; Contract Process: Draft, the agreement number), renames the document '<customer> Master Services Agreement <number>.docx' and moves it to Contracts/Sales, then runs the Escalation-matrix approvals (the child workflow Escalation matrix approvals), negotiation (with Terms changed: route again) and signature as Contract Request to Execution. The customer signs first, then Fontara's signer. A step that fails ends the run as Failed and CLM emails the person who started it. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Customer Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Master Service Agreement, Party, Effective, Expiration = effective + initial term − 1 day, Value = Total Contract Value, Payment Duration, Renewal Term 12 months, Termination and Renewal Notice 90 days: the MSA's standard renewal clause), cancel the check-out, and Update Document Keywords writes a one-line summary as the document's Description. A failing step goes on to naming the document.",
+  "description": "Launched by the Master Services Agreement document generation configuration: files the attributes (Agreement Profile: Master Service Agreement, Sales, our entity, the customer; Contract Process: Draft, the agreement number), renames the document '<customer> Master Services Agreement <number>.docx' and moves it to Contracts/Sales/<counterparty> (made if missing; Document Generation saves it in Contracts/Sales), then runs the Escalation-matrix approvals (the child workflow Escalation matrix approvals), negotiation (with Terms changed: route again) and signature as Contract Request to Execution. The customer signs first, then our signer. A step that fails ends the run as Failed and CLM emails the person who started it. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Customer Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Master Service Agreement, Party, Effective, Expiration = effective + initial term − 1 day, Value = annual fee × initial term (worked out here), Payment Duration, Renewal Term 12 months, Termination and Renewal Notice 90 days: the MSA's standard renewal clause), cancel the check-out, and Update Document Keywords writes a one-line summary as the document's Description. A failing step goes on to naming the document.",
   "variables": [
     {
       "name": "DealValue",
@@ -15,6 +15,8 @@
     "Verdict",
     "CoveredByDPA",
     "TouchesData",
+    "CustomerName",
+    "CustomerAddress",
     "SignerEmail",
     "SignerName",
     "CompanySignerEmail",
@@ -48,7 +50,9 @@
       "name": "FillClmVersion",
       "type": "text",
       "description": "3"
-    }
+    },
+    "PartyName",
+    "OurEntity"
   ],
   "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Customer_Legal_Name/><Legal_Entity/><Agreement_Number/><Total_Contract_Value/><Payment_Terms_Days/><Covered_by_an_Existing_DPA/><Triage_Verdict/><Side/><Customer_Signer_Name/><Customer_Signer_Email/><Company_Signer_Name/><Company_Signer_Email/></TemplateFieldData></Params>",
   "taskGroupsByName": true,
@@ -59,16 +63,40 @@
       "kind": "setVariable",
       "set": {
         "Side": "<%#XmlVariables.Params.TemplateFieldData.Side%>",
-        "DealValue": "<%#XmlVariables.Params.TemplateFieldData.Total_Contract_Value%>",
+        "DealValue": {
+          "code": "Func<string, decimal> n = (k) => Convert.ToDecimal(Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Replace(\",\", \"\")); return Math.Round(n(\"Annual_Fee\") * n(\"Initial_Term_in_Months\") / 12).ToString(\"0\");"
+        },
         "PayDays": "<%#XmlVariables.Params.TemplateFieldData.Payment_Terms_Days%>",
         "Verdict": "<%#XmlVariables.Params.TemplateFieldData.Triage_Verdict%>",
         "CoveredByDPA": "<%#XmlVariables.Params.TemplateFieldData.Covered_by_an_Existing_DPA%>",
         "TouchesData": "No",
-        "SignerEmail": "<%#XmlVariables.Params.TemplateFieldData.Customer_Signer_Email%>",
-        "SignerName": "<%#XmlVariables.Params.TemplateFieldData.Customer_Signer_Name%>",
-        "CompanySignerEmail": "<%#XmlVariables.Params.TemplateFieldData.Company_Signer_Email%>",
-        "CompanySignerName": "<%#XmlVariables.Params.TemplateFieldData.Company_Signer_Name%>",
-        "Title": "<%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%> Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>"
+        "CustomerName": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Customer_Legal_Name\", \"Pick_the_Customer_Container.Customer_Legal_Name\", \"New_Customer.Customer_Legal_Name\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "CustomerAddress": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Customer_Address\", \"Pick_the_Customer_Container.Customer_Address\", \"New_Customer.Customer_Address\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "SignerEmail": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Customer_Signer_Email\", \"Pick_the_Customer_Container.Customer_Signer_Email\", \"New_Customer.Customer_Signer_Email\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "SignerName": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Customer_Signer_Name\", \"Pick_the_Customer_Container.Customer_Signer_Name\", \"New_Customer.Customer_Signer_Name\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "CompanySignerEmail": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Company_Signer_Email\", \"Pick_Our_Entity_Container.Company_Signer_Email\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "CompanySignerName": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Company_Signer_Name\", \"Pick_Our_Entity_Container.Company_Signer_Name\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "Title": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nvar name = \"\";\nforeach (var k in new[] { \"Customer_Legal_Name\", \"Pick_the_Customer_Container.Customer_Legal_Name\", \"New_Customer.Customer_Legal_Name\" }) { name = g(k); if (name != \"\") break; }\nreturn name + \" Master Services Agreement \" + g(\"Agreement_Number\");"
+        },
+        "PartyName": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Pick_the_Customer_Container.Customer_Name\", \"Customer_Legal_Name\", \"Pick_the_Customer_Container.Customer_Legal_Name\", \"New_Customer.Customer_Legal_Name\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "OurEntity": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Legal_Entity\", \"Pick_Our_Entity_Container.Legal_Entity\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        }
       },
       "next": "profile"
     },
@@ -91,15 +119,11 @@
         },
         {
           "attribute": "Agreement Profile.Legal Entity",
-          "value": "<%#XmlVariables.Params.TemplateFieldData.Legal_Entity%>"
+          "value": "<%#Variable.OurEntity%>"
         },
         {
           "attribute": "Agreement Profile.Counterparty",
-          "value": "<%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%>"
-        },
-        {
-          "attribute": "Agreement Profile.Currency",
-          "value": "<%#XmlVariables.Params.TemplateFieldData.Currency%>"
+          "value": "<%#Variable.CustomerName%>"
         },
         {
           "attribute": "Contract Process.Contract Number",
@@ -129,7 +153,7 @@
         "AgreementEnd": {
           "code": "var start = DateTime.Parse(Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.Effective_Date_unformatted\")).Substring(0, 10)); return start.AddMonths(Convert.ToInt32(Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.Initial_Term_in_Months_unformatted\")))).AddDays(-1).ToString(\"yyyy-MM-dd\");"
         },
-        "Summary": "Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>: <%#XmlVariables.Params.TemplateFieldData.Legal_Entity%> with <%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%>, <%#XmlVariables.Params.TemplateFieldData.Initial_Term_in_Months%>-month initial term from <%#XmlVariables.Params.TemplateFieldData.Effective_Date%>, annual fee <%#XmlVariables.Params.TemplateFieldData.Currency%> <%#XmlVariables.Params.TemplateFieldData.Annual_Fee%>, total <%#XmlVariables.Params.TemplateFieldData.Currency%> <%#XmlVariables.Params.TemplateFieldData.Total_Contract_Value%>, Net <%#XmlVariables.Params.TemplateFieldData.Payment_Terms_Days%>; renews for 12 months unless either party gives 90 days' notice"
+        "Summary": "Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>: <%#Variable.OurEntity%> with <%#Variable.CustomerName%>, <%#XmlVariables.Params.TemplateFieldData.Initial_Term_in_Months%>-month initial term from <%#XmlVariables.Params.TemplateFieldData.Effective_Date%>, annual fee <%#XmlVariables.Params.TemplateFieldData.Currency%> <%#XmlVariables.Params.TemplateFieldData.Annual_Fee%>, total <%#XmlVariables.Params.TemplateFieldData.Currency%> <%#Variable.DealValue%>, Net <%#XmlVariables.Params.TemplateFieldData.Payment_Terms_Days%>; renews for 12 months unless either party gives 90 days' notice"
       },
       "next": "stdParty"
     },
@@ -137,7 +161,7 @@
       "id": "stdParty",
       "name": "Find the party",
       "kind": "findParty",
-      "partyName": "<%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%>",
+      "partyName": "<%#Variable.PartyName%>",
       "output": "Party",
       "on": {
         "match": "stdLock",
@@ -149,7 +173,7 @@
       "id": "stdAddParty",
       "name": "Add the party",
       "kind": "addParty",
-      "partyName": "<%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%>",
+      "partyName": "<%#Variable.PartyName%>",
       "output": "Party",
       "on": {
         "success": "stdLock",
@@ -175,7 +199,7 @@
         "documentType": "Master Service Agreement",
         "effectiveDate": "<%#Variable.AgreementStart%>",
         "expirationDate": "<%#Variable.AgreementEnd%>",
-        "totalContractValue": "<%#XmlVariables.Params.TemplateFieldData.Total_Contract_Value_unformatted%>",
+        "totalContractValue": "<%#Variable.DealValue%>",
         "paymentDurationCount": "<%#XmlVariables.Params.TemplateFieldData.Payment_Terms_Days%>",
         "paymentDurationUnit": "Days",
         "renewalTermCount": "12",
@@ -218,18 +242,20 @@
       "id": "rename",
       "name": "Name the document",
       "kind": "renameDocument",
-      "newName": "<%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%> Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>.docx",
+      "newName": "<%#Variable.CustomerName%> Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>.docx",
       "on": {
         "success": "fileFolder"
       }
     },
     {
       "id": "fileFolder",
-      "name": "Find the department folder",
-      "kind": "findFolder",
-      "folder": {
+      "name": "The counterparty folder",
+      "kind": "createFolder",
+      "folderName": "<%#Variable.CustomerName%>",
+      "parent": {
         "path": "/Contracts/Sales"
       },
+      "reuse": true,
       "output": "FilingFolder",
       "on": {
         "success": "file",
@@ -238,7 +264,7 @@
     },
     {
       "id": "file",
-      "name": "File it in the department folder",
+      "name": "File it in the counterparty folder",
       "kind": "copyOrMoveDocument",
       "action": "move",
       "folder": {
@@ -342,7 +368,7 @@
       "assignee": {
         "taskGroup": "Deal Desk"
       },
-      "displayName": "Negotiate: <%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%> Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>",
+      "displayName": "Negotiate: <%#Variable.CustomerName%> Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>",
       "stage": "Negotiation",
       "subject": "Negotiate or send for signature",
       "instructions": "Apply the counterparty's redline from the clause library's approved alternatives (Edit the contract). If the redline changes a term the Escalation matrix routes on, choose Terms changed: route again. Send it for signature when both sides agree.",
@@ -389,10 +415,10 @@
         "Value now over $1M",
         "Payment terms now Net 90",
         "New personal data no DPA covers",
-        "Vendor will now touch Fontara systems or data"
+        "Vendor will now touch our systems or data"
       ],
       "output": "Changed",
-      "displayName": "Route again: <%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%> Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>",
+      "displayName": "Route again: <%#Variable.CustomerName%> Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>",
       "stage": "Negotiation",
       "subject": "Which term did the redline change?",
       "instructions": "Pick the term the counterparty's redline changed. The contract goes back through the Escalation matrix's approvals with it.",
@@ -434,7 +460,7 @@
         "TouchesData": {
           "map": "Changed",
           "cases": {
-            "Vendor will now touch Fontara systems or data": "Yes"
+            "Vendor will now touch our systems or data": "Yes"
           }
         }
       },
@@ -479,7 +505,7 @@
           }
         }
       ],
-      "subject": "Please sign: <%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%> Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>",
+      "subject": "Please sign: <%#Variable.CustomerName%> Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>",
       "message": "We have approved this agreement. Please sign it.",
       "instructions": "The customer signs first, then our signer (signing authority from the Escalation matrix). The person who started the request checks both and send.",
       "stage": "Signature",

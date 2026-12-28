@@ -5,10 +5,10 @@
 # CLM eForm spec
 
 `src/clm-eform-spec.ts` compiles an eForm spec (JSON) into the HTML of a classic CLM eForm, to paste into the
-designer's HTML box. A solution manifest names it in `clmEforms` ([SOLUTION-SPEC.md](SOLUTION-SPEC.md)); the bundle
+designer's HTML box. A solution manifest names it in `clmEforms` (SOLUTION-SPEC.md); the bundle
 carries `eforms/<id>.html` and its steps `eforms/<id>.md`. Library specs: `assets/clm-eforms/specs/` (the five Fontara
 forms, each checked against the HTML saved in the account: `assets/clm-eforms/live/`, `scripts/clm-eform-verify.ts`).
-The product facts are in [CLM-EFORMS-GUIDE.md](CLM-EFORMS-GUIDE.md) and [CLM-EFORMS-HTML.md](CLM-EFORMS-HTML.md).
+The product facts are in CLM-EFORMS-GUIDE.md and CLM-EFORMS-HTML.md.
 
 ## Top level
 

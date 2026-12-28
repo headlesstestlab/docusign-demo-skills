@@ -1,7 +1,8 @@
 {
   "id": "fontara-platform-order-form",
   "name": "Platform Order Form",
-  "description": "Fontara's order form for platform seats under an existing master agreement (sell side): customer, contracting entity, seats, price, term, payment terms, an optional dated one-time implementation fee and customer termination for convenience, and signers. The routing answers (total value, payment terms, DPA) feed the Contract Request to Execution approvals.",
+  "description": "Drafts an order form for platform seats under a master agreement.",
+  "notes": "Fontara's order form for platform seats under an existing master agreement (sell side): customer, contracting entity, seats, price, term, payment terms, an optional dated one-time implementation fee and customer termination for convenience, and signers. The routing answers (total value, payment terms, DPA) feed the Contract Request to Execution approvals.",
   "fields": [
     {
       "kind": "heading",
@@ -23,6 +24,11 @@
       "show": "Customer Legal Name",
       "required": true,
       "columns": [
+        {
+          "label": "Customer Name",
+          "column": "Counterparty_Name",
+          "hidden": true
+        },
         {
           "label": "Customer Legal Name",
           "column": "Counterparty_Legal_Name"
@@ -97,7 +103,8 @@
         "Fontara Europe Ltd",
         "Fontara GmbH"
       ],
-      "required": true
+      "required": true,
+      "default": "Fontara, Inc."
     },
     {
       "kind": "heading",
@@ -122,13 +129,8 @@
     {
       "kind": "number",
       "label": "Term in Months",
-      "required": true
-    },
-    {
-      "kind": "number",
-      "label": "Total Order Value",
       "required": true,
-      "help": "Users x price x term. Over 1,000,000 goes to the VP of Sales and the CFO."
+      "default": "36"
     },
     {
       "kind": "dropdown",
@@ -138,7 +140,8 @@
         "GBP",
         "EUR"
       ],
-      "required": true
+      "required": true,
+      "default": "USD"
     },
     {
       "kind": "dropdown",
@@ -150,7 +153,8 @@
         "90"
       ],
       "required": true,
-      "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director."
+      "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director.",
+      "default": "30"
     },
     {
       "kind": "date",
@@ -165,7 +169,8 @@
         "Yes",
         "No"
       ],
-      "required": true
+      "required": true,
+      "default": "No"
     },
     {
       "kind": "text",
@@ -241,73 +246,7 @@
       "required": true
     }
   ],
-  "template": [
-    "PLATFORM ORDER FORM {{Order Number}}",
-    "This Order Form is entered into by {{Legal Entity}} (\"Fontara\") and {{Customer Legal Name}}, {{Customer Address}} (\"Customer\"), under the {{Master Agreement}} (the \"Agreement\"). Terms not defined here have the meanings given in the Agreement.",
-    "1. Subscription. Fontara grants Customer access to the Fontara platform for {{Users}} named users for {{Term in Months}} months from {{Order Effective Date}} (the \"Subscription Term\").",
-    "2. Fees. The fee is {{Currency}} {{Price per User per Month}} per user per month, {{Currency}} {{Total Order Value}} for the Subscription Term, invoiced annually in advance.",
-    "3. Payment. Each invoice is payable {{Payment Terms Days}} days from the invoice date. Undisputed amounts more than 30 days overdue accrue interest at 1% per month.",
-    "4. Additional users. If Customer's active users exceed the number above for three consecutive months, Customer will place an order for the higher quantity at the same price per user.",
-    {
-      "text": "5. Data protection. Fontara will process Customer Personal Data only under a Data Processing Addendum signed by the parties before any Customer Personal Data is processed under this Order Form.",
-      "when": {
-        "field": "Covered by an Existing DPA",
-        "is": "No"
-      }
-    },
-    {
-      "text": "5. Data protection. Fontara processes Customer Personal Data under the Data Processing Addendum the parties have already signed.",
-      "when": {
-        "field": "Covered by an Existing DPA",
-        "is": "Yes"
-      }
-    },
-    {
-      "text": "6. Governing law. This Order Form is governed by the law that governs the Agreement.",
-      "when": {
-        "field": "Legal Entity",
-        "is": "Fontara, Inc."
-      }
-    },
-    {
-      "text": "6. Data location. Customer Data is stored and processed in the European Union, and the Agreement's data protection terms apply under the GDPR. This Order Form is governed by the laws of Ireland.",
-      "when": {
-        "field": "Legal Entity",
-        "is": "Fontara Europe Ltd"
-      }
-    },
-    {
-      "text": "6. Governing law. This Order Form is governed by the laws of England and Wales.",
-      "when": {
-        "field": "Legal Entity",
-        "is": "Fontara UK Ltd"
-      }
-    },
-    {
-      "text": "6. Data location. Customer Data is stored and processed in the European Union, and the Agreement's data protection terms apply under the GDPR. This Order Form is governed by the laws of the Federal Republic of Germany, and the courts of Munich have exclusive jurisdiction.",
-      "when": {
-        "field": "Legal Entity",
-        "is": "Fontara GmbH"
-      }
-    },
-    "7. Order of precedence. This Order Form is subject to the Agreement. If they conflict, this Order Form governs for the subscription it describes.",
-    {
-      "text": "8. One-Time Implementation Fee. Customer will pay Fontara a one-time implementation fee of {{Currency}} {{Implementation Fee}}, due on {{Implementation Fee Due Date}}, for onboarding the users above. This fee is payable once and is separate from the recurring subscription fees in section 2.",
-      "when": {
-        "field": "One-Time Implementation Fee",
-        "is": "Yes"
-      }
-    },
-    {
-      "text": "9. Termination for Convenience — Notice. Customer may terminate this Order Form for convenience by giving Fontara 90 days' written notice before the end of the Subscription Term.",
-      "when": {
-        "field": "Customer Termination for Convenience",
-        "is": "Yes"
-      }
-    },
-    "Signed for {{Customer Legal Name}}: {{Customer Signer Name}}",
-    "Signed for {{Legal Entity}}: {{Company Signer Name}}"
-  ],
+  "paper": "fontara-platform-order-form",
   "sample": {
     "Master Agreement": "ClimbTech Financial Platform MSA",
     "Legal Entity": "Fontara, Inc.",
@@ -315,7 +254,6 @@
     "Users": "1380",
     "Price per User per Month": "12.50",
     "Term in Months": "12",
-    "Total Order Value": "207000",
     "Currency": "USD",
     "Payment Terms Days": "45",
     "Order Effective Date": "12/04/2026",

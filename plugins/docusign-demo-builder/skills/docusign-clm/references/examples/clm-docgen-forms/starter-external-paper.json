@@ -3,7 +3,8 @@
   "name": "External paper",
   "upload": true,
   "aiDetection": false,
-  "description": "Company-neutral intake of the counterparty's own paper (CLM site starter): an UPLOAD configuration like Docusign's own Contract - UPLOAD (CLM 194506) — the person uploads their document in the Doc Launcher's second step, with supporting documents; the same party, term and record fields as Internal paper. Launches 'Generated draft review', which reads the same form fields (v7: the term fields are optional, and the hidden Read With AI = Yes makes the workflow run Use AI Data Insights on the uploaded paper and fill what the form left empty: effective and expiration dates, renewal term and notice, total value): files the attributes and dates, names it '<counterparty> Their Paper.docx' in In negotiation/<counterparty>, and Legal reviews it (approved → In Negotiation). The agent-routed third-party review (agents-in-clm) can take over as its launch workflow when it ships.",
+  "description": "Takes in the counterparty's own paper for review.",
+  "notes": "Company-neutral intake of the counterparty's own paper (CLM site starter): an UPLOAD configuration like Docusign's own Contract - UPLOAD (CLM 194506) — the person uploads their document in the Doc Launcher's second step, with supporting documents; the same party, term and record fields as Internal paper. Launches 'Generated draft review', which reads the same form fields (v7: the term fields are optional, and the hidden Read With AI = Yes makes the workflow run Use AI Data Insights on the uploaded paper and fill what the form left empty: effective and expiration dates, renewal term and notice, total value): files the attributes and dates, names it '<counterparty> Their Paper.docx' in Contracts/<Business Unit, else Line of Business>/<counterparty> (v13; In negotiation/<counterparty> before), and Legal reviews it (approved → In Negotiation). The agent-routed third-party review (agents-in-clm) can take over as its launch workflow when it ships.",
   "fields": [
     {
       "kind": "heading",
@@ -273,7 +274,8 @@
         }
       ],
       "help": "Leave it blank and AI reads it from their paper after you submit.",
-      "ai": true
+      "ai": true,
+      "default": "36"
     },
     {
       "kind": "number",
@@ -331,7 +333,7 @@
       "kind": "text",
       "label": "Filing Folder",
       "hidden": true,
-      "default": "In negotiation"
+      "default": "Contracts"
     },
     {
       "kind": "heading",
