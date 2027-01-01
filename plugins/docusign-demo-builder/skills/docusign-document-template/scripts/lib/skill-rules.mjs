@@ -265,6 +265,8 @@ Before a build adds **more than 3 new fields**, stop and ask, with the list:
 
 Write the fields the user approved in the manifest: \`"approvedNewFields": ["C_AlderbrookVendorTier", …]\`.
 The compile refuses more than 3 new fields that are not listed there.
+When the compile names a library field that may hold a new one, bind that field. If yours means something else, tell
+the user why and list yours in \`approvedNewFields\` too: the warning then stops.
 
 The compile prints FOOTPRINT lines, and the README has "What stays on your account". Give the user these
 numbers: the new custom fields, the request statuses against the limit of 30, and each workflow's size as a

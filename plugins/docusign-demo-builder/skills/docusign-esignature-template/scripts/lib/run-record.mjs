@@ -32,9 +32,10 @@ export function runRecordProblems(x, now = new Date()) {
     time('endedAt');
     // A guessed start (12-04: "2026-12-03T00:00:00Z" for a run begun 2026-12-04T07:35Z) makes the run's length meaningless.
     const started = Date.parse(r.startedAt);
-    // Midnight to the second is a typed day, not a clock reading (review of real builds: "…T00:00:00Z" passed the check above).
-    const typed = typeof r.startedAt === 'string' && /T00:00(?::00(?:\.0+)?)?(?:Z|[+-]00:?00)?$/.test(r.startedAt);
-    if (started > now.getTime() + 5 * 60_000 || now.getTime() - started > 24 * 3600_000 || typed)
+    // A whole hour to the second is a typed time, not a clock reading ("…T00:00:00Z", "2026-12-13T23:00:00Z"). A start days
+    // before the compile is not: a chat goes on for days (SC runs 12-10 to 12-30: 8 clock-read starts 2 to 13 days back).
+    const typed = typeof r.startedAt === 'string' && /T\d\d:00(?::00(?:\.0+)?)?(?:Z|[+-]\d\d:?\d\d)?$/.test(r.startedAt);
+    if (started > now.getTime() + 5 * 60_000 || typed)
         out.push('startedAt is when the run began, read from the clock, not a guessed day: `node scripts/run-record.mjs start <project>` writes it');
     if (Date.parse(r.endedAt) < started)
         out.push('endedAt is before startedAt: leave endedAt empty, the compile writes it');

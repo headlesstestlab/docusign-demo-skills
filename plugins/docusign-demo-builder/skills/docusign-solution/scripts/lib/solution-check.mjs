@@ -230,7 +230,7 @@ export function checkSolution(s, o) {
         r.warnings.push(w);
     for (const w of tailoredNewFields(s, r.bundle.solution.customFields, libraryRequestTypes()))
         r.warnings.push(w);
-    for (const w of libraryFieldsToReuse(r.bundle.specs.filter((u) => u.dir === SPEC_DIRS['request-type']).map((u) => u.spec), libraryRequestTypes()))
+    for (const w of libraryFieldsToReuse(r.bundle.specs.filter((u) => u.dir === SPEC_DIRS['request-type']).map((u) => u.spec), libraryRequestTypes(), s.approvedNewFields))
         r.warnings.push(w);
     if (r.bundle.solution.customFields.length)
         r.warnings.push(`the imports create or update ${r.bundle.solution.customFields.length} account custom field(s), permanently: ${r.bundle.solution.customFields.join(', ')}`);
@@ -317,10 +317,10 @@ export function customFieldLabelClashes(specs, library) {
  * A new custom field (not the library's) that a library field of the same type could hold: each new one is added for good to
  * every account that loads the bundle, so the check names the library fields to reuse (skills-loop round 12: an event
  * request created 12 new fields, among them C_EventTotalAmount beside the library's C_IntakeContractAmount). Dropdowns are
- * left out: a library dropdown's options are fixed. Dates, numbers and currency list every library field of the type (a
- * few); text fields those whose label shares a word.
+ * left out: a library dropdown's options are fixed. A fit has the field's type and a word of its label (a type alone
+ * named every Number field for "Amend Sequence", SC runs 12-14). A field the user approved (`approvedNewFields`) is theirs.
  */
-export function libraryFieldsToReuse(specs, library) {
+export function libraryFieldsToReuse(specs, library, approved = []) {
     const lib = new Map();
     for (const s of library)
         for (const f of buildRequestType(s).customFields)
@@ -330,10 +330,10 @@ export function libraryFieldsToReuse(specs, library) {
     const out = [];
     for (const s of specs)
         for (const f of buildRequestType(s).customFields) {
-            if (lib.has(f.name) || f.type === 'Dropdown')
+            if (lib.has(f.name) || f.type === 'Dropdown' || approved.includes(f.name))
                 continue;
             const mine = words(f.label);
-            const fits = [...lib].filter(([, l]) => l.type === f.type && (f.type !== 'Text' || [...words(l.label)].some((w) => mine.has(w))));
+            const fits = [...lib].filter(([, l]) => l.type === f.type && [...words(l.label)].some((w) => mine.has(w)));
             if (fits.length)
                 out.push(`request-types/${s.id}: ${f.name} "${f.label}" (${f.type}) is a new account field for good; the library's ${fits.map(([n, l]) => `${n} "${l.label}"`).join(', ')} may hold it: bind that name with its library label (the question's own label can say anything), or tell the user why a new field`);
         }
