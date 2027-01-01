@@ -20,6 +20,7 @@ import { DEMO_SERVICES_HOST, STARTER_ROLE, setSpecRoot, triggerKind } from './wo
 import { agentUsesObligations, preflightNeeds, SALESFORCE_REFRESH } from './deploy-preflight.mjs';
 import { CAPABILITIES, compileAgent, instructionsOf } from './agent-spec.mjs';
 import { buildRequestType, requestTypeZip } from './request-type-spec.mjs';
+import { carriedSamples } from './request-samples.mjs';
 import { buildWebformConfig, CURRENCY_CODES } from './webform-spec.mjs';
 import { buildDocumentTemplate, documentTemplateBulkCsv, documentTemplateZip, SF_CONNECTOR } from './document-template-spec.mjs';
 import { buildEsignTemplate, compileEsignTemplate, esignPdfPath, setEsignRoots } from './esign-template-spec.mjs';
@@ -940,9 +941,11 @@ function compile(s, v, root, builtBy, caps = []) {
     const papers = carriedPapers(s, esignDirs[0]);
     if (papers.entries.length)
         solution.papers = papers.entries;
+    // Sample requests for the request types (feedback #200): Demo Hydrator makes them on the account after the load.
+    const samples = carriedSamples(esignDirs, [...used.values()].filter((u) => u.dir === 'request-types').map((u) => u.spec));
     const readme = renderReadme(s, solution, steps, builtBy, unprovenUses([...used.values()], caps));
     const anchors = new Set([...steps.map((x) => GUIDE_ANCHOR[x.kind]), ...(derived.some((w) => w.statuses.created.length) ? ['request-statuses'] : []), ...[...readme.matchAll(/guides\/UPLOAD-GUIDES\.md#([a-z0-9-]+)/g)].map((m) => m[1])]);
-    const all = [{ path: 'README.md', data: Buffer.from(readme) }, { path: 'solution.json', data: json(solution) }, ...files, ...papers.files, ...bundleGuides(anchors)];
+    const all = [{ path: 'README.md', data: Buffer.from(readme) }, { path: 'solution.json', data: json(solution) }, ...files, ...papers.files, ...samples, ...bundleGuides(anchors)];
     return { id: s.id, files: all, steps, solution, readme, zip: makeZip(all.map((f) => ({ path: `${s.id}/${f.path}`, data: f.data })), BUNDLE_AT), workflows: wfFiles, specs: [...used.values()] };
 }
 /** More new permanent custom fields than this, and the skills' compile asks for the user's yes (`approvedNewFields`). */

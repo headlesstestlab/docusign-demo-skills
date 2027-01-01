@@ -20,7 +20,7 @@ Each is a real prompt's answer in `references/examples/<id>/` (`prompt.json` is 
 | example | what it shows |
 |---|---|
 | `sales-mutual-nda-web-form` | web form → workflow → library document template → sign: the simplest whole flow |
-| `fin-credit-application` | Agreement Desk request + approvals, a request type two workflows share (the shared tail), approvers as user and group placeholders the README names |
+| `fin-credit-application` | Agreement Desk request + approvals, a request type two workflows share (the shared tail), approvers as user and group placeholders the README names, 5 sample requests (request-types/samples/) |
 | `sales-nda-salesforce-opportunity` | Salesforce start: the document filled from the record, the record updated at the end |
 | `ai-risk-scoring-routing` | an AI agent in a request workflow, approvals routed on its score |
 | `legal-litigation-settlement` | a NEW eSignature template (inline document, printed to PDF), ID Verification, parallel signers |

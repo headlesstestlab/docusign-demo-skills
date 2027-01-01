@@ -2,7 +2,7 @@
 name: docusign-request-type
 description: Builds Docusign Agreement Desk request types - the entries in Create Request's picker with the intake form a requester fills in - as an importable .zip, with fields stored to agreement fields or the account's custom fields and show/hide rules, with optional import in the user's signed-in browser. Use it when someone wants only the intake side of Agreement Desk - a request type, intake form, legal front door, request catalogue, or requests that arrive by email - for NDAs, contracts, legal questions, purchases or policy exceptions. Not when the request must also be handled automatically (route, approve, generate, send) or needs a workflow - use docusign-solution; for CLM eForms use docusign-clm.
 metadata:
-  version: "v2027.01.01"
+  version: "v2027.01.01.2"
 ---
 
 # Docusign request type builder
@@ -113,7 +113,16 @@ node <skill-dir>/scripts/compile.mjs a.spec.json b.spec.json c.spec.json --name 
 - **ERROR** means nothing was written; fix the spec.
 - Pass the **WARNING** about custom fields on to the user, with the list.
 
-### 4. Deliver
+### 4. Make sample requests
+Make 5 sample requests for each type (up to 10 when the user asks for more), with a mix of statuses: 2 early
+(Draft or In Progress), 1 Pending Approval, 1 Approved / Ready to finalize, 1 Completed or Cancelled. Write them in
+`samples/<type-id>.json` beside the specs: `{ "type": "<the spec's name>", "requests": [{ "title", "values": {
+"<the form's label>": value }, "walk": ["Draft", …], "dueInDays"?, "notes"? }] }`. Give the values of the customer's
+story: an option from the list, dates as YYYY-MM-DD, numbers as numbers, every required field, a title of its own each
+(`references/spec-format.md`, Sample requests). Compile again: it checks each request against the form. Pass the
+`samples` folder to the hand-off too, and Demo Hydrator's Load what Claude made creates them on the account.
+
+### 5. Deliver
 Hand over the `.zip` files as the hand-off (below) says. Summarise each type: its fields, what each is stored
 as, its rules, and the custom fields the package creates. Then give these upload steps:
 1. In Docusign: **Requests ▸ Settings ▸ Request types ▸ Import**, then choose the `.zip`. Import one
@@ -126,7 +135,7 @@ as, its rules, and the custom fields the package creates. Then give these upload
 
 Read `references/gotchas.md` for the rest.
 
-### 5. Optional: import it for them
+### 6. Optional: import it for them
 Do this only if the user asks, and only with their explicit OK for this specific package, after
 repeating the custom-field warning. Follow `references/live-upload.md`. It uses their own signed-in
 browser, never their credentials, and never submits a request.
@@ -137,7 +146,7 @@ Do this every time you finish, without being asked: the user must never have to 
 Word each line the user reads (this block, a question, an error) as `references/writing.md` says.
 
 1. **Name it** `<customer>-<intake>-request-type.zip` (lowercase words and hyphens, for example `acme-nda-request-request-type.zip`). Never a bare name such as `bundle.zip`.
-2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<intake>-request-type.zip --customer '{"name":"Acme"}' --run <project>/run.json --country <ISO> [--language <name>] [--approved-fields C_A,C_B] <files>` with each request type .zip the compile wrote and its spec. In Cowork,
+2. **Make the .zip.** Run `node <skill-dir>/scripts/handoff.mjs --name <customer>-<intake>-request-type.zip --customer '{"name":"Acme"}' --run <project>/run.json --country <ISO> [--language <name>] [--approved-fields C_A,C_B] <files>` with each request type .zip the compile wrote, its spec and the `samples` folder. In Cowork,
    add `--to <folder>` for the folder the user selected.
    `--customer` is the customer answer as JSON: `{ "name", "legalName"?, "shortNames"?: [], "domain"? }`. Only name is required.
    `--run` is the run record (Rules for every build). `--country` is the customer's country as an ISO code. `--language` is the documents' language when it is not English ("German"). The hand-off checks the specs' formats and language against them. Fix each ERROR, compile again, and run it again. More than 3 new custom fields need the user's yes first: list them, ask, and pass the approved ones as `--approved-fields`. Fix each WARNING it prints, then run it again.

@@ -1,7 +1,7 @@
 {
   "id": "fontara-vendor-paper-review",
   "name": "Vendor paper review",
-  "description": "Fontara's review of a vendor's own paper (buy side; the owner 11-21, CLM realism item 4 and 5). A contract dropped into /Intake/Vendor paper starts this workflow (smart rule 'Start vendor paper review', assets/clm-smart-rules/specs/fontara-vendor-paper.json), or Actions ▸ Start Workflow on the document. Docusign AI (Use Docusign AI, the site's mapping configuration) stages the agreement's type, party, value, dates and terms; Procurement checks them in a Review Data task (the human-review pattern of the site's own 'Testing' workflow), which writes the reviewed values to CLM Agreement Details; the run reads them back and files the reviewed party and type in Agreement Profile (Counterparty, Agreement Type: a required field the later tasks need). IT and Security approves the vendor's security, Privacy answers the DPA check (DPA attached / Needs DPA / No personal data -> Contract Process ▸ DPA Status), and Legal Operations checks the paper against Fontara's buy-side positions (Clause Library, buy side: liability cap, indemnity, renewal notice, governing law). Where it deviates, Legal approves Fontara's fallback clauses, Legal Operations checks in Fontara's markup, Procurement sends it to the vendor's counsel for external review, and the run waits for the returned version (checked in as a new version of the contract). Compare Document Versions writes the compare of the vendor's return against Fontara's markup as a new document in /Intake/Redline compares (CLM keeps the contract's own name on it: the step's document name is not applied, Test 4 2026-11-21), and Legal Operations reviews the returned redline (the task's preview compares it with the previous version): accept, another round, or escalate to Legal. Accepted paper is approved (Contract Process ▸ Approval Status Approved) and stays in the intake folder until it is signed (/Contracts holds only the sales deals of 'The deal that lands once': its report 'Contracts in flight' reads that whole folder). Every task is the presenter's (the site's task groups hold the presenter only).",
+  "description": "Our review of a vendor's own paper (buy side; the owner 11-21, CLM realism item 4 and 5). A contract dropped into /Intake/Vendor paper starts this workflow (smart rule 'Start vendor paper review', assets/clm-smart-rules/specs/fontara-vendor-paper.json), or Actions ▸ Start Workflow on the document. Docusign AI (Use Docusign AI, the site's mapping configuration) stages the agreement's type, party, value, dates and terms; Procurement checks them in a Review Data task (the human-review pattern of the site's own 'Testing' workflow), which writes the reviewed values to CLM Agreement Details; the run reads them back and files the reviewed party and type in Agreement Profile (Counterparty, Agreement Type: a required field the later tasks need). IT and Security approves the vendor's security, Privacy answers the DPA check (DPA attached / Needs DPA / No personal data -> Contract Process ▸ DPA Status), and Legal Operations checks the paper against our buy-side positions (Clause Library, buy side: liability cap, indemnity, renewal notice, governing law). Where it deviates, Legal approves our fallback clauses, Legal Operations checks in our markup, Procurement sends it to the vendor's counsel for external review, and the run waits for the returned version (checked in as a new version of the contract). Compare Document Versions writes the compare of the vendor's return against our markup as a new document in /Intake/Redline compares (CLM keeps the contract's own name on it: the step's document name is not applied, Test 4 2026-11-21), and Legal Operations reviews the returned redline (the task's preview compares it with the previous version): accept, another round, or escalate to Legal. Accepted paper is approved (Contract Process ▸ Approval Status Approved) and stays in the intake folder until it is signed (/Contracts holds only the sales deals of 'The deal that lands once': its report 'Contracts in flight' reads that whole folder). Every task is the presenter's (the site's task groups hold the presenter only).",
   "variables": [
     "Comments",
     "VendorCounsel",
@@ -329,7 +329,7 @@
       "displayName": "Check the vendor's terms: <%#XmlVariables.Params.Documents.Document.Name%>",
       "stage": "Legal review",
       "subject": "Vendor paper against our positions: <%#XmlVariables.Params.Documents.Document.Name%>",
-      "instructions": "Read the vendor's liability cap, indemnity, renewal notice and governing law against our buy-side positions (Clause Library, buy side: each clause's Standard, Acceptable and Fallback wording). Within our positions: Standard or Acceptable throughout. Fallback needed: any clause below Acceptable (a cap under 12 months' fees or without carve-outs, we indemnifying the vendor, non-renewal notice of 90 days or more, a non-US law for Fontara, Inc.); Legal approves the fallback wording next.",
+      "instructions": "Read the vendor's liability cap, indemnity, renewal notice and governing law against our buy-side positions (Clause Library, buy side: each clause's Standard, Acceptable and Fallback wording). Within our positions: Standard or Acceptable throughout. Fallback needed: any clause below Acceptable (a cap under 12 months' fees or without carve-outs, we indemnifying the vendor, non-renewal notice of 90 days or more, a law other than our entity's home law); Legal approves the fallback wording next.",
       "comments": "Yes",
       "options": [
         {
@@ -366,7 +366,7 @@
       "assignee": {
         "taskGroup": "Legal Operations"
       },
-      "displayName": "Check in Fontara's markup: <%#XmlVariables.Params.Documents.Document.Name%>",
+      "displayName": "Check in our markup: <%#XmlVariables.Params.Documents.Document.Name%>",
       "stage": "Negotiation",
       "subject": "Mark up the vendor's paper: <%#XmlVariables.Params.Documents.Document.Name%>",
       "instructions": "Check in our markup as a new version of the contract: the approved fallback wording as tracked changes in the vendor's own document (Check Out, edit in Word, Check In), then Complete.",
@@ -399,10 +399,10 @@
         "sent": "wait",
         "rejected": "positions"
       },
-      "displayName": "Send Fontara's markup: <%#XmlVariables.Params.Documents.Document.Name%>",
+      "displayName": "Send our markup: <%#XmlVariables.Params.Documents.Document.Name%>",
       "email": {
-        "subject": "Fontara's markup: <%#XmlVariables.Params.Documents.Document.Name%>",
-        "body": "Please find Fontara's markup of your paper attached, with our changes tracked. Review it online, upload your revised version with any further changes tracked, or accept it as is, and add your comments for our legal team."
+        "subject": "Our markup: <%#XmlVariables.Params.Documents.Document.Name%>",
+        "body": "Please find our markup of your paper attached, with our changes tracked. Review it online, upload your revised version with any further changes tracked, or accept it as is, and add your comments for our legal team."
       }
     },
     {

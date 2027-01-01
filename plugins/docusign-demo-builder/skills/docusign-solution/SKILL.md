@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one asset (two workflows count), which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2027.01.01"
+  version: "v2027.01.01.2"
 ---
 
 # Docusign solution builder
@@ -90,6 +90,7 @@ Make a project folder:
   workflows/specs/<id>.json            references/specs/workflow.md
   webforms/specs/<id>.json             references/specs/webform.md
   request-types/specs/<id>.json        references/specs/request-type.md
+  request-types/samples/<id>.json      5 sample requests
   document-templates/specs/<id>.json   references/specs/document-template.md
   agents/specs/<id>.json               references/specs/agent.md
   clm-workflows/specs/<id>.json        references/specs/clm-workflow.md
@@ -104,8 +105,8 @@ docusign-esignature-template skill goes deeper); `compile.mjs` prints its PDF in
 headless Chrome or Chromium. A document filled from answers stays a document template + `sign`.
 
 **Worked examples** (`references/examples/<prompt-id>/`, listed in `references/library.md`): twelve real answers,
-each showing an asset kind or pattern once. Read one only for a pattern it shows; never copy an answer for a
-prompt it does not fit.
+each showing an asset kind or pattern once. Read one only for the pattern it shows; never
+copy one.
 
 **Demo papers** (what a demo files for the triage to score): write each in full as a `.docx` in `<project>/papers/`
 and list it in the manifest's `papers` (`references/solution-spec.md`). Story files carry the story's papers: tailor

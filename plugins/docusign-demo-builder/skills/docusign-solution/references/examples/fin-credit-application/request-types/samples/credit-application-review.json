@@ -1,0 +1,93 @@
+{
+  "type": "Credit Application Review",
+  "requests": [
+    {
+      "title": "Harbor Point Logistics LLC credit application",
+      "values": {
+        "Company legal name": "Harbor Point Logistics LLC",
+        "EIN": "84-2179305",
+        "Credit limit requested": 25000,
+        "Personal guarantee (limit over $50,000)": "No",
+        "Applicant contact email": "ap@harborpointlogistics.example.com"
+      },
+      "walk": [
+        "Draft"
+      ],
+      "dueInDays": 7
+    },
+    {
+      "title": "Cedar Ridge Builders Inc. credit application",
+      "values": {
+        "Company legal name": "Cedar Ridge Builders Inc.",
+        "EIN": "47-3358120",
+        "Credit limit requested": 120000,
+        "Personal guarantee (limit over $50,000)": "Yes",
+        "Applicant contact email": "finance@cedarridgebuilders.example.com"
+      },
+      "walk": [
+        "Draft",
+        "In Progress"
+      ],
+      "dueInDays": 5,
+      "notes": [
+        "Trade references requested from two suppliers; the guarantor signed the guarantee page."
+      ]
+    },
+    {
+      "title": "Northgate Dental Group PC credit application",
+      "values": {
+        "Company legal name": "Northgate Dental Group PC",
+        "EIN": "26-1904477",
+        "Credit limit requested": 60000,
+        "Personal guarantee (limit over $50,000)": "Yes",
+        "Applicant contact email": "office@northgatedental.example.com"
+      },
+      "walk": [
+        "In Progress",
+        "Pending Approval"
+      ],
+      "dueInDays": 3,
+      "notes": [
+        "Dun & Bradstreet score 78. Waiting on the credit manager's decision."
+      ]
+    },
+    {
+      "title": "Bluewater Outfitters Co. credit application",
+      "values": {
+        "Company legal name": "Bluewater Outfitters Co.",
+        "EIN": "91-2046618",
+        "Credit limit requested": 40000,
+        "Personal guarantee (limit over $50,000)": "No",
+        "Applicant contact email": "accounts@bluewateroutfitters.example.com"
+      },
+      "walk": [
+        "In Progress",
+        "Pending Approval",
+        "Approved / Ready to finalize"
+      ],
+      "dueInDays": 2,
+      "notes": [
+        "Approved at $40,000, net 30. Set up the account in the ERP."
+      ]
+    },
+    {
+      "title": "Summit Peak Fitness LLC credit application",
+      "values": {
+        "Company legal name": "Summit Peak Fitness LLC",
+        "EIN": "38-4471092",
+        "Credit limit requested": 150000,
+        "Personal guarantee (limit over $50,000)": "Yes",
+        "Applicant contact email": "owner@summitpeakfitness.example.com"
+      },
+      "walk": [
+        "In Progress",
+        "Pending Approval",
+        "Cancelled"
+      ],
+      "dueInDays": -4,
+      "notes": [
+        "Two returned payments with another supplier this year. Declined; offered prepaid terms instead."
+      ]
+    }
+  ]
+}

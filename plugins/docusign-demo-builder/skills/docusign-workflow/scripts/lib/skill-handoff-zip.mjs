@@ -27,7 +27,7 @@ import { makeZip, readZip } from './zip.mjs';
 import { customerProblems } from './customer.mjs';
 import { finishRunRecord, runRecordProblems } from './run-record.mjs';
 import { carriesCustomer } from './skill-rules.mjs';
-import { HANDOFF, LOAD_URL } from './skill-handoff.mjs';
+import { HANDOFF, LOAD_URL, SAMPLES_PATH } from './skill-handoff.mjs';
 /** claude.ai and the Claude app: the folder whose files the chat can show as file cards. */
 export const OUTPUTS = '/mnt/user-data/outputs';
 /** The name rule of every hand-off: lowercase words and hyphens, at least two, ending .zip. */
@@ -89,6 +89,9 @@ export function handoffZip(files, o = {}) {
         }
         else if (/\.(webform|esign-template)\.json$|^[^/]+\.zip$/i.test(f.path))
             entries.push({ path: `${step()}-${base(f)}`, data: f.data });
+        // A request type's sample requests (src/request-samples.ts): where a solution bundle carries them.
+        else if (SAMPLES_PATH.test(f.path))
+            entries.push({ path: `request-types/samples/${base(f)}`, data: f.data });
         else
             entries.push(f);
     }

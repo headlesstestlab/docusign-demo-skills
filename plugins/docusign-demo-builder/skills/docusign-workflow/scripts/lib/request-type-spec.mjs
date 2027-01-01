@@ -108,6 +108,28 @@ function allFields(spec) {
         walk(p.fields);
     return out;
 }
+/**
+ * The form's answerable fields, resolved (label, type and options from a provision), depth first. `party`: a Party field
+ * (one or more names); `conditional`: a show/hide rule targets it or a section around it.
+ */
+export function formFields(spec) {
+    const targets = new Set((spec.rules ?? []).flatMap((r) => Object.keys(r.then)));
+    const out = [];
+    const walk = (fs, inRule) => {
+        for (const f of fs) {
+            const conditional = inRule || targets.has(f.key);
+            if (f.fields)
+                walk(f.fields, conditional);
+            if (['description', 'section', 'file'].includes(f.type ?? ''))
+                continue;
+            const party = f.bind && 'provision' in f.bind && PROVISIONS[f.bind.provision]?.party;
+            out.push({ ...resolved({ ...f, fields: undefined }), ...(party ? { party: true } : {}), ...(conditional ? { conditional: true } : {}) });
+        }
+    };
+    for (const p of spec.pages)
+        walk(p.fields, false);
+    return out;
+}
 /** The spec with each provision-bound field's type, label and options filled in from the provision. */
 function resolved(f) {
     const p = f.bind && 'provision' in f.bind ? PROVISIONS[f.bind.provision] : undefined;

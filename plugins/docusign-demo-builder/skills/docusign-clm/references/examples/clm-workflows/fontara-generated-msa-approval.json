@@ -1,7 +1,7 @@
 {
   "id": "fontara-generated-msa-approval",
   "name": "Generated MSA Approval",
-  "description": "Launched by the Master Services Agreement document generation configuration: files the attributes (Agreement Profile: Master Service Agreement, Sales, our entity, the customer; Contract Process: Draft, the agreement number), renames the document '<customer> Master Services Agreement <number>.docx' and moves it to Contracts/Sales/<counterparty> (made if missing; Document Generation saves it in Contracts/Sales), then runs the Escalation-matrix approvals (the child workflow Escalation matrix approvals), negotiation (with Terms changed: route again) and signature as Contract Request to Execution. The customer signs first, then our signer. A step that fails ends the run as Failed and CLM emails the person who started it. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Customer Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Master Service Agreement, Party, Effective, Expiration = effective + initial term − 1 day, Value = annual fee × initial term (worked out here), Payment Duration, Renewal Term 12 months, Termination and Renewal Notice 90 days: the MSA's standard renewal clause), cancel the check-out, and Update Document Keywords writes a one-line summary as the document's Description. A failing step goes on to naming the document.",
+  "description": "Launched by the Master Services Agreement document generation configuration: files the attributes (Agreement Profile: Master Service Agreement, Sales, our entity, the customer; Contract Process: Draft, the agreement number), renames the document '<customer> Master Services Agreement <number>.docx' and moves it to Contracts/Sales/<counterparty: the party's name as the party list has it, no trailing period> (made if missing; Document Generation saves it in Contracts/Sales), then runs the Escalation-matrix approvals (the child workflow Escalation matrix approvals), negotiation (with Terms changed: route again) and signature as Contract Request to Execution. The customer signs first, then our signer. A step that fails ends the run as Failed and CLM emails the person who started it. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Customer Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Master Service Agreement, Party, Effective, Expiration = effective + initial term − 1 day, Value = annual fee × initial term (worked out here), Payment Duration, Renewal Term 12 months, Termination and Renewal Notice 90 days: the MSA's standard renewal clause), cancel the check-out, and Update Document Keywords writes a one-line summary as the document's Description. A failing step goes on to naming the document.",
   "variables": [
     {
       "name": "DealValue",
@@ -52,6 +52,7 @@
       "description": "3"
     },
     "PartyName",
+    "FolderName",
     "OurEntity"
   ],
   "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Customer_Legal_Name/><Legal_Entity/><Agreement_Number/><Total_Contract_Value/><Payment_Terms_Days/><Covered_by_an_Existing_DPA/><Triage_Verdict/><Side/><Customer_Signer_Name/><Customer_Signer_Email/><Company_Signer_Name/><Company_Signer_Email/></TemplateFieldData></Params>",
@@ -96,6 +97,9 @@
         },
         "OurEntity": {
           "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Legal_Entity\", \"Pick_Our_Entity_Container.Legal_Entity\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "FolderName": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Pick_the_Customer_Container.Customer_Name\", \"Customer_Legal_Name\", \"Pick_the_Customer_Container.Customer_Legal_Name\", \"New_Customer.Customer_Legal_Name\" }) { var v = g(k); if (v != \"\") return v.TrimEnd('.', ' '); }\nreturn \"\";"
         }
       },
       "next": "profile"
@@ -123,7 +127,7 @@
         },
         {
           "attribute": "Agreement Profile.Counterparty",
-          "value": "<%#Variable.CustomerName%>"
+          "value": "<%#Variable.PartyName%>"
         },
         {
           "attribute": "Contract Process.Contract Number",
@@ -251,7 +255,7 @@
       "id": "fileFolder",
       "name": "The counterparty folder",
       "kind": "createFolder",
-      "folderName": "<%#Variable.CustomerName%>",
+      "folderName": "<%#Variable.FolderName%>",
       "parent": {
         "path": "/Contracts/Sales"
       },

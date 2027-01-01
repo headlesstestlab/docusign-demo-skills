@@ -1,7 +1,7 @@
 {
   "id": "fontara-nda-request",
   "name": "NDA Request",
-  "description": "Launched by the Mutual NDA document generation configuration. Our standard mutual NDA needs no approval (the NDA playbook's green position): the workflow files its attributes (Non-Disclosure Agreement, Legal, our entity, the counterparty; Status In Negotiation), the Deal Desk edits it for a counterparty redline or sends it, the counterparty signs and then the general counsel, and Status becomes Executed. The generated document is renamed '<counterparty> Mutual NDA.docx' and moved to Contracts/Legal/<counterparty> (made if missing; Document Generation saves it in Contracts/Legal). After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Counterparty Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Nondisclosure Agreement, Party, Effective, Expiration = effective + 24 months − 1 day), cancel the check-out, and Update Document Keywords writes a one-line summary as the Description. A failing step goes on to naming the document.",
+  "description": "Launched by the Mutual NDA document generation configuration. Our standard mutual NDA needs no approval (the NDA playbook's green position): the workflow files its attributes (Non-Disclosure Agreement, Legal, our entity, the counterparty; Status In Negotiation), the Deal Desk edits it for a counterparty redline or sends it, the counterparty signs and then the general counsel, and Status becomes Executed. The generated document is renamed '<counterparty> Mutual NDA.docx' and moved to Contracts/Legal/<counterparty: the party's name as the party list has it, no trailing period> (made if missing; Document Generation saves it in Contracts/Legal). After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Counterparty Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Nondisclosure Agreement, Party, Effective, Expiration = effective + 24 months − 1 day), cancel the check-out, and Update Document Keywords writes a one-line summary as the Description. A failing step goes on to naming the document.",
   "variables": [
     "SignerEmail",
     "SignerName",
@@ -26,6 +26,7 @@
     },
     "CounterpartyName",
     "PartyName",
+    "FolderName",
     "OurEntity"
   ],
   "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Counterparty_Legal_Name/><Legal_Entity/><Counterparty_Signer_Name/><Counterparty_Signer_Email/></TemplateFieldData></Params>",
@@ -42,8 +43,12 @@
         "SignerName": {
           "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Counterparty_Signer_Name\", \"Pick_the_Counterparty_Container.Counterparty_Signer_Name\", \"New_Counterparty.Counterparty_Signer_Name\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
         },
-        "GcEmail": "fontara.elena.rodriguez@example.com",
-        "GcName": "Elena Rodriguez",
+        "GcEmail": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Company_Signer_Email\", \"Pick_Our_Entity_Container.Company_Signer_Email\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "GcName": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Company_Signer_Name\", \"Pick_Our_Entity_Container.Company_Signer_Name\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
         "CounterpartyName": {
           "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Counterparty_Legal_Name\", \"Pick_the_Counterparty_Container.Counterparty_Legal_Name\", \"New_Counterparty.Counterparty_Legal_Name\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
         },
@@ -52,6 +57,9 @@
         },
         "OurEntity": {
           "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Legal_Entity\", \"Pick_Our_Entity_Container.Legal_Entity\" }) { var v = g(k); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "FolderName": {
+          "code": "Func<string, string> g = (k) => { try { return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + k)).Trim(); } catch { return \"\"; } };\nforeach (var k in new[] { \"Pick_the_Counterparty_Container.Counterparty_Name\", \"Counterparty_Legal_Name\", \"Pick_the_Counterparty_Container.Counterparty_Legal_Name\", \"New_Counterparty.Counterparty_Legal_Name\" }) { var v = g(k); if (v != \"\") return v.TrimEnd('.', ' '); }\nreturn \"\";"
         }
       },
       "next": "profile"
@@ -79,7 +87,7 @@
         },
         {
           "attribute": "Agreement Profile.Counterparty",
-          "value": "<%#Variable.CounterpartyName%>"
+          "value": "<%#Variable.PartyName%>"
         },
         {
           "attribute": "Contract Process.Status",
@@ -196,7 +204,7 @@
       "id": "fileFolder",
       "name": "The counterparty folder",
       "kind": "createFolder",
-      "folderName": "<%#Variable.CounterpartyName%>",
+      "folderName": "<%#Variable.FolderName%>",
       "parent": {
         "path": "/Contracts/Legal"
       },

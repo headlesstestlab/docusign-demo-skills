@@ -10,6 +10,7 @@
 - The spec
 - Fields
 - Rules
+- Sample requests (`request-types/samples/<type-id>.json`)
 - Limits the compiler enforces
 - Not supported, and why
 - The two opt-in gates
@@ -205,6 +206,36 @@ The paths are written at `@1.5.0`. The account's older forms bind `@1.1.0`/`@1.3
 
 Every one of their targets was optional and already states its threshold in its own text ("Over $100,000 total: …"), so it is now always shown. A band dropdown that routes by size would need a new permanent custom field and the owner's approval.
 
+
+## Sample requests (`request-types/samples/<type-id>.json`)
+
+A request type Claude builds comes with sample requests (feedback #200, 2027-01-01): Demo Hydrator makes them on the
+account after the load, with the connected user as their owner, so the desk shows requests at each stage. The file sits
+beside the specs, in `request-types/samples/<type-id>.json` (the docusign-request-type skill: `samples/<type-id>.json`
+beside the spec it hands over), and a bundle carries it at that path. src/request-samples.ts checks it:
+
+```json
+{ "type": "Leave Request",
+  "requests": [
+    { "title": "Priya Raman, 8–19 March",
+      "values": { "Type of leave": "Vacation", "First day of leave": "2027-03-08", "Working days": 10, "Your manager's email": "daniel.okafor@example.com" },
+      "walk": ["Draft"], "dueInDays": 14, "notes": ["…"] } ] }
+```
+
+- `type` is the type's `name` in its spec (without a prefix). `requests`: 1 to 10; **5 by default**: 2 early (Draft or In
+  Progress), 1 Pending Approval, 1 Approved / Ready to finalize, 1 Completed or Cancelled.
+- `values` are keyed by the **label the form shows** (a provision's own label when the field has none). A dropdown or
+  radio value is one of its options, a checkbox a list of them; a date is `YYYY-MM-DD`; a number or currency is a number;
+  an email an address; a Party a name or a list of names; other fields text. Every required field has a value, except one
+  a show/hide rule targets. File fields take no value.
+- `walk`: the statuses it goes through, in order, each one of Draft, In Progress, Pending Approval, Approved / Ready to
+  finalize, Completed, Cancelled (the stories' seed has each, with its state and color). The last is where it ends.
+- `dueInDays` (a whole number, negative for past due) and `notes` (texts) are optional. No other keys: documents,
+  approvals, versions and the owner are not part of a sample.
+- Titles are unique across the bundle. Values are believable and the customer's own: real-looking names, amounts and
+  dates, never "Test" or "Sample". People's addresses are on `example.com` domains.
+- A wrong label, an option not in the list, a bad date, a missing required value, an unknown status or a title used twice
+  refuses the compile (solution skill) or the hand-off (request-type skill), naming the request and the field.
 
 ## Limits the compiler enforces
 

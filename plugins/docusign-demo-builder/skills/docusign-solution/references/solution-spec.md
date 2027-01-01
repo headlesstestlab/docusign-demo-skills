@@ -86,7 +86,9 @@ agents of the same manifest. Unknown keys are refused.
 
 ## The bundle
 
-`<id>/README.md`, `<id>/solution.json`, the demo papers in `<id>/papers/`, and one file per upload step, numbered in upload order:
+`<id>/README.md`, `<id>/solution.json`, the demo papers in `<id>/papers/`, the request types' sample requests in
+`<id>/request-types/samples/<type-id>.json` (copied from the project folder and checked: docs/REQUEST-TYPE-SPEC.md,
+*Sample requests*), and one file per upload step, numbered in upload order:
 
 | Order | File | Upload path |
 |---|---|---|

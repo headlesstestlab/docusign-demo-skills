@@ -9,8 +9,9 @@ import path from 'node:path';
 import { regionErrors } from './region-check.mjs';
 import { languageErrors } from './languages.mjs';
 import { tailoringForCountry } from './solution-tailoring.mjs';
-import { ASSET_DIR } from './skill-handoff.mjs';
+import { ASSET_DIR, SAMPLES_PATH } from './skill-handoff.mjs';
 import { buildRequestType } from './request-type-spec.mjs';
+import { sampleProblems, sampleTitleClashes } from './request-samples.mjs';
 import { vocabFind } from './vocabulary.mjs';
 import fs from 'node:fs';
 /** More new permanent custom fields than this needs the user's yes (src/solution-spec.ts NEW_FIELD_ASK). */
@@ -55,8 +56,36 @@ export function assetChecks(skill, files, o = {}) {
     }
     if (skill === 'docusign-request-type')
         errors.push(...newFieldErrors(used, o.approvedFields ?? [], o.skillDir));
+    if (skill === 'docusign-request-type')
+        errors.push(...samplesErrors(used, files));
     const objects = handoffObjects(skill, used, o.skillDir);
     return { errors, warnings, ...(objects.length ? { objects } : {}) };
+}
+/** The hand-off's sample requests (`samples/<type-id>.json`, src/request-samples.ts), each held to its type's spec. */
+function samplesErrors(used, files) {
+    const out = [];
+    const read = [];
+    for (const f of files) {
+        const id = SAMPLES_PATH.exec(f.path)?.[1];
+        if (!id)
+            continue;
+        const spec = used.find((u) => u.id === id || u.spec?.id === id)?.spec;
+        if (!spec) {
+            out.push(`${f.path}: no request type spec "${id}" among the files: hand over its <id>.spec.json too, and name the samples file by the type's id`);
+            continue;
+        }
+        let file;
+        try {
+            file = JSON.parse(Buffer.from(f.data).toString('utf8'));
+        }
+        catch (e) {
+            out.push(`${f.path}: not JSON (${e.message})`);
+            continue;
+        }
+        out.push(...sampleProblems(spec, file, f.path));
+        read.push({ id, file });
+    }
+    return [...out, ...sampleTitleClashes(read)];
 }
 /**
  * A request type's new permanent custom fields (plugin-review 2026-12-28: a vendor-review intake made 15 C_Pinecrest…

@@ -7,13 +7,16 @@
  *   node compile.mjs <a.spec.json> <b.spec.json> … --name "<package>"  several types in one package
  *                                                                       (split into parts if import would refuse it)
  *
- * Exit 0: written. Exit 1: a spec has problems — each is printed and nothing is written.
+ * Sample requests in samples/<id>.json beside a spec (SKILL.md step 4) are checked against its form.
+ *
+ * Exit 0: written. Exit 1: a spec or its samples have problems — each is printed and nothing is written.
  * Plain Node 18+, no dependencies: scripts/lib/ is generated from the gallery repo's measured
  * compiler and imports only node: built-ins.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildRequestType, requestTypeZip, buildRequestTypePackage, packageZip, splitForImport } from './lib/request-type-spec.mjs';
+import { sampleProblems, sampleTitleClashes } from './lib/request-samples.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
@@ -35,7 +38,19 @@ for (const s of specs) {
   try { compiled.push(buildRequestType(s)); }
   catch (e) { errors.push(`${s.id ?? '(no id)'}: ${e.message}`); }
 }
+// Sample requests (SKILL.md step 4): samples/<id>.json beside each spec, checked against its form.
+const samples = [];
+for (const [i, s] of specs.entries()) {
+  const f = path.join(path.dirname(args[i]), 'samples', `${s.id}.json`);
+  if (!fs.existsSync(f)) continue;
+  let file;
+  try { file = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { errors.push(`${f}: not JSON (${e.message})`); continue; }
+  errors.push(...sampleProblems(s, file, path.relative(process.cwd(), f)));
+  samples.push({ id: s.id, file });
+}
+errors.push(...sampleTitleClashes(samples));
 if (errors.length) fail(errors);
+for (const x of samples) console.log(`  samples/${x.id}.json: ${x.file.requests.length} sample request(s)`);
 
 /** The account-wide custom fields a set of types writes, once each. */
 const fieldsOf = (types) => [...new Map(types.flatMap((t) => t.customFields).map((f) => [f.name, f])).values()];
